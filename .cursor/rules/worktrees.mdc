@@ -1,0 +1,28 @@
+---
+description: Place all git worktrees and their branches in flat directories directly under .claude/worktrees/<branch>
+alwaysApply: true
+---
+
+# Git Worktrees
+
+Always create git worktrees and their checked-out branches directly under `.claude/worktrees/<branch>` as a single flat directory (one level deep, no nested subdirectories).
+
+- Match the directory name to the branch name.
+- Do not create nested subdirectories inside `.claude/worktrees/` — if a branch name contains `/`, flatten it by replacing `/` with `-`.
+- `.claude/worktrees/` is already ignored by `.gitignore` and `eslint.config.mjs`.
+
+## Examples
+
+```bash
+# ✅ GOOD: flat directory matching the branch name
+git worktree add .claude/worktrees/fix-nav -b fix-nav
+
+# ✅ GOOD: branch with a slash flattened to a single directory
+git worktree add .claude/worktrees/ui-reading-paper -b ui/reading-paper
+
+# ❌ BAD: outside .claude/worktrees/
+git worktree add ../care4mind-fix-nav -b fix-nav
+
+# ❌ BAD: nested subdirectory inside .claude/worktrees/
+git worktree add .claude/worktrees/ui/reading-paper -b ui/reading-paper
+```
