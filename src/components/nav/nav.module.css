@@ -62,7 +62,7 @@
 }
 
 .link:is(:hover, :focus-visible) {
-  color: var(--color-ink);
+  color: var(--color-link);
 }
 
 .link:is(:hover, :focus-visible)::after {
@@ -70,7 +70,7 @@
 }
 
 /*
- * The section you are in: its label in full ink over a turmeric lozenge, the folio's corner
+ * The section you are in: its label in full ink over a marigold lozenge, the folio's corner
  * diamond, so it reads by shape as well as colour. On the section's own page the lozenge is
  * filled; below it, only its outline.
  */
@@ -90,8 +90,9 @@
 }
 
 .link[aria-current='true']::before {
+  box-sizing: border-box;
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--color-accent);
+  border: 1.5px solid var(--color-accent);
 }
 
 /*
@@ -125,8 +126,9 @@
 }
 
 .toggle:hover,
+.toggle:focus-visible,
 .toggle[aria-expanded='true'] {
-  color: var(--color-ink);
+  color: var(--color-link);
 }
 
 .chevron {
@@ -159,6 +161,6 @@
 
   .link[aria-current='true']::before {
     background: transparent;
-    box-shadow: inset 0 0 0 1.5px CanvasText;
+    border-color: CanvasText;
   }
 }

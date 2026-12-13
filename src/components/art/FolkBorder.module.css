@@ -9,9 +9,26 @@
   fill: var(--color-accent);
 }
 
-/* A contrast theme may paint the page in any colour, so both dots take its text colour. */
+.secondary {
+  fill: var(--color-topic-mind);
+}
+
+.wave {
+  stroke: var(--color-accent);
+}
+
+/* A contrast theme drops multi-hue decoration and paints every mark in its text colour. */
 @media (forced-colors: active) {
-  .accent {
+  .border {
+    color: CanvasText;
+  }
+
+  .accent,
+  .secondary {
     fill: currentColor;
+  }
+
+  .wave {
+    stroke: currentColor;
   }
 }

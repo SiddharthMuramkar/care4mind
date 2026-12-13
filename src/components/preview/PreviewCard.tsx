@@ -127,7 +127,7 @@ function Card() {
               sideOffset={10}
               collisionPadding={16}
             >
-              <PreviewCard.Popup className={styles.popup}>
+              <PreviewCard.Popup className={styles.popup} data-paper="">
                 {payload ? <Slip payload={payload} /> : null}
               </PreviewCard.Popup>
             </PreviewCard.Positioner>

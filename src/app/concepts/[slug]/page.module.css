@@ -62,10 +62,22 @@
 
 .why {
   max-width: var(--measure-text);
+  padding: 0.9rem 1.15rem;
+  border-inline-start: 3px solid var(--color-accent);
+  background: var(--color-why-wash);
+  border-radius: 0 6px 6px 0;
 }
 
 .whyLabel {
   font-weight: 600;
+  color: var(--color-accent);
+}
+
+@media (forced-colors: active) {
+  .why {
+    background: none;
+    border-inline-start-color: CanvasText;
+  }
 }
 
 /* The contents, then the text; beside each other on a wide screen, divided by a hairline. */
@@ -135,6 +147,10 @@
     gap: 0.75rem;
   }
 
+  .why {
+    padding: 0.45rem 0.9rem;
+  }
+
   .meta {
     font-size: var(--text-body);
   }
@@ -182,5 +198,11 @@
     content: ' (' attr(href) ')';
     font-size: 0.9em;
     overflow-wrap: anywhere;
+  }
+
+  .why {
+    padding: 0;
+    border: 0;
+    background: none;
   }
 }

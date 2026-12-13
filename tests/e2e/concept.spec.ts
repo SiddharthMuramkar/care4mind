@@ -195,7 +195,7 @@ test('the References control shows a plus that folds into a minus as the list op
   await expect(rules).toHaveCount(2)
   for (const rule of await rules.all()) {
     await expect(rule).toBeVisible()
-    await expect(rule).toHaveCSS('background-color', 'rgb(200, 52, 42)')
+    await expect(rule).toHaveCSS('background-color', 'rgb(184, 54, 91)')
   }
   expect(await turns(rules), 'a plus while closed').toEqual([0, 90])
 

@@ -6,8 +6,9 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0 0.65rem 0 0.5rem;
-  border: 1px solid color-mix(in srgb, var(--color-ink-muted) 45%, transparent);
-  border-radius: 2px;
+  border: 1px solid color-mix(in srgb, var(--color-control-edge) 75%, transparent);
+  border-radius: 4px;
+  background: var(--color-chrome-pill);
   color: var(--color-ink);
   font-size: var(--text-large);
   line-height: 1;
@@ -15,8 +16,10 @@
 }
 
 .menu:hover,
+.menu:focus-visible,
 .menu[aria-expanded='true'] {
-  border-color: var(--color-ink-muted);
+  border-color: var(--color-control-edge);
+  background: var(--color-surface);
 }
 
 .glyph {
@@ -43,5 +46,12 @@
 @media (width >= 48rem) {
   .menu {
     display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .menu {
+    background: none;
+    border-color: ButtonText;
   }
 }

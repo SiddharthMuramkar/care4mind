@@ -81,7 +81,7 @@
   .verses {
     padding-inline-start: calc(0.5 * clamp(2rem, 4vw, 3.5rem));
     margin-inline-start: calc(-0.5 * clamp(2rem, 4vw, 3.5rem));
-    border-inline-start: 1px solid color-mix(in srgb, var(--color-surface-rule) 50%, transparent);
+    border-inline-start: 1px solid var(--color-rule-strong);
   }
 }
 

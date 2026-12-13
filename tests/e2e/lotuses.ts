@@ -2,15 +2,8 @@ import { type Locator, type Page } from '@playwright/test'
 
 import type { Start } from './drawings'
 
-/** Every lotus on the page: the header's beside the wordmark, and each Fleuron. */
+/** Every lotus on the page: each Fleuron. */
 export const lotuses = (page: Page) => page.locator('svg[data-lotus]')
-
-/** The lotus beside the wordmark, in the header's link home. */
-export const logoLotus = (page: Page) =>
-  page
-    .getByRole('banner')
-    .getByRole('link', { name: 'Care4Mind home', exact: true })
-    .locator('svg[data-lotus]')
 
 /** The keyframes of the hero's one breath: its petals, its heart and the heart's glow. */
 export const BREATH = ['breathe-left', 'breathe-right', 'breathe-centre', 'heartbeat', 'glow']

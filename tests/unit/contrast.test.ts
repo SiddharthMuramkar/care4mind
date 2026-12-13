@@ -3,6 +3,7 @@ import { globSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import {
+  CHROME_CONTRAST_PAIRS,
   composite,
   CONTRAST_PAIRS,
   contrastRatio,
@@ -63,36 +64,46 @@ describe('resolveColour', () => {
   })
 })
 
-/** Every CSS block that declares a full palette, keyed by file and selector, each colour resolved. */
-function palettes(): { name: string; colours: Record<string, string> }[] {
-  const found: { name: string; colours: Record<string, string> }[] = []
+type PaletteScope = 'root' | 'paper' | 'chrome'
+
+/** Every CSS block that declares a palette (root or scoped), keyed by file and selector, each colour resolved. */
+function palettes(): { name: string; scope: PaletteScope; colours: Record<string, string> }[] {
+  const found: { name: string; scope: PaletteScope; colours: Record<string, string> }[] = []
   for (const file of globSync('src/**/*.css')) {
     const css = readFileSync(file, 'utf8')
+    const baseAt = css.indexOf('@layer base')
+    const rootDeclarations = customProperties(baseAt >= 0 ? css.slice(0, baseAt) : css)
     for (const [, selector, body = ''] of css
       .replace(/\/\*[\s\S]*?\*\//g, '')
       .matchAll(/([^{}]+)\{([^{}]*--color-ground:[^{}]*)\}/g)) {
-      const declarations = { ...customProperties(css), ...customProperties(body) }
+      const trimmed = selector?.trim() ?? ''
+      const scope: PaletteScope = trimmed.includes('[data-chrome]')
+        ? 'chrome'
+        : trimmed.includes('[data-paper]')
+          ? 'paper'
+          : 'root'
+      const declarations = { ...rootDeclarations, ...customProperties(body) }
+      const source = scope === 'root' ? customProperties(body) : declarations
       const colours = Object.fromEntries(
-        Object.entries(customProperties(body))
+        Object.entries(source)
           .filter(([name]) => name.startsWith('--color-'))
           .map(([name, value]) => [
             name.slice('--color-'.length),
             resolveColour(value, declarations),
           ]),
       )
-      found.push({ name: `${file} ${selector?.trim()}`, colours })
+      found.push({ name: `${file} ${trimmed}`, scope, colours })
     }
   }
   return found
 }
 
 describe('the site palette', () => {
-  const declarations = Object.entries(
-    customProperties(readFileSync('src/styles/globals.css', 'utf8')),
-  )
+  const css = readFileSync('src/styles/globals.css', 'utf8')
+  const declarations = Object.entries(customProperties(css))
 
   it('writes each primitive colour once', () => {
-    const primitives = declarations.filter(([name]) => name.startsWith('--press-'))
+    const primitives = declarations.filter(([name]) => name.startsWith('--kashi-'))
     expect(primitives).not.toEqual([])
     for (const [name, value] of primitives) expect(value, name).toMatch(/^#[0-9a-f]{6}$/)
     const values = primitives.map(([, value]) => value)
@@ -100,7 +111,9 @@ describe('the site palette', () => {
   })
 
   it('names each colour token by its role, as an alias or a mix of the primitives', () => {
-    const tokens = declarations.filter(([name]) => name.startsWith('--color-'))
+    const tokens = [
+      ...css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(--color-[\w-]+):\s*([^;{}]+);/g),
+    ].map(([, name = '', value = '']) => [name, value.trim()] as const)
     expect(tokens).not.toEqual([])
     for (const [name, value] of tokens)
       expect(value, name).not.toMatch(/#|\b(?:rgba?|hsla?|oklch|lab)\(/i)
@@ -109,8 +122,8 @@ describe('the site palette', () => {
   it('leaves modules no palette colour of their own', () => {
     const hits: string[] = []
     for (const file of globSync('src/**/*.module.css')) {
-      const css = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
-      for (const [raw] of css.matchAll(/#[0-9a-f]{6}\b/gi)) hits.push(`${file}: ${raw}`)
+      const moduleCss = readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+      for (const [raw] of moduleCss.matchAll(/#[0-9a-f]{6}\b/gi)) hits.push(`${file}: ${raw}`)
     }
     expect(hits).toEqual([])
   })
@@ -124,7 +137,8 @@ describe('palettes meet WCAG 2.2 AA contrast', () => {
   })
 
   for (const palette of all) {
-    for (const pair of CONTRAST_PAIRS) {
+    const pairs = palette.scope === 'chrome' ? CHROME_CONTRAST_PAIRS : CONTRAST_PAIRS
+    for (const pair of pairs) {
       const on = 'over' in pair ? `${pair.background} over ${pair.over}` : pair.background
       it(`${palette.name}: ${pair.foreground} on ${on} ≥ ${pair.minimum}:1`, () => {
         const foreground = palette.colours[pair.foreground]

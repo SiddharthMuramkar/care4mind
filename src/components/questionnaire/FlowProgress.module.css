@@ -1,7 +1,7 @@
-/* The progress strip: the tally of rules and the words beside it. */
+/* The progress strip: the tally of rules, a flowing Ganga-irrigation track, and the words beside it. */
 /* The progress strip, tally and words, stays under the header as a part scrolls. */
 :global(html):has(.progress) {
-  scroll-padding-top: calc(var(--sticky-top) + 5.5rem);
+  scroll-padding-top: calc(var(--sticky-top) + 6rem);
 }
 
 .progress {
@@ -11,12 +11,12 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.35rem 1.5rem;
+  gap: 0.5rem 1.5rem;
   padding: 0.85rem 0 0.75rem;
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-surface-rule);
-  /* Paper above it too, so text scrolling under the header's margin is hidden. */
-  box-shadow: 0 -1rem 0 var(--color-surface);
+  background: var(--color-ground);
+  border-bottom: 1px solid var(--color-rule-strong);
+  /* Morning-ivory above it too, so text scrolling under the header's margin is hidden. */
+  box-shadow: 0 -1rem 0 var(--color-ground);
 }
 
 .progressText {
@@ -33,7 +33,7 @@
 .tally {
   display: grid;
   column-gap: clamp(0.6rem, 2.5vw, 1.25rem);
-  height: 1.5rem;
+  height: 1.4rem;
 }
 
 .group {
@@ -45,7 +45,7 @@
 .rule {
   position: relative;
   width: 2px;
-  background: color-mix(in srgb, var(--color-surface-rule) 40%, transparent);
+  background: color-mix(in srgb, var(--color-topic-mind) 25%, transparent);
 }
 
 /* Each rule inks in from its centre as its statement is answered. */
@@ -53,7 +53,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--color-surface-ink);
+  background: var(--color-accent);
   transform: scaleY(0);
 }
 
@@ -61,19 +61,59 @@
   transform: none;
 }
 
-/* The part on screen: a vermilion rule under its group, like a printer's mark. */
+/* The part on screen: a lotus rule under its group, like a printer's mark. */
 .group[data-current]::after {
   content: '';
   position: absolute;
   inset-inline: -2px;
-  bottom: -0.45rem;
+  bottom: -0.35rem;
   height: 2px;
   background: var(--color-highlight);
+}
+
+/* The Ganga-irrigation channel track spanning below the tally and progress text. */
+.track {
+  grid-column: 1 / -1;
+  position: relative;
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--color-wash-water);
+  border: 1px solid var(--color-rule-strong);
+}
+
+.indicator {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    var(--color-paddy-fresh),
+    var(--color-topic-mind),
+    var(--color-chrome-accent)
+  );
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .rule::after {
     transition: transform var(--duration-move) var(--ease-out);
+  }
+
+  .indicator {
+    transition: width var(--duration-move) var(--ease-out);
+  }
+}
+
+@media (forced-colors: active) {
+  .track {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .indicator,
+  .rule[data-inked]::after,
+  .group[data-current]::after {
+    background: Highlight;
   }
 }
 
@@ -94,7 +134,8 @@
     box-shadow: none;
   }
 
-  .tally {
+  .tally,
+  .track {
     print-color-adjust: exact;
   }
 }

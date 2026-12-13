@@ -1,16 +1,21 @@
 /*
- * Calls to action on a paper folio: links set as buttons, pressed into the
- * paper when pressed. Mark them data-ink for the ink-spread.
+ * Calls to action on morning-ivory and daylight surfaces: primary in rich paddy emerald,
+ * secondary on morning-ivory with forest ink. Mark them data-ink for the lotus press-spread.
  */
 .primary,
 .secondary {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 48px;
   padding: 0 1.5rem;
+  border-radius: 4px;
+  font-family: inherit;
   font-size: 1.1875rem;
+  font-weight: 600;
   text-decoration: none;
+  cursor: pointer;
   transition:
     transform var(--duration-instant) var(--ease-press),
     box-shadow var(--duration-instant) var(--ease-press);
@@ -22,7 +27,7 @@
   content: '';
   position: absolute;
   inset-inline: 1.5rem;
-  top: calc(50% + 0.6em);
+  top: calc(50% + 0.72em);
   height: 1px;
   background: currentColor;
   transform: scaleX(0);
@@ -30,38 +35,87 @@
   transition: transform var(--duration-quick) var(--ease-out);
 }
 
-:is(.primary, .secondary):is(:hover, :focus-visible)::after {
+:is(.primary, .secondary):not(:disabled):is(:hover, :focus-visible)::after {
   transform: none;
 }
 
 .primary {
-  background: var(--color-ground);
-  color: var(--color-ink);
-  box-shadow: 0 3px 0 var(--color-ground-shadow);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  box-shadow: 0 3px 0 var(--color-accent-shadow);
 }
 
-.primary:active {
+@media (hover: hover) {
+  .primary:not(:disabled):hover {
+    border-color: var(--color-accent-hover);
+    background: var(--color-accent-hover);
+    color: var(--color-accent-ink);
+  }
+}
+
+.primary:not(:disabled):active {
   transform: translateY(2px);
   box-shadow:
-    0 1px 0 var(--color-ground-shadow),
-    inset 0 2px 5px rgb(0 0 0 / 0.5);
+    0 1px 0 var(--color-accent-shadow),
+    inset 0 2px 5px color-mix(in srgb, var(--color-chrome-shadow) 35%, transparent);
 }
 
 .secondary {
+  border: 1px solid var(--color-control-edge);
+  background: var(--color-surface-raised);
   color: var(--color-surface-ink);
-  box-shadow: inset 0 0 0 1px currentColor;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--color-control-edge) 28%, transparent);
 }
 
-.secondary:active {
+@media (hover: hover) {
+  .secondary:not(:disabled):hover {
+    border-color: var(--color-accent);
+    background: var(--color-wash-paddy);
+    color: var(--color-surface-ink);
+  }
+}
+
+.secondary:not(:disabled):active {
   transform: translateY(1px);
-  box-shadow:
-    inset 0 0 0 1px currentColor,
-    inset 0 2px 4px rgb(0 0 0 / 0.2);
+  box-shadow: inset 0 2px 4px var(--color-paper-shadow);
 }
 
-/* Windows' contrast themes drop box-shadows, the secondary call's only outline: give it a border they paint. */
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.primary:disabled,
+.secondary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primary,
+  .secondary,
+  .primary::after,
+  .secondary::after {
+    transition: none;
+  }
+}
+
+/* Windows' contrast themes drop box-shadows, so both buttons keep explicit system borders. */
 @media (forced-colors: active) {
+  .primary {
+    border: 1px solid ButtonText;
+    box-shadow: none;
+  }
+
   .secondary {
     border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .primary:focus-visible,
+  .secondary:focus-visible {
+    box-shadow: none;
   }
 }

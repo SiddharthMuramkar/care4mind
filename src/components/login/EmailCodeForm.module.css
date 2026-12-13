@@ -39,17 +39,18 @@
 .input {
   min-width: 0;
   min-height: 48px;
-  padding: 0 0.25rem;
-  border: none;
-  border-bottom: 2px solid var(--color-surface-ink);
-  border-radius: 0;
-  background: transparent;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--color-control-edge);
+  border-radius: 4px;
+  background: var(--color-surface-raised);
   color: var(--color-surface-ink);
   font: inherit;
   font-size: var(--text-title);
 }
 
 .input:focus-visible {
+  border-color: var(--color-accent);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -77,12 +78,15 @@
   width: 1.5rem;
   height: 1.5rem;
   margin: 0.1rem 0 0;
+  accent-color: var(--color-accent);
 }
 
 .google {
   display: grid;
   justify-items: start;
   gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-rule-strong);
 }
 
 /*
@@ -108,7 +112,7 @@
   width: 2rem;
   height: 2rem;
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-accent-ink);
   box-shadow: inset 0 0 0 1px currentColor;
 }
 
@@ -117,6 +121,16 @@
   .googleMark {
     forced-color-adjust: none;
     border: 1px solid CanvasText;
+  }
+
+  .input {
+    background: Field;
+    border-color: ButtonText;
+  }
+
+  .prompt {
+    background: Canvas;
+    border-color: CanvasText;
   }
 }
 
@@ -143,8 +157,10 @@
 /* Above the form, inside another app's browser: a note, not a stop. */
 .prompt {
   margin: 0 0 1.25rem;
-  padding: 0.75rem 1rem;
-  border-left: 3px solid var(--color-surface-ink);
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--color-topic-mind);
+  border-radius: 0 4px 4px 0;
+  background: var(--color-wash-water);
   font-size: var(--text-body);
 }
 

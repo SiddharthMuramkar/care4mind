@@ -9,11 +9,11 @@
 }
 
 /*
- * The 4 in a vermilion ring. The 4 stays inline text, so "Care4Mind" reads
- * as one word: a box of its own (the first Press build's inline-grid) makes
- * browsers announce "Care 4 Mind". Playfair's 4 is old-style and drops below
- * the line, so the whole is raised to sit level with the capitals. Its own
- * stacking context keeps the ring behind the figure and above the ground.
+ * The 4 in an accent ring (Mahalaxmi marigold on canopy chrome, emerald on daylight/paper).
+ * The 4 stays inline text, so "Care4Mind" reads as one word: a box of its own makes
+ * browsers announce "Care 4 Mind". Playfair's 4 is old-style and drops below the line,
+ * so the whole is raised to sit level with the capitals. Its own stacking context keeps
+ * the ring behind the figure and above the ground.
  */
 .four {
   position: relative;
@@ -21,7 +21,7 @@
   margin-inline: 0.08em;
   /* The ring is 1.48em across: what of it lies past the figure. */
   padding-inline-end: 0.5em;
-  color: var(--color-highlight-ink);
+  color: var(--color-ink);
   font-family: var(--font-text);
   font-size: max(var(--text-small), 0.78em);
   font-weight: 600;
@@ -45,6 +45,12 @@
   margin-inline-end: -0.98em;
   vertical-align: -0.61em;
   fill: none;
-  stroke: var(--color-highlight);
+  stroke: var(--color-accent);
   will-change: transform;
+}
+
+@media (forced-colors: active) {
+  .ring {
+    stroke: currentColor;
+  }
 }

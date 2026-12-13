@@ -113,14 +113,14 @@
   }
 }
 
-/* The thumb index: a band of letters that stays under the header while the list passes. */
+/* The thumb index: a sunlit paddy band of letters that stays under the header while the list passes. */
 .railBand {
   position: sticky;
   top: var(--sticky-top);
   z-index: 1;
   margin-inline: -0.5rem;
   padding: 0.35rem 0.5rem;
-  background: var(--color-surface);
+  background: var(--color-rail-wash);
   border-block: 3px double var(--color-surface-rule);
 }
 
@@ -154,6 +154,7 @@
   place-items: center;
   min-width: 1.75rem;
   min-height: 2.5rem;
+  border-radius: 4px;
   font-family: var(--font-display);
   font-size: 1.1875rem;
   color: var(--color-surface-ink);
@@ -162,6 +163,7 @@
 
 a.letter:hover {
   color: var(--color-link);
+  background: var(--color-wash-lotus);
 }
 
 a.letter:focus-visible {
@@ -217,8 +219,8 @@ a.letter:focus-visible {
     mask-image: linear-gradient(
       to right,
       transparent,
-      #000 var(--fade-start),
-      #000 calc(100% - var(--fade-end)),
+      var(--color-surface-ink) var(--fade-start),
+      var(--color-surface-ink) calc(100% - var(--fade-end)),
       transparent
     );
   }
@@ -270,17 +272,27 @@ a.letter:focus-visible {
   inline-size: 100%;
   max-inline-size: 32rem;
   min-block-size: 2.75rem;
-  padding: 0.25rem 0;
-  border: 0;
-  border-block-end: 1px solid var(--color-surface-ink);
-  border-radius: 0;
-  background: transparent;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--color-control-edge);
+  border-radius: 4px;
+  background: var(--color-surface-raised);
   color: var(--color-surface-ink);
   font: inherit;
   font-size: 1.125rem;
 }
 
 .searchBox:focus-visible {
+  border-color: var(--color-accent);
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .railBand {
+    background: none;
+  }
+
+  a.letter:hover {
+    background: none;
+  }
 }

@@ -33,7 +33,10 @@ export function SearchForm({
         placeholder="Try: focus, anger, Gītā…"
         className={styles.input}
       />
-      <button type="submit" className={cx(cta[variant], styles.button)}>
+      <button
+        type="submit"
+        className={cx(cta[variant], styles.button, variant === 'primary' && styles.primaryButton)}
+      >
         Search
       </button>
     </form>

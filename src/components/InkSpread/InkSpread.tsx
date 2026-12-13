@@ -11,14 +11,15 @@ function pressPoint(event: MouseEvent, control: Element): [string, string] {
 }
 
 /**
- * Ink-spread: a press on anything marked `data-ink` spreads vermilion ink
- * from the point pressed (styles in globals.css). One listener serves the
- * whole site, so the controls stay server components. It only notes where
- * and restarts the animation: being passive, it can't stop or hold up the press.
+ * Ink-spread: a press on anything marked `data-ink` spreads lotus ink (`--color-press-spread`)
+ * from the point pressed (styles in globals.css). One listener serves the whole site, so the
+ * controls stay server components. It skips when reduced motion is active, and being passive,
+ * it never stops or holds up the press.
  */
 export function InkSpread() {
   useEffect(() => {
     const spread = (event: MouseEvent) => {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
       const control = event.target instanceof Element ? event.target.closest('[data-ink]') : null
       if (!(control instanceof HTMLElement)) return
       const [x, y] = pressPoint(event, control)

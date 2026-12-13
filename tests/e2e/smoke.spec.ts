@@ -1,11 +1,10 @@
 import { unfinishedDrawings, unfinishedRules } from './drawings'
 import { expect, gotoReady, scrollsSideways, test } from './fixtures'
-import { breathes, logoLotus } from './lotuses'
 import { READING_PAGES, readingThread, readTo } from './reading'
 import { at, ROUTES_IN_SCOPE } from './routes'
 
 // Firefox, and WebKit in CI: every route renders without errors or sideways scroll, with the
-// wordmark and its lotus, and shows the drawings and rules these browsers can't drive by scroll simply finished.
+// wordmark and its Emblem, and shows the drawings and rules these browsers can't drive by scroll simply finished.
 for (const route of ROUTES_IN_SCOPE) {
   test(`${route.path} renders, its drawings and rules finished`, async ({ page }) => {
     const where = at(page, route.path)
@@ -20,11 +19,15 @@ for (const route of ROUTES_IN_SCOPE) {
     await expect.soft(logo, `${where}: the wordmark`).toHaveText('Care4Mind')
     await expect
       .soft(
-        logo.locator(':is(path, line, polyline, polygon, img, canvas):not(svg[data-lotus] *)'),
-        `${where}: the lotus and a set wordmark`,
+        logo.locator(
+          ':is(path, line, polyline, polygon, img, canvas):not(img[src*="emblem-ring"])',
+        ),
+        `${where}: the Emblem and a set wordmark`,
       )
       .toHaveCount(0)
-    expect.soft(await breathes(logoLotus(page)), `${where}: the logo's lotus rests`).toBe(false)
+    await expect
+      .soft(logo.locator('img[src*="emblem-ring"]'), `${where}: header Emblem`)
+      .toHaveCount(1)
     await expect
       .poll(() => unfinishedDrawings(page), { message: `${where}: unfinished drawings` })
       .toEqual([])

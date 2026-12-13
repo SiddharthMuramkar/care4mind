@@ -1,28 +1,29 @@
 .folio {
   position: relative;
   padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 6vw, 4.5rem);
-  background: var(--color-surface);
+  background: var(--color-ground);
   color: var(--color-surface-ink);
   /* A word longer than its line, as at a large text size, breaks rather than run off the paper. */
   overflow-wrap: break-word;
   --rule-colour: var(--color-highlight);
 }
 
-/* The printer's double rule: it marks the hero, and nothing else takes this variant. */
+/* Madhubani (Mithila) double-line illuminated folio frame on morning-ivory: outer botanical emerald + inner kachni hairline. */
 .frame {
+  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
   box-shadow:
-    inset 0 0 0 10px var(--color-surface),
-    inset 0 0 0 11px color-mix(in srgb, var(--color-surface-ink) 60%, transparent),
-    inset 0 0 0 15px var(--color-surface),
-    inset 0 0 0 16px color-mix(in srgb, var(--color-surface-ink) 35%, transparent),
-    0 30px 60px -20px rgb(0 0 0 / 0.55);
+    inset 0 0 0 9px var(--color-ground),
+    inset 0 0 0 11px var(--color-accent),
+    inset 0 0 0 14px var(--color-ground),
+    inset 0 0 0 15px color-mix(in srgb, var(--color-control-edge) 55%, transparent),
+    0 24px 48px -16px color-mix(in srgb, var(--color-chrome-shadow) 12%, transparent);
 }
 
-/* A reading page's panel: the paper, lifted, with a single thin rule. */
+/* A reading page's panel: morning-ivory paper, lifted, with a single thin rule. */
 .page {
   box-shadow:
     inset 0 0 0 1px var(--color-surface-rule),
-    0 30px 60px -20px rgb(0 0 0 / 0.55);
+    0 24px 48px -16px color-mix(in srgb, var(--color-chrome-shadow) 12%, transparent);
 }
 
 /*
@@ -38,36 +39,78 @@
 
 .corner {
   position: absolute;
-  width: 18px;
-  height: 18px;
-  border: 1px solid color-mix(in srgb, var(--color-surface-ink) 60%, transparent);
-  background: var(--color-surface);
-  transform: rotate(45deg);
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
 }
 
-.corner::after {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  background: var(--color-highlight);
+.cornerSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cornerFrame {
+  fill: var(--color-surface-raised);
+  stroke: var(--color-accent);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.cornerPetal {
+  fill: none;
+  stroke: var(--color-highlight);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.cornerBindu {
+  fill: var(--color-highlight);
 }
 
 .corner[data-corner='tl'] {
-  top: 2px;
-  left: 2px;
+  top: 1px;
+  left: 1px;
 }
 
 .corner[data-corner='tr'] {
-  top: 2px;
-  right: 2px;
+  top: 1px;
+  right: 1px;
 }
 
 .corner[data-corner='bl'] {
-  bottom: 2px;
-  left: 2px;
+  bottom: 1px;
+  left: 1px;
 }
 
 .corner[data-corner='br'] {
-  bottom: 2px;
-  right: 2px;
+  bottom: 1px;
+  right: 1px;
+}
+
+@media (forced-colors: active) {
+  .frame {
+    border: 1px solid CanvasText;
+  }
+
+  .cornerFrame {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .cornerPetal {
+    stroke: CanvasText;
+  }
+
+  .cornerBindu {
+    fill: CanvasText;
+  }
+}
+
+@media (forced-colors: active) and (width >= 48rem) {
+  .page {
+    border: 1px solid CanvasText;
+  }
 }

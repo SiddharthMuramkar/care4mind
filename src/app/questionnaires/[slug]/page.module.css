@@ -13,8 +13,10 @@
   display: grid;
   justify-items: center;
   gap: 0.75rem;
-  padding: 2rem 1rem;
-  border-block: 1px solid var(--color-surface-rule);
+  padding: 2rem 1.5rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 4px;
+  background: var(--color-surface);
   text-align: center;
 }
 
@@ -22,13 +24,21 @@
   appearance: none;
   min-height: 52px;
   padding: 0 2rem;
-  border: 2px dashed var(--color-surface-muted);
-  border-radius: 2px;
-  background: transparent;
+  border: 2px dashed var(--color-control-edge);
+  border-radius: 4px;
+  background: var(--color-surface-raised);
   color: var(--color-surface-muted);
   font: inherit;
   font-size: 1.25rem;
   cursor: not-allowed;
+}
+
+@media (forced-colors: active) {
+  .start,
+  .startButton {
+    background: Canvas;
+    border-color: CanvasText;
+  }
 }
 
 .startNote {

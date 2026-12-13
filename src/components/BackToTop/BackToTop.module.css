@@ -1,7 +1,7 @@
 /*
- * Back to top: an indigo disc edged in lilac, so it shows over the paper and the page alike, fixed
- * at the lower right and kept clear of the screen's safe area (a phone's home bar, a rounded
- * corner). Hidden, it is out of the tab order and out of the accessibility tree.
+ * Back to top: a morning-ivory disc edged in control-edge green, so it stands out over both the
+ * daylight field and ivory folios, fixed at the lower right inside the screen's safe area.
+ * Hidden, it is out of the tab order and out of the accessibility tree.
  */
 .button {
   position: fixed;
@@ -13,10 +13,11 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid var(--color-ink-muted);
+  border: 1px solid var(--color-control-edge);
   border-radius: 50%;
-  background: var(--color-ground);
+  background: var(--color-surface-raised);
   color: var(--color-ink);
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--color-chrome-shadow) 24%, transparent);
   cursor: pointer;
   visibility: hidden;
   opacity: 0;
@@ -40,11 +41,13 @@
 /* Only where a pointer can rest: a touch screen would hold the hover after a tap. */
 @media (hover: hover) {
   .button:hover {
-    border-color: var(--color-ink);
+    border-color: var(--color-accent);
+    background: var(--color-card);
+    color: var(--color-accent);
   }
 }
 
-/* The focus ring is drawn inside the disc, on its own indigo, so it shows over any paper. */
+/* The focus ring is drawn inside the disc, on its own ivory ground, so it shows over any paper. */
 .button:focus-visible {
   outline-offset: -5px;
 }
@@ -62,6 +65,17 @@
     transition:
       opacity var(--duration-quick) var(--ease-out),
       visibility var(--duration-quick);
+  }
+}
+
+@media (forced-colors: active) {
+  .button {
+    box-shadow: none;
+    border-color: ButtonText;
+  }
+
+  .button:hover {
+    background: none;
   }
 }
 

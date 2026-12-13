@@ -63,6 +63,9 @@ export function FlowProgress({ state }: { state: FlowState }) {
       <Progress.Label className="sr-only">Your progress</Progress.Label>
       <Tally parts={state.parts} answers={state.answers} current={progress.part} />
       <Progress.Value className={styles.progressText}>{() => text}</Progress.Value>
+      <Progress.Track className={styles.track} aria-hidden="true">
+        <Progress.Indicator className={styles.indicator} />
+      </Progress.Track>
     </Progress.Root>
   )
 }

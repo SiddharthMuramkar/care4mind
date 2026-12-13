@@ -39,12 +39,12 @@
   gap: 0.5rem;
   padding: 1.75rem 1.5rem 1.5rem;
   background: var(--color-card);
-  border-radius: 2px;
+  border-radius: 4px;
   /* A printed frame: a hairline, paper, and a second hairline inside it. */
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-surface-ink) 40%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-control-edge) 75%, transparent),
     inset 0 0 0 5px var(--color-card),
-    inset 0 0 0 6px color-mix(in srgb, var(--color-surface-ink) 30%, transparent);
+    inset 0 0 0 6px color-mix(in srgb, var(--color-control-edge) 45%, transparent);
   overflow-wrap: anywhere;
 }
 
@@ -53,7 +53,7 @@
   min-width: 0;
 }
 
-/* A vermilion diamond in the frame's top corner, as on the folio. */
+/* A lotus diamond in the frame's top edge, as on the folio. */
 .card::before {
   content: '';
   position: absolute;
@@ -62,7 +62,7 @@
   width: 10px;
   height: 10px;
   background: var(--color-highlight);
-  box-shadow: 0 0 0 3px var(--color-surface);
+  box-shadow: 0 0 0 3px var(--color-ground);
   transform: rotate(45deg);
 }
 
@@ -125,6 +125,14 @@
 
 .card:has(a:active) {
   transform: translateY(1px);
+}
+
+@media (forced-colors: active) {
+  .card {
+    background: Canvas;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

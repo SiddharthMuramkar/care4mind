@@ -13,17 +13,31 @@ import { shareCardText } from '@/lib/metadata'
 /** The size every share card is drawn at: the one WhatsApp, LinkedIn and X all crop well. */
 export const CARD_SIZE = { width: 1200, height: 630 }
 
-/** Press, in paper. Satori cannot read CSS variables, so a unit test keeps these equal to the tokens. */
+/** Kashi Kshetra, in morning-ivory folio. Satori cannot read CSS variables, so a unit test keeps these equal to the tokens. */
 export const CARD_COLOURS = {
-  '--color-surface': '#eadbb6',
-  '--color-surface-ink': '#1d1a2e',
-  '--color-surface-muted': '#5a4a2e',
-  '--color-surface-rule': '#8c7a55',
+  '--kashi-folio': '#fcfdf8',
+  '--color-surface-ink': '#15361e',
+  '--color-surface-muted': '#355d3f',
+  '--color-surface-rule': '#648569',
+  '--kashi-emerald': '#1e6b35',
+  '--color-highlight': '#b8365b',
+  '--color-chrome-ground': '#1b4d2a',
+  '--color-chrome-ink': '#fafdf5',
+  '--color-paddy-fresh': '#579d45',
+  '--color-paddy-mid': '#67a244',
+  '--color-paddy-sun': '#77a743',
 }
-const PAPER = CARD_COLOURS['--color-surface']
+const PAPER = CARD_COLOURS['--kashi-folio']
 const INK = CARD_COLOURS['--color-surface-ink']
 const MUTED = CARD_COLOURS['--color-surface-muted']
 const RULE = CARD_COLOURS['--color-surface-rule']
+const EMERALD = CARD_COLOURS['--kashi-emerald']
+const LOTUS = CARD_COLOURS['--color-highlight']
+const CANOPY = CARD_COLOURS['--color-chrome-ground']
+const CREAM = CARD_COLOURS['--color-chrome-ink']
+const PADDY_FRESH = CARD_COLOURS['--color-paddy-fresh']
+const PADDY_MID = CARD_COLOURS['--color-paddy-mid']
+const PADDY_SUN = CARD_COLOURS['--color-paddy-sun']
 
 /** The text keeps to the left two thirds, so it can never reach the picture at x 800. */
 const TEXT_WIDTH = 656
@@ -112,8 +126,37 @@ export async function shareCard(pattern: string, slug = ''): Promise<ImageRespon
         fontFamily: 'Playfair Text, Tiro Devanagari Sanskrit',
       }}
     >
-      <div style={{ fontSize: 32, color: MUTED, letterSpacing: 2 }}>{config.name}</div>
-      <div style={{ height: 2, background: RULE, marginTop: 20, marginBottom: 56 }} />
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: CARD_SIZE.width,
+          height: 8,
+          backgroundImage: `linear-gradient(90deg, ${PADDY_FRESH}, ${PADDY_MID}, ${PADDY_SUN})`,
+        }}
+      />
+      <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            padding: '6px 18px',
+            borderRadius: 999,
+            background: CANOPY,
+            color: CREAM,
+            fontSize: 22,
+            letterSpacing: 2,
+          }}
+        >
+          {config.name}
+        </div>
+        <div style={{ fontSize: 22, color: EMERALD, letterSpacing: 1.5 }}>Indian psychology</div>
+      </div>
+      <div style={{ display: 'flex', height: 2, marginTop: 20, marginBottom: 56 }}>
+        <div style={{ width: 96, height: 2, background: LOTUS }} />
+        <div style={{ flex: 1, height: 2, background: RULE }} />
+      </div>
       <div
         style={{
           fontFamily: 'Playfair Display, Tiro Devanagari Sanskrit',

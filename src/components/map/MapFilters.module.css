@@ -1,9 +1,11 @@
-/* The Concept map's filters: two rows of buttons set like the A–Z's, with a tally. */
+/* The Concept map's filters: two rows of buttons set on a soft paddy tint, with a tally. */
 .filters {
   display: grid;
   gap: 0.9rem;
-  padding-block: 1rem;
-  border-block: 1px solid var(--color-surface-rule);
+  padding: 1rem;
+  background: var(--color-filter-wash);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 6px;
 }
 
 /* Without JavaScript nothing can filter, and the whole map shows. */
@@ -60,7 +62,7 @@
     margin: -6px;
     padding: 6px;
     scrollbar-width: none;
-    mask-image: linear-gradient(to right, #000 88%, transparent);
+    mask-image: linear-gradient(to right, var(--color-surface-ink) 88%, transparent);
   }
 
   .groupLabel {
@@ -78,9 +80,32 @@
   gap: 0.55rem;
 }
 
-/* A topic's button carries its hue as a rule along its foot. */
+/* A topic's button carries its hue as a rule along its foot, and tints its pressed state in its own hue. */
 .chip[data-topic] {
   box-shadow: inset 0 -3px 0 var(--topic);
+}
+
+.chip[data-topic][aria-pressed='true'] {
+  background: var(--topic-filter);
+  border-color: var(--topic);
+}
+
+@media (forced-colors: active) {
+  .filters {
+    background: none;
+    border-color: CanvasText;
+  }
+
+  .chip[data-topic] {
+    box-shadow: none;
+  }
+
+  .chip[data-topic][aria-pressed='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
 }
 
 .swatch {

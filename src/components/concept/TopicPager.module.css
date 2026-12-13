@@ -11,4 +11,16 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 4px;
+}
+
+.all a:hover {
+  background: var(--color-wash-water);
+}
+
+@media (forced-colors: active) {
+  .all a:hover {
+    background: Canvas;
+  }
 }

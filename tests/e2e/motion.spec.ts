@@ -221,16 +221,13 @@ for (const { path, name } of READING_PAGES) {
   })
 }
 
-test("pointing at and pressing a lotus moves nothing, with reduced motion, and the logo's still leads home", async ({
+test('pointing at and pressing a lotus moves nothing, with reduced motion, and the header link still leads home', async ({
   page,
 }) => {
   await gotoReady(page, '/')
   const main = page.getByRole('main').locator('svg[data-lotus]')
-  const logo = page
-    .getByRole('banner')
-    .getByRole('link', { name: 'Care4Mind home', exact: true })
-    .locator('svg[data-lotus]')
-  for (const lotus of [main.first(), main.last(), logo]) {
+  const home = page.getByRole('banner').getByRole('link', { name: 'Care4Mind home', exact: true })
+  for (const lotus of [main.first(), main.last()]) {
     await lotus.scrollIntoViewIfNeeded()
     const box = await lotus.boundingBox()
     if (!box) continue
@@ -242,7 +239,7 @@ test("pointing at and pressing a lotus moves nothing, with reduced motion, and t
   }
   await expect(page).toHaveURL('/')
   await gotoReady(page, '/concepts/')
-  await logo.click()
+  await home.click()
   await expect(page).toHaveURL('/')
 })
 

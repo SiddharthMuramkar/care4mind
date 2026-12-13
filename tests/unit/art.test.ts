@@ -588,7 +588,7 @@ describe('a slot’s record', () => {
   it('takes over a section head, a topic card and the 404 page', () => {
     const { artFor: head } = createArt(
       [
-        ...ART,
+        ...NO_SLOTS,
         draft('sticker-library', { family: 'sticker', approved: true }),
         draft('sticker-self', { family: 'sticker', approved: true }),
         draft('plate-404', { approved: true }),
@@ -608,7 +608,7 @@ describe('a slot’s record', () => {
 
   it('gives a Traditional text its Pothi at the head and on its card', () => {
     const pothi = draft('pothi-dhammapada', { family: 'sticker', approved: true })
-    const { artFor: head, ownArt: own } = createArt([...ART, pothi], flagsOff())
+    const { artFor: head, ownArt: own } = createArt([...NO_SLOTS, pothi], flagsOff())
     expect(head({ kind: 'work', slug: 'dhammapada' }).id).toBe('pothi-dhammapada')
     expect(own({ kind: 'work', slug: 'dhammapada' })?.id).toBe('pothi-dhammapada')
   })
@@ -679,7 +679,8 @@ describe('shipped', () => {
       .shipped()
       .map(({ id }) => id)
     expect(ids).not.toContain('plate-ahimsa')
-    expect(ids).toHaveLength(22)
+    // 22 kept pictures from the old site + 15 approved Kashi Kshetra generated assets.
+    expect(ids).toHaveLength(37)
   })
 
   it('includes an unapproved picture while the draftArt flag is on', () => {
@@ -751,6 +752,22 @@ describe('artFor and ownArt from @/art', () => {
   it('read this build’s registry', () => {
     expect(artFor({ kind: 'topic', slug: 'mind' }).id).toBe('plate-sage-paints-mind')
     expect(ownArt({ kind: 'questionnaire', slug: 'karmayoga-scale' })?.id).toBe('plate-karma-yoga')
+  })
+
+  it('resolve the fulfilled Kashi Kshetra section heads, topic cards, Pothis and 404 Plate', () => {
+    expect(heroPlates[0]).toBe('plate-varanasi-paddy')
+    expect(heroPlates).toContain('plate-inner-blossoming')
+    expect(artFor({ kind: 'section', key: 'library' }).id).toBe('sticker-library')
+    expect(artFor({ kind: 'section', key: 'inspirational-books' }).id).toBe('sticker-book-lotus')
+    expect(artFor({ kind: 'section', key: 'references' }).id).toBe('sticker-palm-leaf')
+    expect(artFor({ kind: 'section', key: 'notFound' }).id).toBe('plate-404')
+    expect(artFor({ kind: 'topic-card', slug: 'self' }).id).toBe('sticker-self')
+    expect(artFor({ kind: 'topic-card', slug: 'values' }).id).toBe('sticker-values')
+    expect(artFor({ kind: 'topic-card', slug: 'temperament' }).id).toBe('sticker-gunas')
+    for (const [slug, id] of Object.entries(workArt)) {
+      expect(artFor({ kind: 'work', slug }).id, slug).toBe(id)
+      expect(ownArt({ kind: 'work', slug })?.id, slug).toBe(id)
+    }
   })
 
   it('refuse a topic that does not exist, naming it', () => {

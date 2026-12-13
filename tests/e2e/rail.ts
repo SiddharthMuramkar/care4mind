@@ -34,6 +34,7 @@ export async function swipeAcross(page: Page, row: Locator): Promise<string[]> {
     await expect.poll(at, 'the wheel scrolls the row').toBeGreaterThan(before)
     for (const letter of await lettersInView(row)) seen.add(letter)
   }
+  for (const letter of await lettersInView(row)) seen.add(letter)
   return [...seen]
 }
 

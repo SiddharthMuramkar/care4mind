@@ -45,7 +45,11 @@ export default async function NotFound() {
           </div>
           <ul className={styles.links}>
             <li>
-              <Link href={hrefFor({ page: 'home' })} className={cta.primary} data-ink>
+              <Link
+                href={hrefFor({ page: 'home' })}
+                className={cx(cta.primary, styles.homeCta)}
+                data-ink
+              >
                 Go to the homepage
               </Link>
             </li>

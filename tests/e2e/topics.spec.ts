@@ -230,6 +230,12 @@ test('under reduced motion a row lights at once, with nothing inking in', async 
   const [first] = conceptsOf(mind)
   if (!first) throw new Error('The mind topic has a Concept.')
   await card(page, first.name).focus()
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      ),
+  )
   expect((await looks(row(page, plateName(first)))).ink).toBe(INKED)
   const long = await page.evaluate(
     () =>

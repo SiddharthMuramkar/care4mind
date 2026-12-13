@@ -7,7 +7,6 @@ import {
   breathProperties,
   flashesPerSecond,
   isBreath,
-  logoLotus,
   lotuses,
   lotusStarts,
   runningOnTheClock,
@@ -155,11 +154,14 @@ test.describe('pointing and pressing', () => {
     }
   })
 
-  test("pressing the logo's lotus blooms it and still goes home", async ({ page }) => {
+  test('activating Care4Mind home from a subpage navigates home without an animated lotus', async ({
+    page,
+  }) => {
     await gotoReady(page, '/concepts/')
-    await logoLotus(page).click()
+    const home = page.getByRole('banner').getByRole('link', { name: 'Care4Mind home', exact: true })
+    await expect(home.locator('svg[data-lotus]')).toHaveCount(0)
+    await home.click()
     await expect(page).toHaveURL('/')
-    await expect(logoLotus(page)).toHaveAttribute('data-lotus-bloom', 'a')
   })
 
   test("pressing the Menu's lotus leaves the Menu open", { tag: '@only-360' }, async ({ page }) => {

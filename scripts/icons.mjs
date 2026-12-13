@@ -19,15 +19,17 @@ const OUT = join(ROOT, 'src/app/apple-icon.png')
 const SIZE = 180
 const DRAWN = 144
 
-/** --color-ground, from the stylesheet that declares every colour. */
-function ground() {
+/** --color-chrome-ground, from the stylesheet that declares every colour. */
+function chromeGround() {
   const css = readFileSync(join(ROOT, 'src/styles/globals.css'), 'utf8')
-  const declared = (name) => new RegExp(`${name}:\\s*([^;]+);`).exec(css)?.[1]?.trim()
-  let colour = declared('--color-ground')
+  const declared = (/** @type {string} */ name) =>
+    new RegExp(`${name}:\\s*([^;]+);`).exec(css)?.[1]?.trim()
+  let colour = declared('--color-chrome-ground')
   // The token names a primitive colour with var(); follow it there.
-  for (let alias; (alias = /^var\((--[\w-]+)\)$/.exec(colour ?? ''));) colour = declared(alias[1])
+  for (let alias; (alias = /^var\((--[\w-]+)\)$/.exec(colour ?? ''));)
+    colour = declared(alias[1] ?? '')
   if (!colour?.startsWith('#'))
-    throw new Error('src/styles/globals.css declares no --color-ground.')
+    throw new Error('src/styles/globals.css declares no --color-chrome-ground.')
   return colour
 }
 
@@ -35,13 +37,13 @@ const icon = `data:image/svg+xml;base64,${readFileSync(ICON).toString('base64')}
 const { chromium } = await import('@playwright/test')
 const browser = await chromium.launch()
 try {
-  // Dark, as the ground is dark: the icon's own dark colours (paper ink, not vermilion) are drawn.
+  // Dark, on the paddy canopy chrome: marigold strokes and dew-cream centre on #1b4d2a.
   const page = await browser.newPage({
     viewport: { width: SIZE, height: SIZE },
     colorScheme: 'dark',
   })
   await page.setContent(
-    `<!doctype html><body style="margin:0;height:100vh;display:grid;place-items:center;background:${ground()}">` +
+    `<!doctype html><body style="margin:0;height:100vh;display:grid;place-items:center;background:${chromeGround()}">` +
       `<img src="${icon}" width="${DRAWN}" height="${DRAWN}" alt=""></body>`,
   )
   await page.locator('img').evaluate((image) => {

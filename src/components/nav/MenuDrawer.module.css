@@ -40,7 +40,7 @@
     inset 1px 0 0 var(--color-drawer-line),
     inset 7px 0 0 var(--color-drawer),
     inset 8px 0 0 color-mix(in srgb, var(--color-highlight) 55%, transparent),
-    -2rem 0 4rem -2rem color-mix(in srgb, var(--color-ground) 85%, transparent);
+    -2rem 0 4rem -2rem color-mix(in srgb, var(--color-chrome-shadow) 40%, transparent);
   transform: translateX(var(--drawer-swipe-movement-x, 0px));
   outline: 0;
   touch-action: pan-y;
@@ -121,7 +121,7 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0 0.75rem 0 0.55rem;
-  border: 1px solid color-mix(in srgb, var(--color-drawer-ink) 35%, transparent);
+  border: 1px solid var(--color-control-edge);
   border-radius: 2px;
   background: none;
   color: var(--color-drawer-ink);
@@ -132,6 +132,7 @@
 
 .close:hover {
   border-color: var(--color-drawer-ink);
+  background: var(--color-surface);
 }
 
 .closeGlyph {
@@ -331,5 +332,10 @@
 @media (forced-colors: active) {
   .sheet {
     border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .close:hover {
+    background: none;
   }
 }

@@ -26,6 +26,10 @@ export interface CycleNode {
   at: Point
   /** How the list runs its lines together: the words of one name, a gloss, or a pair. */
   joined: 'name' | 'gloss' | 'pair'
+  /** Which of Kashi Kshetra's five palette hues frames this stage. */
+  tone?: 1 | 2 | 3 | 4 | 5
+  /** Background plate dimensions behind the label, kept clear of arrow tips. */
+  plate?: { x: number; y: number; width: number; height: number }
 }
 
 const karmabija: CycleNode = {
@@ -33,6 +37,8 @@ const karmabija: CycleNode = {
   lines: [{ runs: [sa('Karmabija')], strike: 2.31 }],
   at: [905, 172],
   joined: 'name',
+  tone: 1,
+  plate: { x: 813, y: 136, width: 184, height: 58 },
 }
 
 const dharmabaddha: CycleNode = {
@@ -40,6 +46,8 @@ const dharmabaddha: CycleNode = {
   lines: [{ runs: [sa('Dharmabaddha')] }, { runs: [sa('Kama'), en(' (Desire)')] }],
   at: [905, 404],
   joined: 'name',
+  tone: 2,
+  plate: { x: 789, y: 366, width: 232, height: 90 },
 }
 
 const nischayam: CycleNode = {
@@ -47,6 +55,8 @@ const nischayam: CycleNode = {
   lines: [{ runs: [sa('Nischayam')] }, { runs: [en('Resolve')] }],
   at: [540, 650],
   joined: 'gloss',
+  tone: 3,
+  plate: { x: 436, y: 612, width: 208, height: 88 },
 }
 
 const karma: CycleNode = {
@@ -54,6 +64,8 @@ const karma: CycleNode = {
   lines: [{ runs: [sa('Karma')] }, { runs: [en('Action')] }],
   at: [150, 438],
   joined: 'gloss',
+  tone: 4,
+  plate: { x: 72, y: 400, width: 156, height: 88 },
 }
 
 const karmaphala: CycleNode = {
@@ -64,6 +76,8 @@ const karmaphala: CycleNode = {
   ],
   at: [165, 168],
   joined: 'pair',
+  tone: 5,
+  plate: { x: 57, y: 128, width: 216, height: 94 },
 }
 
 /** The five that stand on the circle, clockwise from the top right. */

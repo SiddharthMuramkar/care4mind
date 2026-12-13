@@ -68,8 +68,14 @@
   text-underline-offset: 0.2em;
 }
 
+.verse:hover .opening,
+.verse:focus-visible .opening {
+  color: var(--color-link);
+}
+
 .verse:hover .locator,
 .verse:focus-visible .locator {
+  color: var(--color-link-hover);
   text-decoration-thickness: 2px;
 }
 

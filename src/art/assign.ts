@@ -106,11 +106,11 @@ export const questionnaireArt: Readonly<Record<string, PictureId>> = {
 
 /** The Plate viewer's paintings, in order. */
 export const heroPlates = [
-  'plate-jeweller',
-  'plate-sculptor',
+  'plate-varanasi-paddy',
   'plate-farmers',
-  'plate-jeweller-woman',
-  'plate-painter-bowl',
-  'plate-painter-birds',
+  'plate-inner-blossoming',
   'plate-karma-yoga',
+  'plate-painter-bowl',
+  'plate-sculptor',
+  'plate-jeweller-woman',
 ] as const satisfies readonly ArtId[]

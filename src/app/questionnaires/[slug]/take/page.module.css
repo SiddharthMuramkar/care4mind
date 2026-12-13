@@ -18,6 +18,15 @@
   gap: 1rem;
   padding: clamp(1.25rem, 4vw, 2rem);
   border: 2px solid var(--color-highlight);
+  border-radius: 4px;
+  background: var(--color-wash-lotus);
+}
+
+@media (forced-colors: active) {
+  .noscript {
+    background: Canvas;
+    border-color: CanvasText;
+  }
 }
 
 /* The end screen's Source heading, a step below the result's; the notice without JavaScript takes it too. */

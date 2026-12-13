@@ -82,14 +82,14 @@ describe('the skip link', () => {
 })
 
 describe('the focus outline', () => {
-  it('draws a 3 px solid outline in the gold focus colour', () => {
+  it('draws a 3 px solid outline in the emerald focus colour', () => {
     const css = readFileSync(join(process.cwd(), 'src/styles/globals.css'), 'utf8')
     const rule = /(?:^|\n)\s*:focus-visible\s*\{([^}]*)\}/.exec(css)?.[1] ?? ''
     expect(rule).toMatch(/outline:\s*3px solid var\(--color-focus\)/)
-    // The token blocks alone: a paper surface remaps the token further down the sheet.
+    // The token blocks alone: a chrome surface remaps the token further down the sheet.
     const declarations = customProperties(css.slice(0, css.indexOf('@layer base')))
-    // Typed out, not read from the token, so repointing the token fails: turmeric-light gold.
-    expect(resolveColour('var(--color-focus)', declarations)).toBe('#f6c453')
+    // Typed out, not read from the token, so repointing the token fails: Kashi botanical emerald.
+    expect(resolveColour('var(--color-focus)', declarations)).toBe('#1e6b35')
   })
 })
 

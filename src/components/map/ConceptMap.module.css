@@ -262,7 +262,7 @@
 }
 
 .point[data-faint] .mark {
-  background: var(--color-surface);
+  background: var(--color-ground);
 }
 
 /*
@@ -485,6 +485,29 @@
 
   .row::after {
     transition: transform var(--duration-quick) var(--ease-out);
+  }
+}
+
+@media (forced-colors: active) {
+  .ring,
+  .arc,
+  .stillArc,
+  .line {
+    stroke: CanvasText;
+  }
+
+  .mark {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+
+  .stillMark {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .numeral {
+    fill: CanvasText;
   }
 }
 

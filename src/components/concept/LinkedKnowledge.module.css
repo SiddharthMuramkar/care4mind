@@ -1,13 +1,16 @@
 /*
- * Linked knowledge, set like a scholar's index of cross-references: each group headed like a line
- * of contents with its count, each entry joined to its note by a dotted leader. The leaders ink in
- * from the centre as they come into view; drawn finished wherever there is no scrolling to follow.
+ * Linked knowledge, set like a scholar's index of cross-references on an airy pastel paddy-mint
+ * leaf with Ganga sky-water group headers: each group headed like a line of contents with its
+ * count, each entry joined to its note by a dotted leader.
  */
 .panel {
   display: grid;
   gap: 1.75rem;
-  padding-top: 1.5rem;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  border: 1px solid var(--color-rule-strong);
   border-top: 3px double var(--color-surface-rule);
+  border-radius: 4px;
+  background: var(--color-surface);
   scroll-margin-top: 1.5rem;
 }
 
@@ -36,10 +39,13 @@
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 4px;
+  background: var(--color-wash-water);
   font-family: var(--font-text);
   font-weight: 600;
   font-size: var(--text-large);
-  color: var(--color-surface-muted);
+  color: var(--color-surface-ink);
 }
 
 .count {
@@ -198,9 +204,30 @@
   }
 }
 
+@media (forced-colors: active) {
+  .panel {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .groupTitle {
+    background: Canvas;
+    border: 1px solid CanvasText;
+  }
+}
+
 @media print {
   .panel {
     break-before: auto;
+    padding: 1.5rem 0 0;
+    border-inline: 0;
+    border-bottom: 0;
+    background: none;
+  }
+
+  .groupTitle {
+    background: none;
+    padding-inline: 0;
   }
 
   .ink {

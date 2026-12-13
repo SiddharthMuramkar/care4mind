@@ -267,7 +267,7 @@ test("the Plate viewer's buttons keep their edges and their arrows", async ({ pa
 test('the lightbox keeps its edge, and its Close button its own', async ({ page }) => {
   await gotoReady(page, '/')
   await page.getByRole('button', { name: /^Open whole: / }).click()
-  const lightbox = page.getByRole('dialog', { name: 'The jeweller', exact: true })
+  const lightbox = page.getByRole('dialog', { name: 'The paddy fields of Kashi', exact: true })
   await expect(lightbox).toBeVisible()
   await expectVisibleEdge(lightbox, 'lightbox')
   await expectVisibleEdge(lightbox.getByRole('button', { name: 'Close' }), 'Close')

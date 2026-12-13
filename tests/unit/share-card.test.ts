@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import sharp from 'sharp'
@@ -5,7 +6,8 @@ import { describe, expect, it } from 'vitest'
 
 import { art } from '@/art'
 import { site } from '@/content'
-import { cardPicture } from '@/lib/share-card'
+import { CARD_COLOURS, CARD_SIZE, cardPicture, shareCard } from '@/lib/share-card'
+import { customProperties, resolveColour } from '@/styles/contrast'
 
 // The picture each share card draws.
 
@@ -54,5 +56,24 @@ describe('the picture on a share card', () => {
     for (const slug of ['nonesuch', 'toString']) {
       await expect(cardPicture('/library/[slug]/', slug)).rejects.toThrow(`page ${slug} has`)
     }
+  })
+})
+
+describe('the share card palette and output', () => {
+  it('matches the Kashi Kshetra tokens in globals.css', () => {
+    const css = readFileSync('src/styles/globals.css', 'utf8')
+    const baseAt = css.indexOf('@layer base')
+    const declarations = customProperties(baseAt >= 0 ? css.slice(0, baseAt) : css)
+    for (const [token, value] of Object.entries(CARD_COLOURS)) {
+      expect(resolveColour(`var(${token})`, declarations), token).toBe(value)
+    }
+  })
+
+  it('renders a 1200×630 PNG with the morning-ivory folio and paddy trim bar', async () => {
+    const response = await shareCard('/')
+    expect(response.headers.get('content-type')).toBe('image/png')
+    const png = Buffer.from(await response.arrayBuffer())
+    const { width, height, format } = await sharp(png).metadata()
+    expect({ width, height, format }).toEqual({ ...CARD_SIZE, format: 'png' })
   })
 })

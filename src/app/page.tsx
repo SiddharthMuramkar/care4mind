@@ -58,7 +58,12 @@ export default async function HomePage() {
             <p className={styles.ctas}>
               {heroLinks(page.hero, startHereListed).map((link, i) =>
                 i === 0 ? (
-                  <Link key={link.href} href={link.href} className={cta.primary} data-ink>
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cx(cta.primary, styles.primaryCta)}
+                    data-ink
+                  >
                     {link.label}
                   </Link>
                 ) : (
@@ -112,7 +117,11 @@ export default async function HomePage() {
           <section id="on-your-mind" className={styles.slot} />
         )}
 
-        <section id="topics" className={styles.section} aria-labelledby="topics-title">
+        <section
+          id="topics"
+          className={cx(styles.section, styles.topicsBand)}
+          aria-labelledby="topics-title"
+        >
           <h2 id="topics-title" className={styles.sectionTitle}>
             Explore by topic
           </h2>
@@ -154,23 +163,31 @@ export default async function HomePage() {
 
         <OrnamentRule className={styles.rule} />
 
-        <section id="how-it-works" className={styles.section} aria-labelledby="how-it-works-title">
+        <section
+          id="how-it-works"
+          className={cx(styles.section, styles.howItWorksBand)}
+          aria-labelledby="how-it-works-title"
+        >
+          <FolkBorder variant="rule-dots" className={styles.waterBorder} />
           <h2 id="how-it-works-title" className={styles.sectionTitle}>
             How it works
           </h2>
           <p className={styles.sectionIntro}>
             <Text text={page.howItWorks} />
           </p>
+          <FolkBorder variant="rule-dots" className={styles.waterBorder} />
         </section>
 
         <OrnamentRule className={styles.rule} />
 
         <section
           id="who-behind"
-          className={cx(styles.section, styles.whoBehind)}
+          className={cx(styles.section, styles.whoBehind, styles.whoBehindBand)}
           aria-labelledby="who-behind-title"
         >
-          <Emblem variant="ring" size={120} decorative={false} className={styles.emblem} />
+          <div className={styles.emblem}>
+            <Emblem variant="ring" size={120} decorative={false} className={styles.emblemImg} />
+          </div>
           <h2 id="who-behind-title" className={styles.sectionTitle}>
             Who’s behind this
           </h2>

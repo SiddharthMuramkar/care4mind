@@ -33,9 +33,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#151a3d',
-  // Dark from the first byte, before the stylesheet arrives: no white canvas on the indigo page.
-  colorScheme: 'dark',
+  themeColor: '#1b4d2a',
+  // Light from the first byte, before the stylesheet arrives: morning daylight field canvas.
+  colorScheme: 'light',
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {

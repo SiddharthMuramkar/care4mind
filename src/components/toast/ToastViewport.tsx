@@ -12,8 +12,9 @@ const manager = Toast.createToastManager<Pick<ToastMessage, 'lang'>>()
 
 /**
  * Base UI's Toast, loaded with the first toast(): one polite live region in the corner, each
- * toast a dark slip sealed in vermilion, its tick inking in as it arrives. A toast stays 6 s,
- * longer while the pointer or focus is on it, and goes with Dismiss, a swipe or F6 then Escape.
+ * toast a morning-ivory slip edged in emerald, its seal tick inking in as it arrives. A toast
+ * stays 6 s, longer while the pointer or focus is on it, and goes with Dismiss, a swipe or F6
+ * then Escape.
  */
 export function ToastViewport() {
   useEffect(() => {

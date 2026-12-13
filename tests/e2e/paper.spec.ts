@@ -6,12 +6,16 @@ import { expectPaperFocusRing } from './paper'
 /** The colour scheme the browser draws an element's scrollbars and native controls in. */
 const scheme = (element: Locator) => element.evaluate((node) => getComputedStyle(node).colorScheme)
 
-// The indigo page asks for dark scrollbars, controls and canvas; every paper surface on it for light ones.
+// Hybrid Kashi polarity: daylight pages ask for light scrollbars and controls, paddy canopy chrome [data-chrome] asks for dark, and every paper surface asks for light.
 test.describe('the colour scheme', () => {
-  test('is dark on the page and light inside a folio and a card', async ({ page }) => {
+  test('is light on the daylight page, dark in the paddy canopy chrome, and light inside a folio and a card', async ({
+    page,
+  }) => {
     await gotoReady(page, '/')
-    expect(await scheme(page.locator('html'))).toBe('dark')
-    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark')
+    expect(await scheme(page.locator('html'))).toBe('light')
+    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light')
+    expect(await scheme(page.getByRole('banner'))).toBe('dark')
+    expect(await scheme(page.getByRole('contentinfo'))).toBe('dark')
     const folio = page.locator('main [data-paper]').first()
     expect(await scheme(folio)).toBe('light')
     const card = page.locator('#featured').getByRole('article').first()
@@ -20,7 +24,7 @@ test.describe('the colour scheme', () => {
 
   test('is light inside a form on paper', async ({ page }) => {
     await gotoReady(page, '/search/')
-    expect(await scheme(page.locator('html'))).toBe('dark')
+    expect(await scheme(page.locator('html'))).toBe('light')
     expect(await scheme(page.getByRole('main').getByRole('searchbox').first())).toBe('light')
   })
 

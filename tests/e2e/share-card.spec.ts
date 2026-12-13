@@ -15,7 +15,7 @@ function pngSize(bytes: Buffer): { width: number; height: number } {
 }
 
 /** Paper, as a share card is printed on it (`--color-surface`). */
-const PAPER = [234, 219, 182] as const
+const PAPER = [252, 253, 248] as const
 
 /** How far a pixel's colour must be from paper, summed across its channels, to count as ink. */
 const INK_DISTANCE = 60
