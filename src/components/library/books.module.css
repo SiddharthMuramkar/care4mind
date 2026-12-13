@@ -42,7 +42,10 @@
   display: grid;
   align-content: start;
   gap: 0.35rem;
-  padding-inline-start: 1.25rem;
+  padding: 1.25rem 1.25rem 1.25rem 1.85rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 4px;
+  background: var(--color-surface);
   scroll-margin-top: calc(var(--sticky-top) + 1.5rem);
   overflow-wrap: anywhere;
 }
@@ -56,8 +59,8 @@
 .book::before {
   content: '';
   position: absolute;
-  top: 0.3rem;
-  left: 0;
+  top: 1.4rem;
+  left: 0.75rem;
   width: 0.4rem;
   height: 2.6rem;
   border-radius: 1px;
@@ -66,11 +69,11 @@
 }
 
 .book[data-tone='ground'] {
-  --tone: var(--color-ground);
+  --tone: var(--color-chrome-ground);
 }
 
 .book[data-tone='paper'] {
-  --tone: color-mix(in srgb, var(--color-surface) 45%, var(--color-ink));
+  --tone: var(--color-wash-marigold);
 }
 
 .book[data-tone='accent'] {
@@ -118,10 +121,18 @@
   font-size: var(--text-base);
 }
 
-/* The entry a spine leads to: a vermilion wash for a moment's reading, and its band set in it. */
+/* The entry a spine leads to: a lotus wash for a moment's reading, and its band set in it. */
 .book:target {
-  background: var(--color-highlight-wash-8);
-  box-shadow: 0 0 0 0.6rem var(--color-highlight-wash-8);
+  background: var(--color-wash-lotus);
+  border-color: var(--color-highlight);
+}
+
+@media (forced-colors: active) {
+  .book,
+  .book:target {
+    background: Canvas;
+    border-color: CanvasText;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

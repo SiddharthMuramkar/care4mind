@@ -77,7 +77,9 @@ test.describe('the opening folio', () => {
     // The hero Plate and the Emblem are the two pictures that speak; the rest stay out of the way.
     const main = page.getByRole('main')
     await expect(main.getByRole('img')).toHaveCount(2)
-    await expect(main.getByRole('img', { name: /^A jeweller in a maroon turban/ })).toBeVisible()
+    await expect(
+      main.getByRole('img', { name: /^A woman tending green Varanasi paddy fields/ }),
+    ).toBeVisible()
     await expect(page.locator('figure:has([data-hero-plate]) figcaption')).toBeVisible()
     await expect(main.getByRole('img', { name: /^Care4Mind's emblem/ })).toHaveCount(1)
     await expect(

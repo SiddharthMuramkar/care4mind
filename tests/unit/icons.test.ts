@@ -9,9 +9,11 @@ import { customProperties, resolveColour } from '@/styles/contrast'
 
 const iconSvg = () => readFileSync('src/app/icon.svg', 'utf8')
 
-/** Every colour token in the global stylesheet, by name, resolved: ground → #151a3d. */
+/** Every root colour token in the global stylesheet, by name, resolved: ground → #eef7e6. */
 function colourTokens(): Map<string, string> {
-  const declarations = customProperties(readFileSync('src/styles/globals.css', 'utf8'))
+  const css = readFileSync('src/styles/globals.css', 'utf8')
+  const baseAt = css.indexOf('@layer base')
+  const declarations = customProperties(baseAt >= 0 ? css.slice(0, baseAt) : css)
   return new Map(
     Object.entries(declarations)
       .filter(([name]) => name.startsWith('--color-'))
@@ -48,15 +50,16 @@ describe('the tab icon, icon.svg', () => {
   it('is drawn in lines: the petals stroked and unfilled, and no disc behind them', () => {
     const svg = iconSvg()
     expect(elements(svg, 'g')).toContainEqual(
-      expect.objectContaining({ fill: 'none', stroke: colourTokens().get('highlight') }),
+      expect.objectContaining({ fill: 'none', stroke: colourTokens().get('chrome-ground') }),
     )
     expect(elements(svg, 'circle'), 'circles in the icon beside its dot').toHaveLength(1)
   })
 
-  it('turns to the paper ink on a dark tab bar, where vermilion lines would sink', () => {
+  it('turns to marigold and dew cream on a dark tab bar, where canopy strokes would sink', () => {
     const svg = iconSvg()
     expect(svg).toContain('prefers-color-scheme: dark')
-    expect(svg).toContain(colourTokens().get('ink'))
+    expect(svg).toContain(colourTokens().get('chrome-link'))
+    expect(svg).toContain(colourTokens().get('chrome-ink'))
   })
 
   it('paints only in colour tokens, as an SVG served on its own can’t read var()', () => {
@@ -97,12 +100,12 @@ describe('the home-screen icon, apple-icon.png', () => {
 })
 
 describe('the web manifest', () => {
-  it('is coloured with the ground', async () => {
-    const ground = colourTokens().get('ground')
+  it('is coloured with the canopy chrome theme and daylight field ground', async () => {
+    const tokens = colourTokens()
     const { theme_color, background_color } = await manifest()
     expect({ theme_color, background_color }).toEqual({
-      theme_color: ground,
-      background_color: ground,
+      theme_color: tokens.get('chrome-ground'),
+      background_color: tokens.get('ground'),
     })
   })
 

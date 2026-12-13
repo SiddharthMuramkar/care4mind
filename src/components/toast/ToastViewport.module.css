@@ -1,6 +1,6 @@
 /*
- * Toasts: dark slips edged in turmeric, at the foot of a phone's screen and in the corner of a
- * computer's. Newer ones lie in front, older ones peek out behind until pointed at. They move
+ * Toasts: morning-ivory slips edged in emerald, at the foot of a phone's screen and in the corner
+ * of a computer's. Newer ones lie in front, older ones peek out behind until pointed at. They move
  * by transform and opacity, and only when motion is welcome.
  */
 .viewport {
@@ -32,7 +32,8 @@
   border-radius: 3px;
   background: var(--color-toast);
   color: var(--color-toast-ink);
-  box-shadow: 0 1.25rem 2.5rem -1.25rem color-mix(in srgb, var(--color-ground) 90%, transparent);
+  box-shadow: 0 1.25rem 2.5rem -1.25rem
+    color-mix(in srgb, var(--color-chrome-shadow) 38%, transparent);
   transform-origin: bottom center;
   transform: translateX(var(--toast-swipe-movement-x))
     translateY(calc(var(--toast-swipe-movement-y) - var(--toast-index) * var(--peek)))
@@ -174,11 +175,22 @@
   cursor: pointer;
 }
 
-.close:hover {
+.close:is(:hover, :focus-visible) {
   color: var(--color-toast-ink);
+  background: var(--color-surface);
 }
 
 .closeGlyph {
   width: 18px;
   height: 18px;
+}
+
+@media (forced-colors: active) {
+  .toast {
+    box-shadow: none;
+  }
+
+  .close:is(:hover, :focus-visible) {
+    background: none;
+  }
 }

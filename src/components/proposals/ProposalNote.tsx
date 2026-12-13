@@ -21,7 +21,7 @@ export interface ProposalNoteProps {
  */
 export function ProposalNote({ children, className, here = false }: ProposalNoteProps) {
   return (
-    <span className={cx(styles.note, className)}>
+    <span className={cx(styles.note, Boolean(children) && styles.callout, className)}>
       {here ? (
         <span className={styles.label}>Proposal</span>
       ) : (

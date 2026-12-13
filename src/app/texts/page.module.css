@@ -8,7 +8,7 @@
 
 .fleuron {
   margin-top: 0.5rem;
-  color: var(--color-surface-muted);
+  color: var(--color-highlight);
 }
 
 .shelf {
@@ -17,7 +17,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
-  gap: clamp(1rem, 3vw, 1.75rem);
+  gap: clamp(1.25rem, 3vw, 2rem);
 }
 
 .item {

@@ -1,15 +1,37 @@
-/* The colophon: the wordmark, the whole site in a few columns, and the imprint beneath. */
+/* The colophon: paddy-canopy band with wordmark, full navigation columns, and imprint beneath. */
 .footer {
+  position: relative;
   margin-top: clamp(4rem, 10vw, 7rem);
-  padding: 2rem 0 3rem;
+  padding: 2.5rem 0 3rem;
+  background: var(--color-ground);
+  color: var(--color-ink);
   border-top: 1px solid var(--color-line);
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--color-paddy-fresh),
+    var(--color-paddy-mid),
+    var(--color-paddy-sun),
+    var(--color-accent),
+    var(--color-paddy-sun),
+    var(--color-paddy-mid),
+    var(--color-paddy-fresh)
+  );
+  pointer-events: none;
 }
 
 .fleuron {
   display: block;
   width: 8rem;
   margin: 0 auto 2.5rem;
-  color: var(--color-highlight);
+  color: var(--color-accent);
 }
 
 .inner {
@@ -40,6 +62,35 @@
   flex-wrap: wrap;
   align-items: center;
   column-gap: 0.75rem;
+}
+
+.emblemHalo {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.emblemHalo::before {
+  content: '';
+  position: absolute;
+  inset: -0.375rem;
+  z-index: -1;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--color-paddy-sun) 42%, var(--color-surface)) 0%,
+    color-mix(in srgb, var(--color-paddy-fresh) 24%, transparent) 54%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.emblem {
+  display: block;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-ink-muted) 45%, transparent);
 }
 
 .motto {
@@ -124,6 +175,10 @@
   transition: transform var(--duration-quick) var(--ease-out);
 }
 
+.head:is(:hover, :focus-visible) {
+  color: var(--color-link);
+}
+
 .head:is(:hover, :focus-visible)::after {
   transform: none;
 }
@@ -152,10 +207,12 @@
 
 /* A list of pages reads as links without a line under each; one shows on hover and focus. */
 .link {
+  color: var(--color-link);
   text-decoration-line: none;
 }
 
 .link:is(:hover, :focus-visible) {
+  color: var(--color-link-hover);
   text-decoration-line: underline;
 }
 
@@ -228,6 +285,7 @@
   width: 6px;
   height: 6px;
   background: var(--topic);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink-muted) 60%, transparent);
   transform: translateY(-0.2em) rotate(45deg);
 }
 
@@ -264,6 +322,30 @@
 /* The help line comes first, in ink, so it reads before the credit. */
 .help {
   color: var(--color-ink);
+}
+
+@media (forced-colors: active) {
+  .footer {
+    border-top: 1px solid CanvasText;
+  }
+
+  .footer::before {
+    display: none;
+  }
+
+  .emblemHalo::before {
+    display: none;
+  }
+
+  .emblem {
+    box-shadow: none;
+  }
+
+  .topic::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+    box-shadow: none;
+  }
 }
 
 /* A printed page is its content alone: the footer stays off paper. */

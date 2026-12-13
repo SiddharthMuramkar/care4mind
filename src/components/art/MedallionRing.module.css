@@ -1,18 +1,39 @@
-/* The ring takes its topic's colour where a Medallion sets one. */
+/* Mithila double botanical ring with a warm pastel daylight halo; takes its topic colour when set. */
 .ring {
   position: absolute;
   inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  color: var(--topic, var(--color-ring));
+  border-radius: 50%;
+  color: var(--topic, var(--color-accent));
+  background: radial-gradient(
+    circle closest-side,
+    transparent 85%,
+    color-mix(in srgb, var(--color-wash-marigold) 78%, transparent) 90%,
+    color-mix(in srgb, var(--color-wash-paddy) 45%, transparent) 97%,
+    transparent 100%
+  );
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--color-chrome-shadow) 12%, transparent);
   pointer-events: none;
+}
+
+.dots,
+.marigold {
+  stroke: color-mix(in srgb, var(--color-chrome-accent) 45%, var(--color-cycle-arrow-1));
 }
 
 /* An SVG root keeps a colour set on it even in forced colours, so hand it the theme's own. */
 @media (forced-colors: active) {
   .ring {
     color: CanvasText;
+    background: none;
+    box-shadow: none;
+  }
+
+  .dots,
+  .marigold {
+    stroke: currentColor;
   }
 }
 

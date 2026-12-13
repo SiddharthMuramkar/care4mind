@@ -19,12 +19,17 @@
   display: block;
   width: 150px;
   height: auto;
+  border-radius: 3px;
+  box-shadow: 0 8px 20px -10px var(--color-paper-shadow);
 }
 
 .circle {
   height: 150px;
   border-radius: 50%;
   object-fit: cover;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-accent) 28%, transparent),
+    0 10px 24px -10px var(--color-paper-shadow);
 }
 
 @media (width >= 48rem) {
@@ -58,6 +63,11 @@
   cursor: zoom-in;
 }
 
+.open:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
 /* Round over a round picture, so that its focus ring follows the circle. */
 .circle + .open {
   border-radius: 50%;
@@ -67,4 +77,11 @@
   font-size: var(--text-small);
   color: var(--color-surface-muted);
   text-align: center;
+}
+
+@media (forced-colors: active) {
+  .picture,
+  .circle {
+    box-shadow: none;
+  }
 }

@@ -53,12 +53,15 @@
   outline: none;
 }
 
-/* The part's instructions, set as a rubric between hairlines. */
+/* The part's instructions, set as a rubric on a pastel paddy-mint leaf. */
 .instructions {
   max-width: 62ch;
   margin-top: 0.4rem;
-  padding: 0.9rem 0;
-  border-block: 1px solid color-mix(in srgb, var(--color-surface-rule) 70%, transparent);
+  padding: 0.95rem 1.25rem;
+  border-block: 1px solid var(--color-rule-strong);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: 0 4px 4px 0;
+  background: var(--color-surface);
   font-style: italic;
   line-height: 1.65;
 }
@@ -106,8 +109,9 @@
   display: grid;
   gap: 0.75rem;
   padding: 1.25rem clamp(1rem, 4vw, 1.75rem);
-  border: 2px solid var(--color-surface-link);
-  background: var(--color-surface-pale-50);
+  border: 2px solid var(--color-highlight);
+  border-radius: 4px;
+  background: var(--color-wash-lotus);
   scroll-margin-top: calc(var(--sticky-top) + 6rem);
 }
 
@@ -241,17 +245,20 @@
 
 /* The result: a plate left blank for the printer, captioned as a placeholder. */
 .plate {
+  --plate-leaf: color-mix(in srgb, var(--color-wash-marigold) 30%, var(--color-surface-raised));
   position: relative;
   display: grid;
   justify-items: center;
   gap: 1rem;
   margin: 0.75rem 0 0;
   padding: clamp(2rem, 6vw, 3rem) clamp(1.25rem, 5vw, 3rem) clamp(1.5rem, 5vw, 2.5rem);
+  background: var(--plate-leaf);
+  border-radius: 4px;
   text-align: center;
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--color-surface-ink) 55%, transparent),
-    inset 0 0 0 6px var(--color-surface),
-    inset 0 0 0 7px color-mix(in srgb, var(--color-surface-ink) 30%, transparent);
+    inset 0 0 0 1px color-mix(in srgb, var(--color-highlight) 55%, transparent),
+    inset 0 0 0 6px var(--plate-leaf),
+    inset 0 0 0 7px color-mix(in srgb, var(--color-accent) 40%, transparent);
 }
 
 .plateLabel {
@@ -260,7 +267,7 @@
   left: 50%;
   translate: -50% -50%;
   padding: 0 0.85rem;
-  background: var(--color-surface);
+  background: var(--color-ground);
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--color-surface-link);
@@ -270,7 +277,20 @@
 .plateOrnament {
   width: 7.5rem;
   height: auto;
-  color: var(--color-surface-muted);
+  color: var(--color-highlight);
+}
+
+@media (forced-colors: active) {
+  .instructions,
+  .summary,
+  .plate {
+    background: Canvas;
+  }
+
+  .plate {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
 }
 
 .plateText {

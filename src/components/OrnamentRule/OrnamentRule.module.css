@@ -7,8 +7,14 @@
 }
 
 .line {
-  height: 1px;
-  background: currentColor;
+  height: 1.5px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to left,
+    var(--color-accent),
+    color-mix(in srgb, var(--color-highlight) 50%, transparent) 65%,
+    transparent
+  );
 }
 
 .line:first-child {
@@ -17,10 +23,22 @@
 
 .line:last-child {
   transform-origin: left;
+  background: linear-gradient(
+    to right,
+    var(--color-accent),
+    color-mix(in srgb, var(--color-highlight) 50%, transparent) 65%,
+    transparent
+  );
 }
 
 .fleuron {
   width: 6rem;
+}
+
+@media (forced-colors: active) {
+  .line {
+    background: CanvasText;
+  }
 }
 
 @keyframes ink-in {

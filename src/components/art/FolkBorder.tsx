@@ -7,49 +7,83 @@ import styles from './FolkBorder.module.css'
 /** The strip's height in CSS pixels. */
 const HEIGHT = 12
 
-/** A dot; `accent` takes the second colour. */
-const dot = (x: number, y: number, accent = false) => (
-  <circle cx={x} cy={y} r={2} fill="currentColor" className={accent ? styles.accent : undefined} />
+/** A Gond bindu dot; tone selects the semantic palette colour. */
+const dot = (x: number, y: number, r: number, tone?: 'accent' | 'secondary') => (
+  <circle
+    cx={x}
+    cy={y}
+    r={r}
+    fill="currentColor"
+    className={
+      tone === 'accent' ? styles.accent : tone === 'secondary' ? styles.secondary : undefined
+    }
+  />
 )
 
-const rule = (y: number, width: number) => (
-  <rect y={y} width={width} height={1} fill="currentColor" />
+const rule = (y: number, width: number, height = 1, tone?: 'accent') => (
+  <rect
+    y={y}
+    width={width}
+    height={height}
+    fill="currentColor"
+    className={tone === 'accent' ? styles.accent : undefined}
+  />
 )
 
-/** Each old border as one repeating tile. */
+const wave = (d: string) => (
+  <path
+    d={d}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.1}
+    strokeLinecap="round"
+    className={styles.wave}
+  />
+)
+
+/** Each border as one repeating tile of Gond bindu dot clusters and irrigation waves. */
 const TILES = {
-  /** A double rule over alternating dots. */
+  /** Flowing irrigation wave and baseline rule over Gond bindu dot clusters. */
   'dot-line': {
-    width: 16,
+    width: 24,
     drawing: (
       <>
-        {rule(0, 16)}
-        {rule(3, 16)}
-        {dot(4, 9)}
-        {dot(12, 9, true)}
+        {wave('M0 3Q6 0.8 12 3T24 3')}
+        {rule(5.2, 24, 0.8, 'accent')}
+        {dot(2.5, 9.2, 1.15, 'secondary')}
+        {dot(7.5, 9.5, 1.05)}
+        {dot(12, 9.0, 1.8, 'accent')}
+        {dot(16.5, 9.5, 1.05)}
+        {dot(21.5, 9.2, 1.15, 'secondary')}
       </>
     ),
   },
-  /** Dots between two hairlines. */
+  /** Alternating Gond bindu clusters and flowing wave between two canal rules. */
   'dot-band': {
-    width: 12,
+    width: 20,
     drawing: (
       <>
-        {rule(0, 12)}
-        {dot(3, 6, true)}
-        {dot(9, 6)}
-        {rule(11, 12)}
+        {rule(0, 20)}
+        {wave('M0 6Q5 3.6 10 6T20 6')}
+        {dot(2, 5.2, 0.9)}
+        {dot(5, 7.2, 1.6, 'accent')}
+        {dot(10, 6, 1)}
+        {dot(15, 4.8, 1.6, 'secondary')}
+        {dot(18, 6.8, 0.9)}
+        {rule(11, 20)}
       </>
     ),
   },
-  /** One rule over dots. */
+  /** Upper wave crest and rule over a triad Gond bindu cluster. */
   'rule-dots': {
-    width: 12,
+    width: 18,
     drawing: (
       <>
-        {rule(1, 12)}
-        {dot(3, 8)}
-        {dot(9, 8, true)}
+        {rule(0.5, 18)}
+        {wave('M0 3.6Q4.5 1.4 9 3.6T18 3.6')}
+        {dot(4.5, 8.6, 1.1)}
+        {dot(9, 8.2, 1.8, 'accent')}
+        {dot(13.5, 8.6, 1.1)}
       </>
     ),
   },

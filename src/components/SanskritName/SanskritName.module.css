@@ -17,4 +17,5 @@
 .gloss {
   font-style: italic;
   font-weight: 400;
+  color: var(--color-surface-muted);
 }

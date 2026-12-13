@@ -2,37 +2,57 @@
 @source inline('sr-only');
 
 /*
- * Press: a scholar's edition. Indigo ink grounds, paper folios, turmeric and vermilion.
+ * Kashi Kshetra: morning daylight over Varanasi fields. Paddy canopy chrome, morning-ivory
+ * folios, forest ink, lotus and emerald accents.
  * The primitive palette: each colour written once. Outside @theme, so Tailwind makes no
  * utilities of them; components read the colour tokens below, which name each one's role.
  */
 :root {
-  --press-indigo: #151a3d;
-  --press-indigo-wash: #232a5c;
-  --press-indigo-rule: #3b4178;
-  --press-night: #0b0d1f;
-  --press-cream: #f3ecdc;
-  --press-lilac: #c9c2d8;
-  --press-turmeric: #f0b429;
-  --press-turmeric-light: #f6c453;
-  --press-paper: #eadbb6;
-  --press-paper-light: #f1e6c8;
-  --press-paper-fresh: #f6eedb;
-  --press-paper-ink: #1d1a2e;
-  --press-umber: #5a4a2e;
-  --press-rule: #8c7a55;
-  --press-vermilion: #c8342a;
-  --press-vermilion-dark: #9c2a1f;
-  --press-white: #ffffff;
-  --press-rose: #b44d6b;
-  --press-blue: #2f7fa3;
-  --press-ochre: #b8661f;
-  --press-green: #3f8a4a;
-  --press-violet: #7d5fb8;
-  --press-mint: #79c795;
-  --press-sky: #8fd0f5;
-  --press-night-deep: #05061a;
-  --press-turmeric-deep: #8a5b00;
+  /* Chrome (paddy canopy) */
+  --kashi-canopy: #1b4d2a;
+  --kashi-canopy-wash: #246036;
+  --kashi-canopy-rule: #418050;
+  --kashi-canopy-deep: #0f2e18;
+  --kashi-canopy-shadow: #081c0e;
+  --kashi-cream: #fafdf5;
+  --kashi-dew: #d4ecd4;
+  --kashi-marigold-light: #ffd86b;
+  --kashi-marigold: #f2b82e;
+  --kashi-marigold-deep: #875600;
+
+  /* Client Varanasi paddy swatch (decorative ribbons, borders, glows ONLY — never put body text on raw #579d45) */
+  --kashi-paddy-fresh: #579d45;
+  --kashi-paddy-mid: #67a244;
+  --kashi-paddy-sun: #77a743;
+
+  /* Daylight canvas & morning-ivory folio */
+  --kashi-field: #eef7e6;
+  --kashi-field-soft: #e2f1d6;
+  --kashi-folio: #fcfdf8;
+  --kashi-folio-warm: #f5faf0;
+  --kashi-folio-fresh: #f8fcf4;
+  --kashi-card: #f1f8ea;
+  --kashi-white: #ffffff;
+  --kashi-ink: #15361e;
+  --kashi-moss: #355d3f;
+  --kashi-stem: #648569;
+  --kashi-edge: #426b4a;
+
+  /* Happy accents, topics & pastel washes */
+  --kashi-emerald: #1e6b35;
+  --kashi-emerald-deep: #124a23;
+  --kashi-lotus: #b8365b;
+  --kashi-lotus-deep: #912346;
+  --kashi-lotus-blush: #fcebf0;
+  --kashi-water-mist: #e3f4fc;
+  --kashi-water-deep: #1b6d96;
+  --kashi-marigold-wash: #fff4d4;
+  --kashi-saffron: #b35a10;
+  --kashi-leaf: #2c7839;
+  --kashi-peacock: #6a4ca6;
+  --kashi-mint: #9ee3b0;
+  --kashi-lavender: #d8cff0;
+  --kashi-sky: #9cdaf6;
 }
 
 /*
@@ -45,54 +65,205 @@
  */
 /* Static: only CSS modules read these tokens, and Tailwind emits just the ones it sees used. */
 @theme static {
-  --color-ground: var(--press-indigo);
-  --color-ink: var(--press-cream);
-  --color-ink-muted: var(--press-lilac);
-  --color-link: var(--press-turmeric-light);
-  --color-surface: var(--press-paper);
-  --color-surface-ink: var(--press-paper-ink);
-  --color-surface-muted: var(--press-umber);
-  --color-surface-link: var(--press-vermilion-dark);
-  --color-surface-focus: var(--press-indigo);
-  /* A card: the deeper paper, laid on the folio. It takes the paper's text, link and focus colours. */
-  --color-card: var(--press-paper);
+  /* Daylight canvas & morning-ivory folio */
+  --color-ground: var(--kashi-field);
+  --color-surface: var(--kashi-folio-warm);
+  --color-surface-raised: var(--kashi-folio);
+  --color-ink: var(--kashi-ink);
+  --color-ink-muted: var(--kashi-moss);
+  --color-ink-subtle: var(--kashi-edge);
+  --color-accent: var(--kashi-emerald);
+  --color-accent-hover: var(--kashi-emerald-deep);
+  --color-accent-ink: var(--kashi-white);
+  --color-highlight: var(--kashi-lotus);
+  --color-highlight-ink: var(--kashi-white);
+  --color-link: var(--kashi-emerald);
+  --color-link-hover: var(--kashi-emerald-deep);
+  --color-focus: var(--kashi-emerald);
+  --color-rule: color-mix(in srgb, var(--kashi-edge) 24%, transparent);
+  --color-rule-strong: color-mix(in srgb, var(--kashi-edge) 42%, transparent);
+
+  /* Paper tokens kept for surface-scoped components */
+  --color-surface-ink: var(--kashi-ink);
+  --color-surface-muted: var(--kashi-moss);
+  --color-surface-link: var(--kashi-lotus-deep);
+  --color-surface-focus: var(--kashi-emerald);
+  /* A card: morning-ivory card leaf laid on the daylight ground or folio. */
+  --color-card: var(--kashi-card);
   /* The edge that shows a control is there on paper (a chip, a round button, an option): 3:1 on each paper. */
-  --color-control-edge: var(--press-umber);
-  --color-accent: var(--press-turmeric);
-  --color-accent-ink: var(--press-indigo);
-  --color-highlight: var(--press-vermilion);
-  --color-highlight-ink: var(--press-white);
-  --color-focus: var(--press-turmeric-light);
-  --color-line: var(--press-indigo-rule);
+  --color-control-edge: var(--kashi-edge);
+  --color-line: color-mix(in srgb, var(--kashi-edge) 28%, transparent);
   /* Decorative only, never behind or as text: */
-  --color-ink-wash: var(--press-indigo-wash);
-  --color-surface-rule: var(--press-rule);
-  --color-ring: var(--press-rule);
-  --color-sticker-shadow: color-mix(in srgb, var(--press-night) 18%, transparent);
-  /* The Karma Yoga cycle's arrows, in the old picture's order and hues. Plain turmeric is too faint on the paper. */
-  --color-cycle-arrow-1: var(--press-turmeric-deep);
-  --color-cycle-arrow-2: var(--press-vermilion);
-  --color-cycle-arrow-3: var(--press-rose);
-  --color-cycle-arrow-4: var(--press-indigo-rule);
-  --color-cycle-arrow-5: var(--press-umber);
+  --color-ink-wash: var(--kashi-field-soft);
+  --color-surface-rule: var(--kashi-stem);
+  --color-ring: var(--kashi-stem);
+  --color-sticker-shadow: color-mix(in srgb, var(--kashi-canopy-shadow) 14%, transparent);
+  --color-paper-shadow: color-mix(in srgb, var(--kashi-canopy-shadow) 10%, transparent);
+  /* The Karma Yoga cycle's arrows, in distinct daylight hues above 3:1 on paper. */
+  --color-cycle-arrow-1: var(--kashi-marigold-deep);
+  --color-cycle-arrow-2: var(--kashi-lotus);
+  --color-cycle-arrow-3: var(--kashi-water-deep);
+  --color-cycle-arrow-4: var(--kashi-peacock);
+  --color-cycle-arrow-5: var(--kashi-moss);
   /* The hard shadow a raised button stands on: the accent's, and the ground-coloured button's. */
-  --color-accent-shadow: var(--press-turmeric-deep);
-  --color-ground-shadow: var(--press-night-deep);
-  /* The ink a pressed control spreads under its label: vermilion at 70%, translucent over the control. */
-  --color-ink-spread: color-mix(in srgb, var(--color-highlight) 70%, transparent);
+  --color-accent-shadow: var(--kashi-emerald-deep);
+  --color-ground-shadow: var(--kashi-canopy-shadow);
+  /* The ink a pressed control spreads under its label: lotus at 22%, translucent over the control. */
+  --color-ink-spread: color-mix(in srgb, var(--color-highlight) 22%, transparent);
+  --color-press-spread: color-mix(in srgb, var(--color-highlight) 22%, transparent);
 
   /* An A–Z letter with nothing under it: greyed on the paper, still legible. */
   --color-surface-blank: color-mix(in srgb, var(--color-surface-muted) 90%, var(--color-surface));
-  /* Paper lightened toward the cream, by the share of cream, for slips and plates that carry text. */
-  --color-surface-pale-18: color-mix(in srgb, var(--color-ink) 18%, var(--color-surface));
-  --color-surface-pale-30: color-mix(in srgb, var(--color-ink) 30%, var(--color-surface));
-  --color-surface-pale-40: color-mix(in srgb, var(--color-ink) 40%, var(--color-surface));
-  --color-surface-pale-45: color-mix(in srgb, var(--color-ink) 45%, var(--color-surface));
-  --color-surface-pale-50: color-mix(in srgb, var(--color-ink) 50%, var(--color-surface));
-  /* A vermilion wash behind text on the paper: the entry a link leads to, a lit row. Translucent. */
+  /* Paper lightened toward white, by the share of white, for airy mint-ivory slips and plates. */
+  --color-surface-pale-18: color-mix(in srgb, var(--kashi-white) 18%, var(--kashi-card));
+  --color-surface-pale-30: color-mix(in srgb, var(--kashi-white) 30%, var(--kashi-card));
+  --color-surface-pale-40: color-mix(in srgb, var(--kashi-white) 40%, var(--kashi-card));
+  --color-surface-pale-45: color-mix(in srgb, var(--kashi-white) 45%, var(--kashi-card));
+  --color-surface-pale-50: color-mix(in srgb, var(--kashi-white) 50%, var(--kashi-card));
+  /* A lotus wash behind text on the paper: the entry a link leads to, a lit row. Translucent. */
   --color-highlight-wash-8: color-mix(in srgb, var(--color-highlight) 8%, transparent);
   --color-highlight-wash-9: color-mix(in srgb, var(--color-highlight) 9%, transparent);
   --color-highlight-wash-10: color-mix(in srgb, var(--color-highlight) 10%, transparent);
+
+  /* Reviewed mixed washes for chrome controls, rails, notes, verses, homepage bands, and cards. */
+  --color-chrome-pill: color-mix(in srgb, var(--kashi-canopy-wash) 45%, transparent);
+  --color-rail-wash: color-mix(in srgb, var(--color-wash-paddy) 65%, var(--color-ground));
+  --color-note-wash: color-mix(in srgb, var(--color-wash-lotus) 55%, var(--color-ground));
+  --color-why-wash: color-mix(in srgb, var(--color-wash-paddy) 52%, var(--color-ground));
+  --color-start-wash: color-mix(in srgb, var(--color-wash-paddy) 32%, var(--color-surface-raised));
+  --color-verse-wash: color-mix(
+    in srgb,
+    var(--color-wash-marigold) 45%,
+    var(--color-surface-raised)
+  );
+  --color-filter-wash: color-mix(in srgb, var(--color-wash-paddy) 38%, var(--color-ground));
+  --color-proposal-badge: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface-raised));
+  --color-band-paddy-base: color-mix(
+    in srgb,
+    var(--color-wash-paddy) 58%,
+    var(--color-surface-raised)
+  );
+  --color-band-paddy-glow: color-mix(in srgb, var(--color-wash-marigold) 52%, transparent);
+  --color-band-water-glow: color-mix(in srgb, var(--color-surface-raised) 55%, transparent);
+  --color-band-who-glow: color-mix(in srgb, var(--color-wash-marigold) 58%, transparent);
+  --color-band-closing-glow: color-mix(in srgb, var(--color-wash-lotus) 78%, transparent);
+  --color-topic-card-default: color-mix(
+    in srgb,
+    var(--color-highlight) 9%,
+    var(--color-surface-raised)
+  );
+  --color-topic-self-card: color-mix(
+    in srgb,
+    var(--color-topic-self) 9%,
+    var(--color-surface-raised)
+  );
+  --color-topic-mind-card: color-mix(
+    in srgb,
+    var(--color-topic-mind) 9%,
+    var(--color-surface-raised)
+  );
+  --color-topic-practice-card: color-mix(
+    in srgb,
+    var(--color-topic-practice) 9%,
+    var(--color-surface-raised)
+  );
+  --color-topic-values-card: color-mix(
+    in srgb,
+    var(--color-topic-values) 9%,
+    var(--color-surface-raised)
+  );
+  --color-topic-temperament-card: color-mix(
+    in srgb,
+    var(--color-topic-temperament) 9%,
+    var(--color-surface-raised)
+  );
+  --color-topic-self-chip: color-mix(
+    in srgb,
+    var(--color-topic-self) 12%,
+    var(--color-surface-raised)
+  );
+  --color-topic-mind-chip: color-mix(
+    in srgb,
+    var(--color-topic-mind) 12%,
+    var(--color-surface-raised)
+  );
+  --color-topic-practice-chip: color-mix(
+    in srgb,
+    var(--color-topic-practice) 12%,
+    var(--color-surface-raised)
+  );
+  --color-topic-values-chip: color-mix(
+    in srgb,
+    var(--color-topic-values) 12%,
+    var(--color-surface-raised)
+  );
+  --color-topic-temperament-chip: color-mix(
+    in srgb,
+    var(--color-topic-temperament) 12%,
+    var(--color-surface-raised)
+  );
+  --color-topic-self-filter: color-mix(in srgb, var(--color-topic-self) 14%, var(--color-ground));
+  --color-topic-mind-filter: color-mix(in srgb, var(--color-topic-mind) 14%, var(--color-ground));
+  --color-topic-practice-filter: color-mix(
+    in srgb,
+    var(--color-topic-practice) 14%,
+    var(--color-ground)
+  );
+  --color-topic-values-filter: color-mix(
+    in srgb,
+    var(--color-topic-values) 14%,
+    var(--color-ground)
+  );
+  --color-topic-temperament-filter: color-mix(
+    in srgb,
+    var(--color-topic-temperament) 14%,
+    var(--color-ground)
+  );
+  --color-status-live-badge: color-mix(
+    in srgb,
+    var(--color-status-live) 12%,
+    var(--color-surface-raised)
+  );
+  --color-status-preview-badge: color-mix(
+    in srgb,
+    var(--color-status-preview) 12%,
+    var(--color-surface-raised)
+  );
+  --color-status-soon-badge: color-mix(
+    in srgb,
+    var(--color-status-soon) 12%,
+    var(--color-surface-raised)
+  );
+  --color-status-later-badge: color-mix(
+    in srgb,
+    var(--color-status-later) 12%,
+    var(--color-surface-raised)
+  );
+
+  /* Chrome (paddy canopy) */
+  --color-chrome-ground: var(--kashi-canopy);
+  --color-chrome-wash: var(--kashi-canopy-wash);
+  --color-chrome-rule: var(--kashi-canopy-rule);
+  --color-chrome-deep: var(--kashi-canopy-deep);
+  --color-chrome-shadow: var(--kashi-canopy-shadow);
+  --color-chrome-ink: var(--kashi-cream);
+  --color-chrome-muted: var(--kashi-dew);
+  --color-chrome-accent: var(--kashi-marigold);
+  --color-chrome-link: var(--kashi-marigold-light);
+
+  /* Pastel washes */
+  --color-wash-water: var(--kashi-water-mist);
+  --color-wash-lotus: var(--kashi-lotus-blush);
+  --color-wash-marigold: var(--kashi-marigold-wash);
+  --color-wash-paddy: var(--kashi-field-soft);
+  --color-wash-mint: var(--kashi-mint);
+  --color-wash-lavender: var(--kashi-lavender);
+  --color-wash-sky: var(--kashi-sky);
+
+  /* Client Varanasi paddy swatch (decorative ribbons, borders, glows only) */
+  --color-paddy-fresh: var(--kashi-paddy-fresh);
+  --color-paddy-mid: var(--kashi-paddy-mid);
+  --color-paddy-sun: var(--kashi-paddy-sun);
 
   /* Added once the page is painted (LateFonts). Until then headings are set in Text Regular, and Devanagari in a system font. */
   --font-playfair-display: playfairDisplay;
@@ -146,53 +317,55 @@
 
   /*
    * Topic hues, for drawings only: lozenges, rules, leaders and swatches. Never text:
-   * a topic is always named in words. Each keeps 3:1 against the indigo ground and the paper alike.
+   * a topic is always named in words. Each keeps 3:1 against the daylight ground and the folio alike.
    */
-  --color-topic-self: var(--press-rose);
-  --color-topic-mind: var(--press-blue);
-  --color-topic-practice: var(--press-ochre);
-  --color-topic-values: var(--press-green);
-  --color-topic-temperament: var(--press-violet);
+  --color-topic-self: var(--kashi-lotus);
+  --color-topic-mind: var(--kashi-water-deep);
+  --color-topic-practice: var(--kashi-saffron);
+  --color-topic-values: var(--kashi-leaf);
+  --color-topic-temperament: var(--kashi-peacock);
 
   /* A Questionnaire's status as a badge, its text on its ground. Always written in words. */
-  --color-status-live: var(--press-mint);
-  --color-status-live-ink: var(--press-indigo);
-  --color-status-preview: var(--press-turmeric);
-  --color-status-preview-ink: var(--press-indigo);
-  --color-status-soon: var(--press-lilac);
-  --color-status-soon-ink: var(--press-indigo);
-  --color-status-later: var(--press-indigo-rule);
-  --color-status-later-ink: var(--press-cream);
+  --color-status-live: var(--kashi-emerald);
+  --color-status-live-ink: var(--kashi-white);
+  --color-status-preview: var(--kashi-water-deep);
+  --color-status-preview-ink: var(--kashi-white);
+  --color-status-soon: var(--kashi-saffron);
+  --color-status-soon-ink: var(--kashi-white);
+  --color-status-later: var(--kashi-moss);
+  --color-status-later-ink: var(--kashi-white);
+  --color-status-coming-soon: var(--kashi-saffron);
+  --color-status-coming-later: var(--kashi-moss);
 
   /* The Proposal label: an editor's blue pencil, on any ground. */
-  --color-proposal: var(--press-sky);
-  --color-proposal-ink: var(--press-indigo);
+  --color-proposal: var(--kashi-sky);
+  --color-proposal-ink: var(--kashi-ink);
 
   /* Surfaces that rise over the page. Paper ones carry data-paper, which takes surface-link and surface-focus. */
-  /* Navigation panels: index cards hung from the header. */
-  --color-panel: var(--press-paper-light);
-  --color-panel-ink: var(--press-paper-ink);
-  --color-panel-muted: var(--press-umber);
-  --color-panel-line: var(--press-rule);
-  /* The Drawer: a fresh page slid over the site. */
-  --color-drawer: var(--press-paper-fresh);
-  --color-drawer-ink: var(--press-paper-ink);
-  --color-drawer-muted: var(--press-umber);
-  --color-drawer-line: var(--press-rule);
-  /* Link previews: a slip of paper, ruled off from the page it lies on. */
-  --color-preview: var(--press-paper-fresh);
-  --color-preview-ink: var(--press-paper-ink);
-  --color-preview-muted: var(--press-umber);
-  --color-preview-line: var(--press-rule);
-  /* Toasts: a dark slip edged in turmeric, clear on indigo and on paper. */
-  --color-toast: var(--press-indigo-wash);
-  --color-toast-ink: var(--press-cream);
-  --color-toast-muted: var(--press-lilac);
-  --color-toast-line: var(--press-turmeric);
+  /* Navigation panels: morning-ivory index cards hung from the header. */
+  --color-panel: var(--kashi-folio);
+  --color-panel-ink: var(--kashi-ink);
+  --color-panel-muted: var(--kashi-moss);
+  --color-panel-line: var(--kashi-stem);
+  /* The Drawer: a fresh ivory folio slid over the site. */
+  --color-drawer: var(--kashi-folio-fresh);
+  --color-drawer-ink: var(--kashi-ink);
+  --color-drawer-muted: var(--kashi-moss);
+  --color-drawer-line: var(--kashi-stem);
+  /* Link previews: a slip of morning ivory, ruled off from the page it lies on. */
+  --color-preview: var(--kashi-folio-fresh);
+  --color-preview-ink: var(--kashi-ink);
+  --color-preview-muted: var(--kashi-moss);
+  --color-preview-line: var(--kashi-stem);
+  /* Toasts: a crisp morning-ivory slip edged in emerald, clear on field and on folio. */
+  --color-toast: var(--kashi-folio);
+  --color-toast-ink: var(--kashi-ink);
+  --color-toast-muted: var(--kashi-moss);
+  --color-toast-line: var(--kashi-emerald);
 
   /* Behind a modal Drawer; and the shadow at a scrolling table's edge. Translucent. */
-  --color-backdrop: color-mix(in srgb, var(--press-night) 70%, transparent);
-  --color-scroll-shadow: color-mix(in srgb, var(--press-night) 35%, transparent);
+  --color-backdrop: color-mix(in srgb, var(--kashi-canopy-shadow) 55%, transparent);
+  --color-scroll-shadow: color-mix(in srgb, var(--kashi-canopy-shadow) 18%, transparent);
 
   /*
    * The header sticks to the top of the screen. Sticky parts (tables of contents, letter and
@@ -236,8 +409,8 @@
 
 @layer base {
   html {
-    /* The browser draws its canvas, scrollbars and native controls dark, to suit the indigo page. */
-    color-scheme: dark;
+    /* The browser draws its canvas, scrollbars and native controls light, to suit the daylight field page. */
+    color-scheme: light;
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     /* In-page links and focus land clear of the sticky header. */
@@ -322,13 +495,48 @@
   }
 
   /*
-   * A paper surface, marked data-paper: the page's turmeric ring and links all but vanish on it,
-   * and its scrollbars and native controls are drawn light, to match the paper.
+   * Paddy-canopy chrome (header, footer, dark bands): cream text and marigold links on deep forest canopy.
+   */
+  [data-chrome] {
+    color-scheme: dark;
+    --color-ground: var(--kashi-canopy);
+    --color-surface: var(--kashi-canopy-wash);
+    --color-surface-raised: var(--kashi-canopy-deep);
+    --color-ink: var(--kashi-cream);
+    --color-ink-muted: var(--kashi-dew);
+    --color-link: var(--kashi-marigold-light);
+    --color-link-hover: var(--kashi-marigold);
+    --color-focus: var(--kashi-marigold-light);
+    --color-accent: var(--kashi-marigold);
+    --color-accent-hover: var(--kashi-marigold-light);
+    --color-accent-ink: var(--kashi-canopy-deep);
+    --color-rule: color-mix(in srgb, var(--kashi-canopy-rule) 55%, transparent);
+    --color-rule-strong: color-mix(in srgb, var(--kashi-dew) 42%, transparent);
+    --color-control-edge: var(--kashi-dew);
+    --color-line: var(--kashi-canopy-rule);
+  }
+
+  /*
+   * A morning-ivory folio, marked data-paper: lotus-deep links, forest ink and daylight canopy shadows.
    */
   [data-paper] {
     color-scheme: light;
-    --color-focus: var(--color-surface-focus);
-    --color-link: var(--color-surface-link);
+    --color-ground: var(--kashi-folio);
+    --color-surface: var(--kashi-card);
+    --color-surface-raised: var(--kashi-white);
+    --color-ink: var(--kashi-ink);
+    --color-ink-muted: var(--kashi-moss);
+    --color-link: var(--kashi-lotus-deep);
+    --color-link-hover: var(--kashi-lotus);
+    --color-accent: var(--kashi-emerald);
+    --color-accent-hover: var(--kashi-emerald-deep);
+    --color-accent-ink: var(--kashi-white);
+    --color-highlight: var(--kashi-lotus);
+    --color-focus: var(--kashi-emerald);
+    --color-control-edge: var(--kashi-edge);
+    --color-sticker-shadow: color-mix(in srgb, var(--kashi-canopy-shadow) 12%, transparent);
+    --color-scroll-shadow: color-mix(in srgb, var(--kashi-canopy-shadow) 14%, transparent);
+    --color-paper-shadow: color-mix(in srgb, var(--kashi-canopy-shadow) 10%, transparent);
   }
 
   /*
@@ -338,42 +546,61 @@
    */
   [data-topic='self'] {
     --topic: var(--color-topic-self);
+    --topic-card: var(--color-topic-self-card);
+    --topic-chip: var(--color-topic-self-chip);
+    --topic-filter: var(--color-topic-self-filter);
   }
 
   [data-topic='mind'] {
     --topic: var(--color-topic-mind);
+    --topic-card: var(--color-topic-mind-card);
+    --topic-chip: var(--color-topic-mind-chip);
+    --topic-filter: var(--color-topic-mind-filter);
   }
 
   [data-topic='practice'] {
     --topic: var(--color-topic-practice);
+    --topic-card: var(--color-topic-practice-card);
+    --topic-chip: var(--color-topic-practice-chip);
+    --topic-filter: var(--color-topic-practice-filter);
   }
 
   [data-topic='values'] {
     --topic: var(--color-topic-values);
+    --topic-card: var(--color-topic-values-card);
+    --topic-chip: var(--color-topic-values-chip);
+    --topic-filter: var(--color-topic-values-filter);
   }
 
   [data-topic='temperament'] {
     --topic: var(--color-topic-temperament);
+    --topic-card: var(--color-topic-temperament-card);
+    --topic-chip: var(--color-topic-temperament-chip);
+    --topic-filter: var(--color-topic-temperament-filter);
   }
 
   [data-status='live'] {
     --status: var(--color-status-live);
     --status-ink: var(--color-status-live-ink);
+    --status-badge: var(--color-status-live-badge);
   }
 
   [data-status='preview'] {
     --status: var(--color-status-preview);
     --status-ink: var(--color-status-preview-ink);
+    --status-badge: var(--color-status-preview-badge);
   }
 
   [data-status='coming-soon'] {
     --status: var(--color-status-soon);
     --status-ink: var(--color-status-soon-ink);
+    --status-badge: var(--color-status-soon-badge);
   }
 
   [data-status='coming-later'] {
     --status: var(--color-status-later);
     --status-ink: var(--color-status-later-ink);
+    --status-badge: var(--color-status-later-badge);
   }
 
   ::selection {

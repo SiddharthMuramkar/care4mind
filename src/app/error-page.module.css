@@ -2,7 +2,30 @@
   display: grid;
   justify-items: center;
   gap: 1rem;
+  background: var(--color-ground);
+  box-shadow:
+    inset 0 0 0 1px var(--color-rule-strong),
+    0 24px 48px -24px var(--color-paper-shadow),
+    0 4px 16px -4px var(--color-paper-shadow);
   text-align: center;
+}
+
+@media (width < 48rem) {
+  .folio {
+    box-shadow: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .folio {
+    box-shadow: none;
+  }
+}
+
+@media (forced-colors: active) and (width >= 48rem) {
+  .folio {
+    border: 1px solid CanvasText;
+  }
 }
 
 /* The Emblem, with the room the 404's picture has before the words begin. */
@@ -29,13 +52,28 @@
 .action {
   margin-top: 1rem;
   border: 0;
+  border-radius: 4px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  box-shadow: 0 3px 0 var(--color-accent-shadow);
   font-family: inherit;
   cursor: pointer;
+}
+
+.action:hover {
+  background: var(--color-accent-hover);
+}
+
+.action:active {
+  box-shadow: 0 1px 0 var(--color-accent-shadow);
 }
 
 /* Windows' contrast themes drop box-shadows and flatten the fill: give the button a border they paint. */
 @media (forced-colors: active) {
   .action {
     border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+    box-shadow: none;
   }
 }

@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, type Page } from '@playwright/test'
 
 import {
+  CHROME_CONTRAST_PAIRS,
   composite,
   CONTRAST_PAIRS,
   contrastRatio,
@@ -58,51 +59,61 @@ const UNSETTLED_CONTRAST: readonly { why: string; reason: string }[] = [
   },
 ]
 
-/** The site palette's colour tokens resolved to hex, as the contrast test resolves them. */
-let paletteCache: Record<string, string> | undefined
-function palette(): Record<string, string> {
+type PaletteScope = {
+  isChrome: boolean
+  colours: Record<string, string>
+}
+
+/** The site palettes' colour tokens resolved to hex (`@theme static`, `[data-chrome]`, `[data-paper]`). */
+let paletteCache: PaletteScope[] | undefined
+function palettes(): PaletteScope[] {
   if (paletteCache) return paletteCache
-  const css = readFileSync('src/styles/globals.css', 'utf8')
-  let colours: Record<string, string> = {}
-  for (const [, , body = ''] of css
-    .replace(/\/\*[\s\S]*?\*\//g, '')
-    .matchAll(/([^{}]+)\{([^{}]*--color-ground:[^{}]*)\}/g)) {
-    const declarations = { ...customProperties(css), ...customProperties(body) }
-    colours = Object.fromEntries(
-      Object.entries(customProperties(body))
+  const stripped = readFileSync('src/styles/globals.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+  const rootBody = stripped.match(/:root\s*\{([^{}]*)\}/)?.[1] ?? ''
+  const blocks = [...stripped.matchAll(/([^{}]+)\{([^{}]*--color-ground:[^{}]*)\}/g)]
+  const themeBody = blocks.find(([selector]) => !selector.includes('['))?.[2] ?? ''
+  const baseDeclarations = { ...customProperties(rootBody), ...customProperties(themeBody) }
+  const scopes: PaletteScope[] = []
+  for (const [, selector = '', body = ''] of blocks) {
+    const declarations = { ...baseDeclarations, ...customProperties(body) }
+    const colours = Object.fromEntries(
+      Object.entries(declarations)
         .filter(([name]) => name.startsWith('--color-'))
         .map(([name, value]) => [
           name.slice('--color-'.length),
           resolveColour(value, declarations),
         ]),
     )
+    scopes.push({ isChrome: selector.includes('[data-chrome]'), colours })
   }
-  paletteCache = colours
-  return colours
+  paletteCache = scopes
+  return scopes
 }
 
 type ReviewedPair = { name: string; minimum: number }
 
-/** The reviewed text pairs as `#rrggbb` on `#rrggbb`, resolved from the site palette, keyed `fg|bg`; where two pairs resolve to the same colours the stricter minimum stands. */
+/** The reviewed text pairs as `#rrggbb` on `#rrggbb`, resolved across all site palettes, keyed `fg|bg`; where two pairs resolve to the same colours the stricter minimum stands. */
 let reviewedPairCache: Map<string, ReviewedPair> | undefined
 function reviewedPairs(): Map<string, ReviewedPair> {
   if (reviewedPairCache) return reviewedPairCache
-  const colours = palette()
   const pairs = new Map<string, ReviewedPair>()
-  for (const pair of CONTRAST_PAIRS) {
-    const foreground = colours[pair.foreground]
-    let background = colours[pair.background]
-    const under = 'over' in pair ? colours[pair.over] : undefined
-    if (!foreground || !background || ('over' in pair && !under)) continue
-    if (under) background = composite(background, under)
-    if (!/^#[0-9a-f]{6}$/.test(foreground) || !/^#[0-9a-f]{6}$/.test(background)) continue
-    const key = `${foreground}|${background}`
-    const standing = pairs.get(key)
-    if (!standing || pair.minimum > standing.minimum)
-      pairs.set(key, {
-        name: `${pair.foreground} on ${pair.background}${'over' in pair ? ` over ${pair.over}` : ''}`,
-        minimum: pair.minimum,
-      })
+  for (const { isChrome, colours } of palettes()) {
+    const sourcePairs = isChrome ? CHROME_CONTRAST_PAIRS : CONTRAST_PAIRS
+    for (const pair of sourcePairs) {
+      const foreground = colours[pair.foreground]
+      let background = colours[pair.background]
+      const under = 'over' in pair ? colours[pair.over] : undefined
+      if (!foreground || !background || ('over' in pair && !under)) continue
+      if (under) background = composite(background, under)
+      if (!/^#[0-9a-f]{6}$/.test(foreground) || !/^#[0-9a-f]{6}$/.test(background)) continue
+      const key = `${foreground}|${background}`
+      const standing = pairs.get(key)
+      if (!standing || pair.minimum > standing.minimum)
+        pairs.set(key, {
+          name: `${pair.foreground} on ${pair.background}${'over' in pair ? ` over ${pair.over}` : ''}`,
+          minimum: pair.minimum,
+        })
+    }
   }
   reviewedPairCache = pairs
   return pairs
@@ -463,11 +474,17 @@ export async function expectNoAxeViolations(page: Page, where?: string) {
                 // A positioned pseudo-element may be the very paint under the text, as a chosen pill's indigo.
                 for (const pseudo of ['::before', '::after'] as const) {
                   const pseudoStyle = getComputedStyle(current, pseudo)
+                  const scaledZero = (() => {
+                    const m = /^matrix\(([^)]+)\)$/.exec(pseudoStyle.transform)
+                    if (!m) return false
+                    const [a = 1, b = 0, c = 0, d = 1] = (m[1] ?? '').split(',').map(Number)
+                    return Math.hypot(a, b) === 0 || Math.hypot(c, d) === 0
+                  })()
                   if (
                     pseudoStyle.content === 'none' ||
                     Number(pseudoStyle.opacity) === 0 ||
-                    // Scaled to nothing, as a rail letter's resting lozenge is, it paints nothing.
-                    pseudoStyle.transform.startsWith('matrix(0, 0, 0, 0,') ||
+                    // Scaled to nothing on either axis (e.g. a resting rail lozenge or underline), it paints nothing.
+                    scaledZero ||
                     (pseudoStyle.position !== 'absolute' && pseudoStyle.position !== 'fixed') ||
                     (pseudoStyle.backgroundColor === 'rgba(0, 0, 0, 0)' &&
                       pseudoStyle.backgroundImage === 'none')
@@ -548,7 +565,9 @@ export async function expectNoAxeViolations(page: Page, where?: string) {
         )
   const pairs = reviewedPairs()
   // One reviewed shade beside the pairs: a table frame's scroll shadow over a reviewed solid pair. It passes only at the ratio its text size requires of its own, or as an edge sliver: the frame's shade tile runs its full height but is 1rem wide and fades across it, so a fifth of the glyphs' area under the whole tile is a conservative bound on the glyphs its strongest stop could reach — glyphs at the frame's edge, which scroll onto the solid pair.
-  const shade = palette()['scroll-shadow']
+  const shades = palettes()
+    .map((scope) => scope.colours['scroll-shadow'])
+    .filter((value): value is string => value !== undefined && /^#[0-9a-f]{8}$/.test(value))
   const shadeSliver = 0.2
   const unreviewed: string[] = []
   for (const [index, node] of unsettled.entries()) {
@@ -589,10 +608,12 @@ export async function expectNoAxeViolations(page: Page, where?: string) {
       solidText !== undefined &&
       solid !== undefined &&
       contrastRatio(solidText, solid) >= solidMinimum
-    const shaded =
-      solid && shade && /^#[0-9a-f]{8}$/.test(shade)
-        ? [composite(shade, solid), composite(shade, composite(shade, solid))]
-        : []
+    const shaded = solid
+      ? shades.flatMap((shade) => [
+          composite(shade, solid),
+          composite(shade, composite(shade, solid)),
+        ])
+      : []
     const checks = (backgrounds ?? []).map(({ background, coverage }) => {
       const text = textOn(background)
       const pair = text ? pairFor(pairs, text, background) : undefined

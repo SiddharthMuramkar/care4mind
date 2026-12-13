@@ -15,7 +15,7 @@
     inset 0 0 0 1px color-mix(in srgb, var(--color-panel-line) 70%, transparent),
     inset 0 0 0 5px var(--color-panel),
     inset 0 0 0 6px color-mix(in srgb, var(--color-panel-line) 45%, transparent),
-    0 28px 48px -20px color-mix(in srgb, var(--color-ground) 80%, transparent);
+    0 28px 48px -20px color-mix(in srgb, var(--color-chrome-shadow) 32%, transparent);
   transform-origin: var(--transform-origin);
   outline: 0;
 }
@@ -334,5 +334,17 @@
 @media (forced-colors: active) {
   .popup {
     border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .arrow::before {
+    box-shadow: none;
+    border-top: 1px solid CanvasText;
+    border-left: 1px solid CanvasText;
+  }
+
+  .arrow::after {
+    forced-color-adjust: none;
+    background: CanvasText;
   }
 }

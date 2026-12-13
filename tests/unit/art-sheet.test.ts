@@ -26,7 +26,7 @@ interface Brief {
 
 interface Colours {
   paper: string
-  indigo: string
+  canopy: string
   page: string
   ink: string
 }
@@ -55,7 +55,7 @@ const briefs = readJson('art/prompts.json').pictures as Inputs['briefs']
 const originals = readJson('scripts/art/originals.json').files as Inputs['originals']
 const plan = (candidates: Inputs['candidates'] = {}) =>
   sheet.planSheet({ slots: SLOTS, briefs, candidates, originals })
-const COLOURS = { paper: '#eadbb6', indigo: '#151a3d', page: '#f6eedb', ink: '#1d1a2e' }
+const COLOURS = { paper: '#fcfdf8', canopy: '#1b4d2a', page: '#eef7e6', ink: '#15361e' }
 
 describe('the sheet plan', () => {
   it('has one brief for each of the 32 slots and none for the Dosha Survey', () => {
@@ -127,7 +127,7 @@ describe('the sheet page', () => {
     )
     expect(count(section, 'data-place="empty"')).toBe(18)
     expect(count(section, 'data-place="filled"')).toBe(18)
-    for (const ground of ['paper', 'indigo'])
+    for (const ground of ['paper', 'canopy'])
       for (const size of [64, 120, 240])
         expect(section).toContain(
           `src=".thumbs/sticker-self/1-${ground}.jpg" width="${size}" height="${size}"`,
@@ -136,8 +136,8 @@ describe('the sheet page', () => {
 
   it('draws each ground from the colours it is given', () => {
     const html = page()
-    expect(html).toContain('background: #eadbb6')
-    expect(html).toContain('background: #151a3d')
+    expect(html).toContain('background: #fcfdf8')
+    expect(html).toContain('background: #1b4d2a')
     expect(count(sectionOf(html, 'sticker-self'), 'data-ground=')).toBe(2)
   })
 
@@ -196,8 +196,8 @@ describe('the thumbnails', () => {
     for (const address of addresses) expect(existsSync(join(inbox, address)), address).toBe(true)
 
     for (const [ground, rgb] of [
-      ['paper', [0xea, 0xdb, 0xb6]],
-      ['indigo', [0x15, 0x1a, 0x3d]],
+      ['paper', [0xfc, 0xfd, 0xf8]],
+      ['canopy', [0x1b, 0x4d, 0x2a]],
     ] as const) {
       const { data } = await sharp(join(inbox, `.thumbs/sticker-self/1-${ground}.jpg`))
         .raw()
@@ -225,7 +225,7 @@ describe('the thumbnails', () => {
 
     const size = (number: number, ground: string) =>
       sharp(join(inbox, `.thumbs/sticker-self/${String(number)}-${ground}.jpg`)).metadata()
-    for (const ground of ['paper', 'indigo']) {
+    for (const ground of ['paper', 'canopy']) {
       expect(await size(2, ground), ground).toMatchObject({ width: 480, height: 300 })
       expect(await size(3, ground), ground).toMatchObject({ width: 300, height: 200 })
     }
@@ -311,17 +311,17 @@ describe('the candidates in the inbox', () => {
   })
 })
 
-describe('the Press colours', () => {
+describe('the Kashi Kshetra colours', () => {
   it('are read from the custom property behind each', () => {
     const css = `:root {
-      --press-paper-fresh: #a1a1a1;
-      --press-paper-ink: #b2b2b2;
-      --press-indigo: #c3c3c3;
-      --press-paper: #d4d4d4;
+      --kashi-field: #a1a1a1;
+      --kashi-ink: #b2b2b2;
+      --kashi-canopy: #c3c3c3;
+      --kashi-folio: #d4d4d4;
     }`
     expect(sheet.readColours(css)).toEqual({
       paper: '#d4d4d4',
-      indigo: '#c3c3c3',
+      canopy: '#c3c3c3',
       page: '#a1a1a1',
       ink: '#b2b2b2',
     })
@@ -334,6 +334,6 @@ describe('the Press colours', () => {
   })
 
   it('stop the sheet when one is missing', () => {
-    expect(() => sheet.readColours(':root { --press-paper: #eadbb6; }')).toThrow(/--press-indigo/)
+    expect(() => sheet.readColours(':root { --kashi-folio: #fcfdf8; }')).toThrow(/--kashi-canopy/)
   })
 })

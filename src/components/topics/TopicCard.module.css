@@ -1,6 +1,6 @@
 /*
- * A topic card: a slip of paper on the folio, edged at the top in the topic's hue. It lifts as
- * the pointer finds it and presses into the page when pressed; only its transform moves.
+ * A topic card: a pastel-tinted morning-ivory slip edged at the top in the topic's hue. It lifts
+ * as the pointer finds it and presses into the page when pressed; only its transform moves.
  */
 .card {
   position: relative;
@@ -13,12 +13,14 @@
   align-content: start;
   gap: 0.5rem;
   padding: 1.25rem 1.25rem 1rem;
-  background: var(--color-surface-pale-30);
+  background: var(--topic-card, var(--color-topic-card-default));
   color: var(--color-surface-ink);
-  border-radius: 2px;
+  border-radius: 6px;
+  border: 1px solid
+    color-mix(in srgb, var(--topic, var(--color-control-edge)) 30%, var(--color-rule-strong));
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-surface-ink) 30%, transparent),
-    inset 0 3px 0 var(--topic, var(--color-highlight));
+    inset 0 3px 0 var(--topic, var(--color-highlight)),
+    0 2px 10px -4px var(--color-paper-shadow);
   overflow-wrap: anywhere;
   overflow: clip;
 }
@@ -34,7 +36,7 @@
   font-family: var(--font-text);
   font-size: var(--text-heading);
   line-height: 1;
-  color: var(--color-highlight);
+  color: var(--color-surface-link);
 }
 
 .numeral :lang(sa-Deva) {
@@ -120,6 +122,7 @@
 @media (forced-colors: active) {
   .card {
     border: 1px solid CanvasText;
+    box-shadow: none;
   }
 }
 
@@ -131,7 +134,10 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .card {
-    transition: transform var(--duration-quick) var(--ease-out);
+    transition:
+      transform var(--duration-quick) var(--ease-out),
+      box-shadow var(--duration-quick) var(--ease-out),
+      border-color var(--duration-quick) var(--ease-out);
   }
 
   /*
@@ -142,6 +148,14 @@
   .card:has(.link:hover) {
     overflow: visible;
     transform: translateY(-3px);
+    border-color: color-mix(
+      in srgb,
+      var(--topic, var(--color-control-edge)) 55%,
+      var(--color-control-edge)
+    );
+    box-shadow:
+      inset 0 3px 0 var(--topic, var(--color-highlight)),
+      0 10px 22px -10px var(--color-paper-shadow);
   }
 
   .link:hover::after {

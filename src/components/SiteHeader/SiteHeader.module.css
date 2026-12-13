@@ -1,6 +1,6 @@
 /*
- * A solid indigo strip stuck to the top of the screen, so a turning page passes beneath it and
- * a reader can always move on. Its content keeps to 72rem. The reading thread runs along its
+ * A solid paddy-canopy strip stuck to the top of the screen, so a turning page passes beneath it
+ * and a reader can always move on. Its content keeps to 72rem. The reading thread runs along its
  * top edge (--layer-thread is above --layer-header).
  */
 .header {
@@ -10,6 +10,7 @@
   top: 0;
   z-index: var(--layer-header);
   background: var(--color-ground);
+  color: var(--color-ink);
 }
 
 /*
@@ -21,14 +22,19 @@
   position: relative;
 }
 
-/* A hairline under the strip, and once the page moves beneath it, a soft shadow. */
+/* A 3px Varanasi paddy ribbon along the lower edge, and once the page moves beneath it, a soft shadow. */
 .header::after {
   content: '';
   position: absolute;
   inset-inline: 0;
-  top: 100%;
-  height: 1px;
-  background: var(--color-line);
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-paddy-fresh),
+    var(--color-paddy-mid),
+    var(--color-paddy-sun)
+  );
   pointer-events: none;
 }
 
@@ -64,15 +70,12 @@
 }
 
 /*
- * The lotus, then the wordmark: a grid, so the two share a baseline while the pair sits centred
- * in the target.
+ * The ring Emblem beside the wordmark, centred vertically in a 48px minimum target.
  */
 .home {
-  display: inline-grid;
-  grid-auto-flow: column;
-  align-items: baseline;
-  align-content: center;
-  gap: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   min-height: 48px;
   margin-inline-end: auto;
   color: var(--color-ink);
@@ -95,7 +98,10 @@
   text-decoration: none;
 }
 
-.start:hover,
+.start:hover {
+  color: var(--color-link);
+}
+
 .start[aria-current] {
   color: var(--color-ink);
 }
@@ -103,7 +109,7 @@
 @media (width >= 30rem) and (width < 48rem), (width >= 80rem) {
   /* The wordmark's width in its stand-in font, so its late face doesn't shift Start here. */
   .home:has(+ .start) {
-    min-width: 10.875rem;
+    min-width: 11.25rem;
     margin-inline-end: 0;
   }
 
@@ -115,41 +121,47 @@
 }
 
 /*
- * The lotus, in vermilion. Its box runs 8 of its 72 units below the flower, room for the petals
- * to open. Drawn that much lower, the flower's base sits on the wordmark's baseline; taking that
- * much less room above, it leaves the wordmark centred where it was. On a layer of its own for
- * the ring's reason (Logo.module.css): the header looks the same live and in a page turn's
- * snapshot.
+ * The 40px ring Emblem, framed in a soft sunlit paddy-dew aura so it stands cleanly off the
+ * deep canopy green without crowding the strip.
  */
-.mark {
-  --mark-width: 2.25rem;
-  --below-flower: calc(var(--mark-width) * 8 / 72);
-  position: relative;
-  top: var(--below-flower);
-  margin-block-start: calc(var(--below-flower) * -1);
-  width: var(--mark-width);
-  height: auto;
-  color: var(--color-highlight);
-  will-change: transform;
+.emblem {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  box-shadow:
+    0 0 0 1.5px color-mix(in srgb, var(--color-ink-muted) 55%, transparent),
+    0 0 14px color-mix(in srgb, var(--color-paddy-sun) 34%, transparent);
 }
 
 /*
- * Narrow screens step down until the header fits 320 px with every target whole: the lotus and
- * its gap, the wordmark, then the strip's padding. Without the padding, the wordmark's stand-in
- * face leaves half a pixel, less than Linux's whole-pixel glyph hinting can take.
+ * Compact phone proportions so the 40px Emblem, Care4Mind wordmark, Search, Log in, and Menu
+ * fit cleanly on a single row at 360px without clipping, and step down once more below 360px.
  */
+@container site-header (width < 24rem) {
+  .strip {
+    padding-inline: 0.75rem;
+  }
+
+  .home {
+    --wordmark-size: 1.25rem;
+    gap: 0.375rem;
+  }
+}
+
 @container site-header (width < 22.5rem) {
   .strip {
     padding-inline: 0.5rem;
   }
 
   .home {
-    --wordmark-size: 1.375rem;
+    --wordmark-size: 1.1875rem;
     gap: 0.25rem;
   }
 
-  .mark {
-    --mark-width: 1.5rem;
+  .emblem {
+    width: 2rem;
+    height: 2rem;
   }
 }
 
@@ -182,7 +194,10 @@
   height: 22px;
 }
 
-.search:is(:hover, :focus-visible),
+.search:is(:hover, :focus-visible) {
+  color: var(--color-link);
+}
+
 .search[aria-current] {
   color: var(--color-ink);
 }
@@ -218,7 +233,7 @@
 }
 
 .login:is(:hover, :focus-visible) {
-  color: var(--color-ink);
+  color: var(--color-link);
 }
 
 @container site-header (width < 24rem) {
@@ -241,15 +256,17 @@
     gap: 0.55rem;
     min-width: 0;
     padding: 0 1rem 0 0.75rem;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-ink-muted) 40%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-control-edge) 72%, transparent);
+    background: var(--color-chrome-pill);
   }
 
   .search:is(:hover, :focus-visible) {
-    box-shadow: inset 0 0 0 1px var(--color-ink-muted);
+    border-color: var(--color-control-edge);
+    background: var(--color-surface);
   }
 
   .search[aria-current] {
-    box-shadow: inset 0 0 0 1px var(--color-accent);
+    border-color: var(--color-accent);
   }
 
   /* Shown once there is room: undoes sr-only, which sits in a lower cascade layer. */
@@ -290,6 +307,12 @@
   cursor: pointer;
 }
 
+.drawerLogin:is(:hover, :focus-visible) {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 /* The Drawer's copy of Search: a ruled field across the top of the sheet. */
 .drawerSearch {
   display: flex;
@@ -297,15 +320,16 @@
   gap: 0.6rem;
   min-height: 48px;
   padding: 0 1rem;
-  border: 1px solid var(--color-drawer-line);
+  border: 1px solid var(--color-control-edge);
   border-radius: 999px;
+  background: var(--color-surface-raised);
   color: var(--color-drawer-ink);
   font-size: var(--text-body);
   text-decoration: none;
 }
 
 .drawerSearch:hover {
-  border-color: var(--color-drawer-ink);
+  border-color: var(--color-accent);
 }
 
 .drawerSearch[aria-current] {
@@ -329,8 +353,26 @@
   text-underline-offset: 0.18em;
 }
 
-/* Windows' contrast themes repaint backgrounds: draw the current section's lozenge in the text colour. */
+/* Windows' contrast themes disable decorative gradients/halos and keep semantic borders & focus. */
 @media (forced-colors: active) {
+  .header::before {
+    display: none;
+  }
+
+  .header::after {
+    height: 0;
+    background: none;
+    border-bottom: 1px solid CanvasText;
+  }
+
+  .emblem {
+    box-shadow: none;
+  }
+
+  .search {
+    background: none;
+  }
+
   .search[aria-current]::after {
     forced-color-adjust: none;
     background: CanvasText;

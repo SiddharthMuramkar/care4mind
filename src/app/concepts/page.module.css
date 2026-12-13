@@ -29,10 +29,21 @@
 }
 
 .note {
+  padding: 0.85rem 1.1rem;
+  border-inline-start: 3px solid var(--color-highlight);
+  background: var(--color-note-wash);
+  border-radius: 0 6px 6px 0;
   font-style: italic;
   color: var(--color-surface-muted);
 }
 
 .note a {
   font-style: normal;
+}
+
+@media (forced-colors: active) {
+  .note {
+    background: none;
+    border-inline-start-color: CanvasText;
+  }
 }

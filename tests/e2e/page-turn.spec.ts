@@ -2,7 +2,6 @@ import type { Page } from '@playwright/test'
 
 import { expectNoAxeViolations } from './axe'
 import { expect, gotoReady, test } from './fixtures'
-import { logoLotus } from './lotuses'
 import {
   expectPageTurned,
   inPageTransitions,
@@ -79,9 +78,9 @@ test('the header stays put while the page turns', async ({ page }) => {
   // (pageTurns alone would return at once, before anything has been recorded.)
   await expect.poll(async () => (await pageTurns(page)).length).toBe(1)
 
-  // The header beside the lotus looks exactly as it does once the page is still.
+  // The header looks the same mid-turn as it does once the page is still.
   const header = page.getByRole('banner')
-  const clips = await headerBesideTheLotus(page)
+  const clips = await headerBesideTheEmblem(page)
   const shoot = () => Promise.all(clips.map((clip) => page.screenshot({ clip })))
   const midTurn = await shoot()
   await releasePageTurn(page)
@@ -91,17 +90,20 @@ test('the header stays put while the page turns', async ({ page }) => {
 })
 
 /**
- * The header either side of its lotus, as screenshot clips. The lotus answers the pointer, and a page turn's
- * layer covers a screenshot's mask.
+ * The header either side of its Emblem, as screenshot clips.
  */
-async function headerBesideTheLotus(page: Page) {
+async function headerBesideTheEmblem(page: Page) {
   const header = await page.getByRole('banner').boundingBox()
-  const lotus = await logoLotus(page).boundingBox()
-  if (!header || !lotus) throw new Error('the header and its lotus must be on screen')
-  const afterLotus = lotus.x + lotus.width
+  const emblem = await page
+    .getByRole('banner')
+    .getByRole('link', { name: 'Care4Mind home', exact: true })
+    .locator('img[src*="emblem-ring"]')
+    .boundingBox()
+  if (!header || !emblem) throw new Error('the header and its Emblem must be on screen')
+  const afterEmblem = emblem.x + emblem.width
   return [
-    { ...header, width: lotus.x - header.x },
-    { ...header, x: afterLotus, width: header.x + header.width - afterLotus },
+    { ...header, width: emblem.x - header.x },
+    { ...header, x: afterEmblem, width: header.x + header.width - afterEmblem },
   ]
 }
 

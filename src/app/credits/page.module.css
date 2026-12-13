@@ -76,8 +76,20 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 4px;
+}
+
+.sources a:hover {
+  background: var(--color-wash-water);
 }
 
 .sources a:active {
   color: var(--color-surface-ink);
+}
+
+@media (forced-colors: active) {
+  .sources a:hover {
+    background: Canvas;
+  }
 }

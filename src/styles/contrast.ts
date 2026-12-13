@@ -108,53 +108,91 @@ function luminance(hex: string): number {
 }
 
 /**
- * The colour-token pairs every palette must pass. Text pairs need 4.5:1
+ * The colour-token pairs every daylight and folio palette must pass. Text pairs need 4.5:1
  * (WCAG 1.4.3); focus rings and the parts that show a control and its state need 3:1 (WCAG 1.4.11).
  */
 export const CONTRAST_PAIRS = [
+  // Root daylight canvas
   { foreground: 'ink', background: 'ground', minimum: 4.5 },
   { foreground: 'ink-muted', background: 'ground', minimum: 4.5 },
+  { foreground: 'ink-subtle', background: 'ground', minimum: 4.5 },
   { foreground: 'link', background: 'ground', minimum: 4.5 },
+  { foreground: 'link-hover', background: 'ground', minimum: 4.5 },
+  { foreground: 'focus', background: 'ground', minimum: 3 },
+  { foreground: 'accent', background: 'ground', minimum: 3 },
+  { foreground: 'highlight', background: 'ground', minimum: 3 },
+  { foreground: 'control-edge', background: 'ground', minimum: 3 },
+
+  // Action buttons & wordmark emblem
+  { foreground: 'accent-ink', background: 'accent', minimum: 4.5 },
+  { foreground: 'accent-ink', background: 'accent-hover', minimum: 4.5 },
+  { foreground: 'highlight-ink', background: 'highlight', minimum: 4.5 },
+  // The wordmark's 4: white inside its lotus ring on the paddy canopy chrome it sits on.
+  { foreground: 'highlight-ink', background: 'chrome-ground', minimum: 4.5 },
+
+  // Surface (folio-warm at root, card inside [data-paper]) and raised folio
   { foreground: 'surface-ink', background: 'surface', minimum: 4.5 },
   { foreground: 'surface-muted', background: 'surface', minimum: 4.5 },
   { foreground: 'surface-link', background: 'surface', minimum: 4.5 },
-  { foreground: 'accent-ink', background: 'accent', minimum: 4.5 },
-  { foreground: 'highlight-ink', background: 'highlight', minimum: 4.5 },
-  // The wordmark's 4: white inside its vermilion ring, on the indigo ground the ring sits on.
-  { foreground: 'highlight-ink', background: 'ground', minimum: 4.5 },
-  { foreground: 'focus', background: 'ground', minimum: 3 },
+  { foreground: 'ink', background: 'surface', minimum: 4.5 },
+  { foreground: 'ink-muted', background: 'surface', minimum: 4.5 },
+  { foreground: 'ink-subtle', background: 'surface', minimum: 4.5 },
+  { foreground: 'link', background: 'surface', minimum: 4.5 },
+  { foreground: 'link-hover', background: 'surface', minimum: 4.5 },
   { foreground: 'surface-focus', background: 'surface', minimum: 3 },
-  { foreground: 'accent', background: 'ground', minimum: 3 },
-  // Vermilion marks on the paper: the Folio's rule and the lotus Fleuron.
+  { foreground: 'focus', background: 'surface', minimum: 3 },
   { foreground: 'highlight', background: 'surface', minimum: 3 },
-  // A pressed control's label over its ink at the ink's strongest; the ink is translucent, so it is laid over the control.
+
+  { foreground: 'surface-ink', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'surface-muted', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'surface-link', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'ink', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'ink-muted', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'ink-subtle', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'link', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'link-hover', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'surface-focus', background: 'surface-raised', minimum: 3 },
+  { foreground: 'focus', background: 'surface-raised', minimum: 3 },
+  { foreground: 'highlight', background: 'surface-raised', minimum: 3 },
+  { foreground: 'control-edge', background: 'surface-raised', minimum: 3 },
+
+  // A pressed control's label over its ink at the ink's strongest; translucent over the control.
   { foreground: 'ink', background: 'ink-spread', over: 'ground', minimum: 4.5 },
   { foreground: 'surface-ink', background: 'ink-spread', over: 'surface', minimum: 4.5 },
+  { foreground: 'ink', background: 'press-spread', over: 'ground', minimum: 4.5 },
+  { foreground: 'surface-ink', background: 'press-spread', over: 'surface-raised', minimum: 4.5 },
 
-  // Topic hues are drawings, never text, on the page and on paper alike. The TopicChip's
-  // mark is one: its text is the surface-ink on surface pair above, its dot these on surface.
+  // Topic hues are drawings, never text, on the daylight ground, folio, cards, panels and drawer.
   ...(['self', 'mind', 'practice', 'values', 'temperament'] as const).flatMap(
     (topic) =>
       [
         { foreground: `topic-${topic}`, background: 'ground', minimum: 3 },
         { foreground: `topic-${topic}`, background: 'surface', minimum: 3 },
+        { foreground: `topic-${topic}`, background: 'surface-raised', minimum: 3 },
+        { foreground: `topic-${topic}`, background: 'card', minimum: 3 },
         { foreground: `topic-${topic}`, background: 'panel', minimum: 3 },
         { foreground: `topic-${topic}`, background: 'drawer', minimum: 3 },
       ] as const,
   ),
-  // Drawings in vermilion on the indigo page and on the Drawer's paper: the lotus.
-  { foreground: 'highlight', background: 'ground', minimum: 3 },
+  // Drawings in lotus on the Drawer's fresh folio.
   { foreground: 'highlight', background: 'drawer', minimum: 3 },
-  // The Karma Yoga cycle's arrows, drawings on the paper: its text colours are the surface pairs above.
-  ...(['1', '2', '3', '4', '5'] as const).map(
-    (tone) => ({ foreground: `cycle-arrow-${tone}`, background: 'surface', minimum: 3 }) as const,
+
+  // The Karma Yoga cycle's arrows, drawings on the paper and raised folio.
+  ...(['1', '2', '3', '4', '5'] as const).flatMap(
+    (tone) =>
+      [
+        { foreground: `cycle-arrow-${tone}`, background: 'surface', minimum: 3 },
+        { foreground: `cycle-arrow-${tone}`, background: 'surface-raised', minimum: 3 },
+      ] as const,
   ),
+
   // Badges: a Questionnaire's status and the Proposal label, each written on its own ground.
   { foreground: 'status-live-ink', background: 'status-live', minimum: 4.5 },
   { foreground: 'status-preview-ink', background: 'status-preview', minimum: 4.5 },
   { foreground: 'status-soon-ink', background: 'status-soon', minimum: 4.5 },
   { foreground: 'status-later-ink', background: 'status-later', minimum: 4.5 },
   { foreground: 'proposal-ink', background: 'proposal', minimum: 4.5 },
+
   // The paper surfaces that rise over the page: text, links and focus rings on each.
   ...(['panel', 'drawer', 'preview'] as const).flatMap(
     (surface) =>
@@ -162,24 +200,71 @@ export const CONTRAST_PAIRS = [
         { foreground: `${surface}-ink`, background: surface, minimum: 4.5 },
         { foreground: `${surface}-muted`, background: surface, minimum: 4.5 },
         { foreground: 'surface-link', background: surface, minimum: 4.5 },
+        { foreground: 'link', background: surface, minimum: 4.5 },
         { foreground: 'surface-focus', background: surface, minimum: 3 },
       ] as const,
   ),
-  // A card: a deeper paper laid on the folio. Its text, links, focus ring and marks, as on the paper.
+
+  // A card: a morning-ivory leaf laid on the ground or folio.
   { foreground: 'surface-ink', background: 'card', minimum: 4.5 },
   { foreground: 'surface-muted', background: 'card', minimum: 4.5 },
   { foreground: 'surface-link', background: 'card', minimum: 4.5 },
+  { foreground: 'link', background: 'card', minimum: 4.5 },
   { foreground: 'surface-focus', background: 'card', minimum: 3 },
   { foreground: 'highlight', background: 'card', minimum: 3 },
+
+  // Chrome (paddy canopy) tokens
+  { foreground: 'chrome-ink', background: 'chrome-ground', minimum: 4.5 },
+  { foreground: 'chrome-muted', background: 'chrome-ground', minimum: 4.5 },
+  { foreground: 'chrome-link', background: 'chrome-ground', minimum: 4.5 },
+  { foreground: 'chrome-accent', background: 'chrome-ground', minimum: 3 },
+  { foreground: 'chrome-ink', background: 'chrome-wash', minimum: 4.5 },
+  { foreground: 'chrome-muted', background: 'chrome-wash', minimum: 4.5 },
+  { foreground: 'chrome-link', background: 'chrome-wash', minimum: 4.5 },
+  { foreground: 'chrome-accent', background: 'chrome-wash', minimum: 3 },
+  { foreground: 'chrome-ink', background: 'chrome-deep', minimum: 4.5 },
+  { foreground: 'chrome-muted', background: 'chrome-deep', minimum: 4.5 },
+  { foreground: 'chrome-link', background: 'chrome-deep', minimum: 4.5 },
+  { foreground: 'chrome-accent', background: 'chrome-deep', minimum: 4.5 },
+  { foreground: 'chrome-deep', background: 'chrome-accent', minimum: 4.5 },
+  { foreground: 'chrome-deep', background: 'chrome-link', minimum: 4.5 },
+
+  // Pastel washes (water-mist, lotus-blush, marigold-wash, field-soft)
+  ...(['water', 'lotus', 'marigold', 'paddy'] as const).flatMap(
+    (wash) =>
+      [
+        { foreground: 'ink', background: `wash-${wash}`, minimum: 4.5 },
+        { foreground: 'ink-muted', background: `wash-${wash}`, minimum: 4.5 },
+        { foreground: 'ink-subtle', background: `wash-${wash}`, minimum: 4.5 },
+        { foreground: 'link', background: `wash-${wash}`, minimum: 4.5 },
+        { foreground: 'surface-link', background: `wash-${wash}`, minimum: 4.5 },
+        { foreground: 'focus', background: `wash-${wash}`, minimum: 3 },
+        { foreground: 'control-edge', background: `wash-${wash}`, minimum: 3 },
+      ] as const,
+  ),
+  // Deeper pastel washes (mint, lavender, sky)
+  ...(['mint', 'lavender', 'sky'] as const).flatMap(
+    (wash) =>
+      [
+        { foreground: 'ink', background: `wash-${wash}`, minimum: 4.5 },
+        { foreground: 'ink-muted', background: `wash-${wash}`, minimum: 4.5 },
+        { foreground: 'surface-link', background: `wash-${wash}`, minimum: 4.5 },
+        { foreground: 'focus', background: `wash-${wash}`, minimum: 3 },
+        { foreground: 'control-edge', background: `wash-${wash}`, minimum: 3 },
+      ] as const,
+  ),
+
   // The edge that shows a control is there (a chip, a round button, an option), on every paper it sits on.
   ...(['surface', 'card', 'surface-pale-45', 'drawer'] as const).map(
     (paper) => ({ foreground: 'control-edge', background: paper, minimum: 3 }) as const,
   ),
-  // The toast: its text and focus ring on its dark slip, and its turmeric edge on the indigo page.
+
+  // The toast: its text and focus ring on its ivory slip, and its emerald edge on the page.
   { foreground: 'toast-ink', background: 'toast', minimum: 4.5 },
   { foreground: 'toast-muted', background: 'toast', minimum: 4.5 },
   { foreground: 'focus', background: 'toast', minimum: 3 },
   { foreground: 'toast-line', background: 'ground', minimum: 3 },
+
   // Mixed colours that carry text: the A–Z's blank letter, and the paler papers and washes text sits on.
   { foreground: 'surface-blank', background: 'surface', minimum: 4.5 },
   ...(['18', '30', '40', '45', '50'] as const).flatMap(
@@ -191,27 +276,130 @@ export const CONTRAST_PAIRS = [
         { foreground: 'surface-focus', background: `surface-pale-${share}`, minimum: 3 },
       ] as const,
   ),
-  ...(['8', '9', '10'] as const).flatMap(
-    (share) =>
+  ...(['8', '9', '10'] as const).flatMap((share) =>
+    (['ground', 'surface'] as const).flatMap(
+      (under) =>
+        [
+          {
+            foreground: 'surface-ink',
+            background: `highlight-wash-${share}`,
+            over: under,
+            minimum: 4.5,
+          },
+          {
+            foreground: 'surface-muted',
+            background: `highlight-wash-${share}`,
+            over: under,
+            minimum: 4.5,
+          },
+          {
+            foreground: 'surface-link',
+            background: `highlight-wash-${share}`,
+            over: under,
+            minimum: 4.5,
+          },
+          {
+            foreground: 'ink',
+            background: `highlight-wash-${share}`,
+            over: under,
+            minimum: 4.5,
+          },
+          {
+            foreground: 'ink-muted',
+            background: `highlight-wash-${share}`,
+            over: under,
+            minimum: 4.5,
+          },
+          {
+            foreground: 'link',
+            background: `highlight-wash-${share}`,
+            over: under,
+            minimum: 4.5,
+          },
+        ] as const,
+    ),
+  ),
+
+  // Mixed washes for the A–Z rail, notes, verses, filters, badges, and homepage section bands.
+  { foreground: 'surface-blank', background: 'rail-wash', minimum: 4.5 },
+  ...(
+    [
+      'rail-wash',
+      'note-wash',
+      'why-wash',
+      'start-wash',
+      'verse-wash',
+      'filter-wash',
+      'proposal-badge',
+    ] as const
+  ).flatMap(
+    (bg) =>
       [
-        {
-          foreground: 'surface-ink',
-          background: `highlight-wash-${share}`,
-          over: 'surface',
-          minimum: 4.5,
-        },
-        {
-          foreground: 'surface-muted',
-          background: `highlight-wash-${share}`,
-          over: 'surface',
-          minimum: 4.5,
-        },
-        {
-          foreground: 'surface-link',
-          background: `highlight-wash-${share}`,
-          over: 'surface',
-          minimum: 4.5,
-        },
+        { foreground: 'surface-ink', background: bg, minimum: 4.5 },
+        { foreground: 'surface-muted', background: bg, minimum: 4.5 },
+        { foreground: 'surface-link', background: bg, minimum: 4.5 },
+        { foreground: 'link', background: bg, minimum: 4.5 },
+        { foreground: 'surface-focus', background: bg, minimum: 3 },
       ] as const,
   ),
+  ...(
+    ['ink', 'ink-muted', 'link', 'surface-ink', 'surface-muted', 'surface-link'] as const
+  ).flatMap(
+    (fg) =>
+      [
+        { foreground: fg, background: 'band-paddy-base', minimum: 4.5 },
+        { foreground: fg, background: 'band-paddy-glow', over: 'band-paddy-base', minimum: 4.5 },
+        { foreground: fg, background: 'band-water-glow', over: 'wash-water', minimum: 4.5 },
+        { foreground: fg, background: 'band-who-glow', over: 'wash-paddy', minimum: 4.5 },
+        { foreground: fg, background: 'band-closing-glow', over: 'wash-marigold', minimum: 4.5 },
+      ] as const,
+  ),
+  ...(['surface-ink', 'surface-muted', 'surface-link'] as const).map(
+    (fg) => ({ foreground: fg, background: 'topic-card-default', minimum: 4.5 }) as const,
+  ),
+  ...(['self', 'mind', 'practice', 'values', 'temperament'] as const).flatMap((topic) =>
+    (['card', 'chip', 'filter'] as const).flatMap(
+      (kind) =>
+        [
+          { foreground: 'surface-ink', background: `topic-${topic}-${kind}`, minimum: 4.5 },
+          { foreground: 'surface-muted', background: `topic-${topic}-${kind}`, minimum: 4.5 },
+          { foreground: 'surface-link', background: `topic-${topic}-${kind}`, minimum: 4.5 },
+        ] as const,
+    ),
+  ),
+  ...(['live', 'preview', 'soon', 'later'] as const).flatMap(
+    (status) =>
+      [
+        { foreground: 'surface-ink', background: `status-${status}-badge`, minimum: 4.5 },
+        { foreground: 'surface-muted', background: `status-${status}-badge`, minimum: 4.5 },
+      ] as const,
+  ),
+] as const
+
+/** Pairs that the `[data-chrome]` paddy-canopy scope must pass on its own surfaces. */
+export const CHROME_CONTRAST_PAIRS = [
+  { foreground: 'ink', background: 'ground', minimum: 4.5 },
+  { foreground: 'ink-muted', background: 'ground', minimum: 4.5 },
+  { foreground: 'link', background: 'ground', minimum: 4.5 },
+  { foreground: 'link-hover', background: 'ground', minimum: 4.5 },
+  { foreground: 'focus', background: 'ground', minimum: 3 },
+  { foreground: 'accent', background: 'ground', minimum: 3 },
+  { foreground: 'control-edge', background: 'ground', minimum: 3 },
+  { foreground: 'ink', background: 'surface', minimum: 4.5 },
+  { foreground: 'ink-muted', background: 'surface', minimum: 4.5 },
+  { foreground: 'link', background: 'surface', minimum: 4.5 },
+  { foreground: 'focus', background: 'surface', minimum: 3 },
+  { foreground: 'control-edge', background: 'surface', minimum: 3 },
+  { foreground: 'ink', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'ink-muted', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'link', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'link-hover', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'accent', background: 'surface-raised', minimum: 4.5 },
+  { foreground: 'accent-ink', background: 'accent', minimum: 4.5 },
+  { foreground: 'accent-ink', background: 'accent-hover', minimum: 4.5 },
+  { foreground: 'ink', background: 'ink-spread', over: 'ground', minimum: 4.5 },
+  { foreground: 'ink', background: 'chrome-pill', over: 'ground', minimum: 4.5 },
+  { foreground: 'ink-muted', background: 'chrome-pill', over: 'ground', minimum: 4.5 },
+  { foreground: 'link', background: 'chrome-pill', over: 'ground', minimum: 4.5 },
+  { foreground: 'focus', background: 'chrome-pill', over: 'ground', minimum: 3 },
 ] as const

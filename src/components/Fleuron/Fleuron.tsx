@@ -6,10 +6,10 @@ import styles from './Fleuron.module.css'
 import { LOTUS } from '../lotus'
 
 /**
- * A lotus-petal printer's ornament, drawn as line art. Decorative. Still by
- * default; with `draw` it draws itself in once as the page opens, stroke by
- * stroke: for a page's one opening moment. Its width and height reserve its
- * box, so drawing in never shifts what is round it.
+ * A Madhubani lotus-bud and paddy-leaf botanical ornament, drawn as line art. Decorative. Still by
+ * default; with `draw` it draws itself in once as the page opens, stroke by stroke: for a page's
+ * one opening moment. Its width and height reserve its box, so drawing in never shifts what is
+ * round it.
  */
 export function Fleuron({ className, draw = false }: { className?: string; draw?: boolean }) {
   return (
@@ -22,10 +22,38 @@ export function Fleuron({ className, draw = false }: { className?: string; draw?
       aria-hidden
       focusable="false"
     >
-      <g fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round">
+      <g
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <Flower />
-        <path className={styles.rule} pathLength={1} d="M42 30H2" />
-        <path className={styles.rule} pathLength={1} d="M118 30h40" />
+        <path className={styles.rule} pathLength={1} d="M44 30H16" />
+        <path className={styles.rule} pathLength={1} d="M116 30h28" />
+        <path
+          className={styles.leaf}
+          pathLength={1}
+          d="M42 30C37 22 28 21 22 25C29 29 36 30 42 30Z"
+        />
+        <path className={styles.leaf} pathLength={1} d="M34 30C30 35 24 36 19 33" />
+        <path
+          className={styles.leaf}
+          pathLength={1}
+          d="M118 30C123 22 132 21 138 25C131 29 124 30 118 30Z"
+        />
+        <path className={styles.leaf} pathLength={1} d="M126 30C130 35 136 36 141 33" />
+        <path
+          className={styles.bud}
+          pathLength={1}
+          d="M4 30C8 25.5 13 25.5 16 30C13 34.5 8 34.5 4 30Z"
+        />
+        <path
+          className={styles.bud}
+          pathLength={1}
+          d="M156 30C152 25.5 147 25.5 144 30C147 34.5 152 34.5 156 30Z"
+        />
       </g>
     </svg>
   )

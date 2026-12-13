@@ -42,7 +42,7 @@
   color: var(--tone-ink);
   /* The rounded back of the binding: light on its left edge, shade on its right. */
   box-shadow:
-    inset 3px 0 0 color-mix(in srgb, var(--color-ink) 14%, transparent),
+    inset 3px 0 0 color-mix(in srgb, var(--color-surface-raised) 28%, transparent),
     inset -4px 0 0 color-mix(in srgb, var(--color-surface-ink) 24%, transparent);
   font-family: var(--font-display);
   font-size: var(--text-base);
@@ -53,18 +53,18 @@
 
 .spine[data-tone='ground'],
 .hoverLabel[data-tone='ground'] {
-  --tone: var(--color-ground);
-  --tone-ink: var(--color-ink);
-  --gilt: var(--color-accent);
+  --tone: var(--color-chrome-ground);
+  --tone-ink: var(--color-chrome-ink);
+  --gilt: var(--color-chrome-accent);
 }
 
-/* Pale paper, lighter than the page, so it stands out from it. */
+/* Warm marigold-ivory paper binding, edged so it stands crisp on the folio. */
 .spine[data-tone='paper'],
 .hoverLabel[data-tone='paper'] {
-  --tone: color-mix(in srgb, var(--color-surface) 45%, var(--color-ink));
+  --tone: color-mix(in srgb, var(--color-wash-marigold) 42%, var(--color-surface-raised));
   --tone-ink: var(--color-surface-ink);
-  --gilt: var(--color-surface-rule);
-  outline: 1px solid color-mix(in srgb, var(--color-surface-ink) 30%, transparent);
+  --gilt: var(--color-surface-link);
+  outline: 1px solid var(--color-control-edge);
   outline-offset: -1px;
 }
 
@@ -72,14 +72,14 @@
 .hoverLabel[data-tone='accent'] {
   --tone: var(--color-accent);
   --tone-ink: var(--color-accent-ink);
-  --gilt: var(--color-accent-ink);
+  --gilt: var(--color-chrome-link);
 }
 
 .spine[data-tone='highlight'],
 .hoverLabel[data-tone='highlight'] {
   --tone: var(--color-highlight);
   --tone-ink: var(--color-highlight-ink);
-  --gilt: var(--color-highlight-ink);
+  --gilt: var(--color-wash-marigold);
 }
 
 /*
@@ -367,6 +367,16 @@
   .volumes .foot {
     order: 3;
     font-size: var(--text-large);
+  }
+}
+
+@media (forced-colors: active) {
+  .spine,
+  .hoverLabel {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
   }
 }
 

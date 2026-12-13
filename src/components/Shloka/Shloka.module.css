@@ -23,6 +23,7 @@
   font-style: italic;
   font-size: var(--text-body);
   line-height: 1.6;
+  color: var(--color-surface-muted);
   overflow-wrap: anywhere;
 }
 
@@ -33,6 +34,7 @@
 .number {
   white-space: nowrap;
   font-style: normal;
+  color: var(--color-surface-link);
 }
 
 .gloss {
@@ -48,6 +50,7 @@
 .label {
   font-weight: 600;
   margin-inline-end: 0.35em;
+  color: var(--color-surface-link);
 }
 
 .source {
@@ -59,9 +62,20 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 0.5rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--color-control-edge);
+  border-radius: 1rem;
+  background: var(--color-surface-raised);
   color: var(--color-surface-link);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-base);
   cursor: pointer;
+}
+
+.showOriginal:hover {
+  border-color: var(--color-surface-link);
+  background: var(--color-wash-lotus);
 }
 
 .original .verse {

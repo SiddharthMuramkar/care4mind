@@ -25,8 +25,14 @@ export default function GlobalError({
         <title>{`Page not shown · ${siteConfig.name}`}</title>
         {/* The root layout's robots meta fails with it. */}
         {siteConfig.indexable ? null : <meta name="robots" content="noindex, nofollow" />}
+        {/* Zero-specificity Kashi daylight fallback when root stylesheets fail to load. */}
+        <style>{`
+          :where(body) { margin: 0; background: #eef7e6; color: #15361e; font-family: Georgia, serif; }
+          :where([data-paper]) { background: #fcfdf8; color: #15361e; padding: 2rem 1.5rem; border-radius: 4px; }
+          :where(button[type='submit']) { background: #1e6b35; color: #ffffff; border: 0; border-radius: 4px; padding: 0.75rem 1.5rem; font: inherit; cursor: pointer; }
+        `}</style>
       </head>
-      <body>
+      <body style={{ backgroundColor: '#eef7e6', color: '#15361e' }}>
         <a href="#main" className="skip-link">
           Skip to content
         </a>

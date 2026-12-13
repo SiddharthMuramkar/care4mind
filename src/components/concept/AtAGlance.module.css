@@ -69,27 +69,50 @@
 .term {
   display: grid;
   align-content: start;
-  gap: 0.1rem;
-  padding: 0.45rem 0.6rem;
-  border: 1px solid var(--color-surface-rule);
+  gap: 0.15rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-control-edge);
+  border-radius: 4px;
+  background: var(--color-surface);
   color: var(--color-surface-ink);
   text-decoration: none;
 }
 
 .term:hover {
-  border-color: var(--color-surface-ink);
+  border-color: var(--color-accent);
+  background: var(--color-wash-water);
 }
 
 .name {
   font-family: var(--font-display);
   font-size: var(--text-base);
   line-height: 1.25;
+  color: var(--color-surface-link);
 }
 
 .gloss {
   font-size: var(--text-small);
   line-height: 1.35;
   color: var(--color-surface-muted);
+}
+
+@media (forced-colors: active) {
+  .term {
+    background: Canvas;
+    border-color: LinkText;
+  }
+
+  .term:hover {
+    background: Canvas;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .term {
+    transition:
+      background-color var(--duration-quick) var(--ease-out),
+      border-color var(--duration-quick) var(--ease-out);
+  }
 }
 
 /* On a phone the slips sit closer under their heading and stand a little shorter, so the

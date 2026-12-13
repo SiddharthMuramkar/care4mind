@@ -8,6 +8,10 @@
   display: grid;
   align-content: start;
   gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 4px;
+  background: var(--color-surface);
   font-size: var(--text-base);
   line-height: 1.4;
 }
@@ -21,7 +25,7 @@
   font-variant-caps: all-small-caps;
   letter-spacing: 0.16em;
   font-size: var(--text-body);
-  color: var(--color-surface-muted);
+  color: var(--color-accent);
 }
 
 .list,
@@ -44,6 +48,7 @@
   display: grid;
   min-height: 2rem;
   align-items: baseline;
+  border-radius: 3px;
   color: var(--color-surface-muted);
   text-decoration: none;
 }
@@ -55,7 +60,8 @@
 
 .entry:hover,
 .term:hover {
-  color: var(--color-surface-ink);
+  background: var(--color-wash-water);
+  color: var(--color-surface-link);
 }
 
 .numeral {
@@ -150,8 +156,8 @@
     max-height: calc(100dvh - var(--sticky-top) - 1rem);
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-inline-start: 1rem;
-    margin-inline-start: -1rem;
+    padding: 1rem 1rem 1rem 1.35rem;
+    margin-inline-start: 0;
   }
 
   /* A table too wide for the text lies over the contents while it passes them (Prose.module.css).
@@ -164,6 +170,18 @@
 
   .terms {
     display: grid;
+  }
+}
+
+@media (forced-colors: active) {
+  .contents {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .entry:hover,
+  .term:hover {
+    background: Canvas;
   }
 }
 

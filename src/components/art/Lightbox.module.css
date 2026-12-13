@@ -16,8 +16,8 @@
 }
 
 /*
- * A leaf of paper laid over the page, framed by the folio's double rule, holding Close, the
- * picture and its caption. It never stands wider or taller than the screen leaves room for.
+ * A morning-ivory folio leaf laid over the canopy-dimmed page, framed by a Madhubani double botanical
+ * rule, holding Close, the picture and its caption. Never wider or taller than the screen leaves room for.
  */
 .popup {
   position: fixed;
@@ -33,16 +33,17 @@
   max-height: calc(100dvh - 2rem);
   overflow-y: auto;
   padding: 1.25rem;
-  background: var(--color-surface);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
+  background: var(--color-ground);
   color: var(--color-surface-ink);
   transform: translate(-50%, -50%);
   outline: 0;
   box-shadow:
-    inset 0 0 0 8px var(--color-surface),
-    inset 0 0 0 9px color-mix(in srgb, var(--color-surface-ink) 55%, transparent),
-    inset 0 0 0 12px var(--color-surface),
-    inset 0 0 0 13px color-mix(in srgb, var(--color-surface-ink) 30%, transparent),
-    0 30px 60px -20px var(--color-backdrop);
+    inset 0 0 0 8px var(--color-ground),
+    inset 0 0 0 10px var(--color-accent),
+    inset 0 0 0 13px var(--color-ground),
+    inset 0 0 0 14px color-mix(in srgb, var(--color-control-edge) 55%, transparent),
+    0 28px 56px -16px var(--color-backdrop);
 }
 
 /* Close in the leaf's top corner, where a reader looks for it. A real border, as forced colours drop shadows. */
@@ -55,8 +56,8 @@
   min-height: 44px;
   padding: 0 0.75rem 0 0.55rem;
   border: 1px solid var(--color-control-edge);
-  border-radius: 2px;
-  background: none;
+  border-radius: 3px;
+  background: var(--color-surface-raised);
   color: var(--color-surface-ink);
   font: inherit;
   font-size: var(--text-body);
@@ -66,8 +67,14 @@
 /* Only where a pointer can rest: a touch screen would hold the hover after a tap. */
 @media (hover: hover) {
   .close:hover {
-    border-color: var(--color-surface-ink);
+    border-color: var(--color-accent);
+    background: var(--color-wash-paddy);
   }
+}
+
+.close:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .closeGlyph {
@@ -136,5 +143,12 @@
 @media (forced-colors: active) {
   .popup {
     border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .close {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
   }
 }

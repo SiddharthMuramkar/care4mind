@@ -117,6 +117,15 @@
   box-shadow: 0 0 0 0.5rem var(--color-highlight-wash-10);
 }
 
+@media (forced-colors: active) {
+  .entry:target,
+  .entry:has(> .anchor:target) {
+    background: none;
+    box-shadow: none;
+    outline: 2px solid Highlight;
+  }
+}
+
 .anchor {
   scroll-margin-top: calc(var(--sticky-top) + 3.5rem);
 }

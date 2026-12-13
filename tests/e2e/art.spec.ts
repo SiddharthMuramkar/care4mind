@@ -159,20 +159,19 @@ for (const { path, name, status = 200 } of PAGES) {
 }
 
 /**
- * The picture at the head of each section page, as the pictures spec's table names it. Three stand
- * as their Interim picture, the clasped book, until their own Sticker is made.
+ * The picture at the head of each section page, as the pictures spec's table names it.
  */
 const SECTION_STICKERS = [
   { path: '/concepts/', file: 'cosmos' },
   { path: '/concepts/map/', file: 'cosmos' },
   { path: '/texts/', file: 'book-ornate' },
   { path: '/questionnaires/', file: 'clipboard' },
-  { path: '/library/', file: 'book-clasp' },
+  { path: '/library/', file: 'sticker-library' },
   { path: '/library/textbooks/', file: 'book-clasp' },
-  { path: '/library/inspirational-books/', file: 'book-clasp' },
+  { path: '/library/inspirational-books/', file: 'sticker-book-lotus' },
   { path: '/library/courses/', file: 'gear' },
   { path: '/library/methods/', file: 'mind-tools' },
-  { path: '/library/references/', file: 'book-clasp' },
+  { path: '/library/references/', file: 'sticker-palm-leaf' },
   { path: '/start/', file: 'cosmos' },
   { path: '/search/', file: 'mind-dome' },
 ] as const
@@ -580,9 +579,9 @@ test.describe('topic cards', () => {
  */
 const CONCEPT_HEADS = [
   { slug: 'vikshepa', file: 'mind-swirl' },
-  { slug: 'atman', file: 'cosmos' },
-  { slug: 'ahimsa', file: 'book-ornate' },
-  { slug: 'triguna', file: 'gear' },
+  { slug: 'atman', file: 'sticker-self' },
+  { slug: 'ahimsa', file: 'sticker-values' },
+  { slug: 'triguna', file: 'sticker-gunas' },
 ] as const
 
 /** Vikṣepa's head is a Medallion once its Plate can show, and a bare Sticker until then. */
@@ -1137,7 +1136,7 @@ test.describe('the first screen', { tag: '@one-width' }, () => {
 })
 
 /** Words that say where a picture came from, which belong only on the plain list of sources. */
-const WHERE_FROM = /licen[cs]e|origin|source|credit|care4mind website|recraft/i
+const WHERE_FROM = /licen[cs]e|origin|source|credit|care4mind website|recraft|elevenlabs/i
 
 /**
  * Check the open lightbox shows a picture whole: its file under its alt, in the file's own shape and
@@ -1176,9 +1175,12 @@ test.describe('the hero Plate', () => {
     async ({ page }) => {
       await gotoReady(page, '/')
       await expect(page.locator(HERO)).toHaveCount(1)
-      await expect(page.locator(HERO)).toHaveAttribute('alt', /^A jeweller in a maroon turban/)
+      await expect(page.locator(HERO)).toHaveAttribute(
+        'alt',
+        /^A woman tending green Varanasi paddy fields/,
+      )
       await expect(figure(page).locator('> figcaption:last-child')).toHaveText(
-        'The jeweller · 1 of 7',
+        'The paddy fields of Kashi · 1 of 7',
       )
     },
   )
@@ -1294,7 +1296,10 @@ test.describe('the hero Plate', () => {
       const preloads = page.locator('head link[rel="preload"][as="image"]')
       await expect(preloads).toHaveCount(1)
       await expect(preloads).toHaveAttribute('imagesizes', SIZES)
-      await expect(preloads).toHaveAttribute('imagesrcset', /%2Fart%2Fplates%2Fjeweller\.jpg/)
+      await expect(preloads).toHaveAttribute(
+        'imagesrcset',
+        /%2Fart%2Fplates%2Fplate-varanasi-paddy\.jpg/,
+      )
       await expect(preloads).toHaveAttribute('fetchpriority', 'high')
       const withSizes = page.locator('img[sizes]')
       await expect(withSizes).toHaveCount(1)
@@ -1338,7 +1343,7 @@ test.describe('the hero Plate', () => {
     await expect(paintings(page)).toBeVisible()
     await page.emulateMedia({ media: 'print' })
     await expect(paintings(page)).toBeHidden()
-    await expect(caption(page)).toHaveText('The jeweller · 1 of 7')
+    await expect(caption(page)).toHaveText('The paddy fields of Kashi · 1 of 7')
     await expect(page.locator(HERO)).toBeVisible()
   })
 
@@ -1355,13 +1360,13 @@ test.describe('the hero Plate', () => {
     await expect(next(page)).toBeFocused()
 
     const order = [
-      'The sculptor · 2 of 7',
-      'The farmers · 3 of 7',
-      'The necklace maker · 4 of 7',
+      'The farmers · 2 of 7',
+      'Inner blossoming · 3 of 7',
+      'The planter · 4 of 7',
       'The bowl painter · 5 of 7',
-      'The bird painter · 6 of 7',
-      'The planter · 7 of 7',
-      'The jeweller · 1 of 7',
+      'The sculptor · 6 of 7',
+      'The necklace maker · 7 of 7',
+      'The paddy fields of Kashi · 1 of 7',
     ]
     for (const [step, text] of order.entries()) {
       await page.keyboard.press(step % 2 ? 'Space' : 'Enter')
@@ -1372,19 +1377,19 @@ test.describe('the hero Plate', () => {
     await page.keyboard.press('Shift+Tab')
     await expect(previous(page)).toBeFocused()
     await page.keyboard.press('Enter')
-    await expect(caption(page)).toHaveText('The planter · 7 of 7')
-    await expect.poll(() => shownFile(page)).toContain('karma-yoga')
+    await expect(caption(page)).toHaveText('The necklace maker · 7 of 7')
+    await expect.poll(() => shownFile(page)).toContain('jeweller-woman')
   })
 
   test('moves by mouse, and every Plate it has shown has loaded', async ({ page }) => {
     await gotoReady(page, '/')
     await next(page).click()
-    await expect(caption(page)).toHaveText('The sculptor · 2 of 7')
-    await expect.poll(() => shownFile(page)).toContain('sculptor')
+    await expect(caption(page)).toHaveText('The farmers · 2 of 7')
+    await expect.poll(() => shownFile(page)).toContain('farmers')
     await previous(page).click()
     await previous(page).click()
-    await expect(caption(page)).toHaveText('The planter · 7 of 7')
-    await expect.poll(() => shownFile(page)).toContain('karma-yoga')
+    await expect(caption(page)).toHaveText('The necklace maker · 7 of 7')
+    await expect.poll(() => shownFile(page)).toContain('jeweller-woman')
     const widths = await page
       .locator(HERO)
       .evaluateAll((images: HTMLImageElement[]) => images.map((image) => image.naturalWidth))
@@ -1396,7 +1401,7 @@ test.describe('the hero Plate', () => {
     const touch = await context.newPage()
     await gotoReady(touch, '/')
     await next(touch).tap()
-    await expect(caption(touch)).toHaveText('The sculptor · 2 of 7')
+    await expect(caption(touch)).toHaveText('The farmers · 2 of 7')
     await context.close()
   })
 
@@ -1406,7 +1411,7 @@ test.describe('the hero Plate', () => {
     await gotoReady(touch, '/')
     const atRest = await next(touch).evaluate((button) => getComputedStyle(button).borderColor)
     await next(touch).tap()
-    await expect(caption(touch)).toHaveText('The sculptor · 2 of 7')
+    await expect(caption(touch)).toHaveText('The farmers · 2 of 7')
     await expect(next(touch)).toHaveCSS('border-color', atRest)
     await expect(next(touch).locator('svg')).toHaveCSS('transform', 'none')
     await context.close()
@@ -1416,27 +1421,27 @@ test.describe('the hero Plate', () => {
     'names the Plate still on screen when a file fails, and asks for it again next time',
     { tag: '@one-width' },
     async ({ page }) => {
-      const sculptor = /url=%2Fart%2Fplates%2Fsculptor\.jpg/
+      const farmers = /url=%2Fart%2Fplates%2Ffarmers\.jpg/
       let fail: () => void = () => undefined
       const failing = new Promise<void>((resolve) => {
         fail = resolve
       })
-      await page.route(sculptor, async (route) => {
+      await page.route(farmers, async (route) => {
         await failing
         await route.abort()
       })
       await gotoReady(page, '/')
       const before = await shownFile(page)
       await next(page).click()
-      await expect(caption(page)).toHaveText('The sculptor · 2 of 7')
+      await expect(caption(page)).toHaveText('The farmers · 2 of 7')
       fail()
-      await expect(caption(page)).toHaveText('The jeweller · 1 of 7')
+      await expect(caption(page)).toHaveText('The paddy fields of Kashi · 1 of 7')
       expect(await shownFile(page)).toBe(before)
 
-      await page.unroute(sculptor)
+      await page.unroute(farmers)
       await next(page).click()
-      await expect(caption(page)).toHaveText('The sculptor · 2 of 7')
-      await expect.poll(() => shownFile(page)).toContain('sculptor')
+      await expect(caption(page)).toHaveText('The farmers · 2 of 7')
+      await expect.poll(() => shownFile(page)).toContain('farmers')
     },
   )
 
@@ -1457,7 +1462,7 @@ test.describe('the hero Plate', () => {
     await gotoReady(page, '/')
     const before = await shownFile(page)
     await page.clock.runFor(10_000)
-    await expect(caption(page)).toHaveText('The jeweller · 1 of 7')
+    await expect(caption(page)).toHaveText('The paddy fields of Kashi · 1 of 7')
     expect(await shownFile(page)).toBe(before)
   })
 
@@ -1518,7 +1523,7 @@ test.describe('the hero Plate', () => {
     const bare = await context.newPage()
     await bare.goto('/')
     await expect(bare.locator(HERO)).toBeVisible()
-    await expect(caption(bare)).toHaveText('The jeweller · 1 of 7')
+    await expect(caption(bare)).toHaveText('The paddy fields of Kashi · 1 of 7')
     const buttons = controlsRow(bare).locator('button')
     await expect(buttons).toHaveCount(2)
     await expect(buttons.first()).toBeHidden()
@@ -1596,8 +1601,8 @@ test.describe('the hero Plate', () => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await gotoReady(page, '/')
       await next(page).click()
-      await expect(caption(page)).toHaveText('The sculptor · 2 of 7')
-      await expect.poll(() => shownFile(page)).toContain('sculptor')
+      await expect(caption(page)).toHaveText('The farmers · 2 of 7')
+      await expect.poll(() => shownFile(page)).toContain('farmers')
       expect(await movingPlates(page)).toEqual([])
     },
   )
@@ -1605,7 +1610,7 @@ test.describe('the hero Plate', () => {
   test('passes axe after a press', async ({ page }) => {
     await gotoReady(page, '/')
     await next(page).click()
-    await expect(caption(page)).toHaveText('The sculptor · 2 of 7')
+    await expect(caption(page)).toHaveText('The farmers · 2 of 7')
     await expect
       .poll(() =>
         figure(page).evaluate((element) =>
@@ -1661,12 +1666,12 @@ test.describe('the hero Plate', () => {
     { tag: '@one-width' },
     async ({ page }) => {
       await gotoReady(page, '/')
-      await expect(opener(page)).toHaveAccessibleName('Open whole: The jeweller')
+      await expect(opener(page)).toHaveAccessibleName('Open whole: The paddy fields of Kashi')
       await expect(opener(page)).toHaveAttribute('aria-haspopup', 'dialog')
       await opener(page).focus()
       await page.keyboard.press('Enter')
-      const lightbox = page.getByRole('dialog', { name: 'The jeweller', exact: true })
-      await expectWhole(lightbox, art('plate-jeweller'))
+      const lightbox = page.getByRole('dialog', { name: 'The paddy fields of Kashi', exact: true })
+      await expectWhole(lightbox, art('plate-varanasi-paddy'))
       // Bigger than the circle it opens from.
       const [whole, circle] = await Promise.all([
         lightbox.getByRole('img').boundingBox(),
@@ -1686,15 +1691,15 @@ test.describe('the hero Plate', () => {
     async ({ page }) => {
       await gotoReady(page, '/')
       await next(page).click()
-      await expect.poll(() => shownFile(page)).toContain('sculptor')
-      await expect(opener(page)).toHaveAccessibleName('Open whole: The sculptor')
+      await expect.poll(() => shownFile(page)).toContain('farmers')
+      await expect(opener(page)).toHaveAccessibleName('Open whole: The farmers')
       await opener(page).click()
-      const lightbox = page.getByRole('dialog', { name: 'The sculptor', exact: true })
-      await expectWhole(lightbox, art('plate-sculptor'))
+      const lightbox = page.getByRole('dialog', { name: 'The farmers', exact: true })
+      await expectWhole(lightbox, art('plate-farmers'))
       await lightbox.getByRole('button', { name: 'Close' }).click()
       await expect(lightbox).toBeHidden()
       await expect(opener(page)).toBeFocused()
-      await expect(caption(page)).toHaveText('The sculptor · 2 of 7')
+      await expect(caption(page)).toHaveText('The farmers · 2 of 7')
     },
   )
 
@@ -1704,7 +1709,7 @@ test.describe('the hero Plate', () => {
     async ({ page }) => {
       await gotoReady(page, '/')
       await opener(page).click()
-      const lightbox = page.getByRole('dialog', { name: 'The jeweller', exact: true })
+      const lightbox = page.getByRole('dialog', { name: 'The paddy fields of Kashi', exact: true })
       await expect(lightbox).toBeVisible()
       await page.mouse.click(4, 4)
       await expect(lightbox).toBeHidden()
@@ -1718,7 +1723,7 @@ test.describe('the hero Plate', () => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await gotoReady(page, '/')
       await opener(page).click()
-      const lightbox = page.getByRole('dialog', { name: 'The jeweller', exact: true })
+      const lightbox = page.getByRole('dialog', { name: 'The paddy fields of Kashi', exact: true })
       await expect(lightbox).toBeVisible()
       const moving = await lightbox.evaluate(
         (popup) =>
@@ -1765,7 +1770,7 @@ test.describe('the credits gallery', () => {
       expect(text).not.toMatch(WHERE_FROM)
     }
     await expect(main).not.toContainText(
-      /licen[cs]e|origin|care4mind website|recraft|reuse confirmation/i,
+      /licen[cs]e|origin|care4mind website|recraft|elevenlabs|reuse confirmation/i,
     )
   })
 
@@ -2152,7 +2157,7 @@ test.describe('the hero Plate on a 2× screen', { tag: '@self-width' }, () => {
         Number(new URL(image.currentSrc).searchParams.get('w')),
       )
       expect(file).toBeGreaterThanOrEqual(
-        Math.min(2 * medallion.width, art('plate-jeweller').width),
+        Math.min(2 * medallion.width, art('plate-varanasi-paddy').width),
       )
     })
   }

@@ -142,6 +142,22 @@ export function KarmaCycle() {
             ))}
             <ArrowLabel arrow={CYCLE_LOKASAMGRAHA} />
 
+            {CYCLE_NODES.map((node) =>
+              node.plate ? (
+                <rect
+                  key={`${node.id}-plate`}
+                  className={styles.nodePlate}
+                  data-stage={node.tone}
+                  x={node.plate.x}
+                  y={node.plate.y}
+                  width={node.plate.width}
+                  height={node.plate.height}
+                  rx={24}
+                />
+              ) : null,
+            )}
+            <ellipse className={styles.centrePlate} cx={540} cy={416} rx={152} ry={64} />
+
             {CYCLE_NODES.map((node) => (
               <Lines key={node.id} lines={node.lines} at={node.at} className={styles.node} />
             ))}

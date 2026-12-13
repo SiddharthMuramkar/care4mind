@@ -40,7 +40,7 @@ test(
     // A paper link at rest: axe leaves it unsettled (bgGradient) for the 0-wide underline gradient, and surface-link on surface is a reviewed pair.
     await page.setContent(
       html(
-        '<main style="background: #eadbb6"><h1>Title</h1><p><a href="#" style="color: #9c2a1f; background: linear-gradient(#c8342a, #c8342a) 0 0 / 0 0.12em no-repeat">A link on paper</a></p></main>',
+        '<main style="background: #f1f8ea"><h1>Title</h1><p><a href="#" style="color: #912346; background: linear-gradient(#b8365b, #b8365b) 0 0 / 0 0.12em no-repeat">A link on paper</a></p></main>',
       ),
     )
     await expectNoAxeViolations(page)
@@ -51,10 +51,10 @@ test(
   'passes unsettled large text whose colours are a reviewed pair at 3:1',
   { tag: '@from-1440' },
   async ({ page }) => {
-    // highlight on surface is a reviewed pair at 3:1 (about 3.85:1 read); 44 px is WCAG large text, so 3:1 settles it. The 0-wide gradient is what axe leaves unsettled, as a link's resting underline.
+    // topic-practice on surface is a reviewed pair at 3:1 (about 4.37:1 read); 44 px is WCAG large text, so 3:1 settles it. The 0-wide gradient is what axe leaves unsettled, as a link's resting underline.
     await page.setContent(
       html(
-        '<main style="background: #eadbb6"><h1>Title</h1><p style="color: #c8342a; font-size: 44px; background: linear-gradient(#c8342a, #c8342a) 0 0 / 0 0.12em no-repeat">A large letter heading</p></main>',
+        '<main style="background: #f1f8ea"><h1>Title</h1><p style="color: #b35a10; font-size: 44px; background: linear-gradient(#b35a10, #b35a10) 0 0 / 0 0.12em no-repeat">A large letter heading</p></main>',
       ),
     )
     await expectNoAxeViolations(page)
@@ -65,10 +65,10 @@ test(
   'fails the same reviewed 3:1 pair at small text size',
   { tag: '@from-1440' },
   async ({ page }) => {
-    // The same colours at 16 px are not large text, so 4.5:1 still applies and about 3.85:1 fails.
+    // The same colours at 16 px are not large text, so 4.5:1 still applies and about 4.37:1 fails.
     await page.setContent(
       html(
-        '<main style="background: #eadbb6"><h1>Title</h1><p style="color: #c8342a; font-size: 16px; background: linear-gradient(#c8342a, #c8342a) 0 0 / 0 0.12em no-repeat">A small letter heading</p></main>',
+        '<main style="background: #f1f8ea"><h1>Title</h1><p style="color: #b35a10; font-size: 16px; background: linear-gradient(#b35a10, #b35a10) 0 0 / 0 0.12em no-repeat">A small letter heading</p></main>',
       ),
     )
     await expect(expectNoAxeViolations(page)).rejects.toThrow(/color-contrast/)
@@ -82,7 +82,7 @@ test(
     // 19 px at weight 700 is WCAG large text (at least 18.66 px bold), so the reviewed 3:1 minimum settles it too.
     await page.setContent(
       html(
-        '<main style="background: #eadbb6"><h1>Title</h1><p style="color: #c8342a; font-size: 19px; font-weight: 700; background: linear-gradient(#c8342a, #c8342a) 0 0 / 0 0.12em no-repeat">A bold letter heading</p></main>',
+        '<main style="background: #f1f8ea"><h1>Title</h1><p style="color: #b35a10; font-size: 19px; font-weight: 700; background: linear-gradient(#b35a10, #b35a10) 0 0 / 0 0.12em no-repeat">A bold letter heading</p></main>',
       ),
     )
     await expectNoAxeViolations(page)
@@ -115,10 +115,10 @@ test(
   'fails unsettled text under a full-covering scroll shadow below 4.5:1',
   { tag: '@from-1440' },
   async ({ page }) => {
-    // surface-link on surface is a reviewed pair at rest, but under the full scroll-shadow shade it falls to about 2.5:1; only an edge sliver of that shade may pass.
+    // link on wash-paddy is a reviewed pair at rest (~5.54:1), but under the scroll-shadow shade it falls to about 4.15:1; only an edge sliver of that shade may pass.
     await page.setContent(
       html(
-        '<main style="background: #eadbb6"><h1>Title</h1><p style="color: #9c2a1f; background: linear-gradient(rgba(11, 13, 31, 0.35), rgba(11, 13, 31, 0.35))">Shaded link text</p></main>',
+        '<main style="background: #e2f1d6"><h1>Title</h1><p style="color: #1e6b35; background: linear-gradient(rgba(8, 28, 14, 0.14), rgba(8, 28, 14, 0.14))">Shaded link text</p></main>',
       ),
     )
     await expect(expectNoAxeViolations(page)).rejects.toThrow(/color-contrast/)
@@ -132,7 +132,7 @@ test(
     // A line of link text running on to a table frame's cut edge: the shade tile there, 1rem wide and as tall as the frame, lies under a few of its glyphs, as a frame's own shade does.
     await page.setContent(
       html(
-        '<main style="background: #eadbb6"><h1>Title</h1><p style="display: inline-block; color: #9c2a1f; background: linear-gradient(to left, rgba(11, 13, 31, 0.35), rgba(0, 0, 0, 0)) 100% 0 / 1rem 100% no-repeat, #eadbb6">A line of linked words that runs on to the cut edge of a frame</p></main>',
+        '<main style="background: #e2f1d6"><h1>Title</h1><p style="display: inline-block; color: #1e6b35; background: linear-gradient(to left, rgba(8, 28, 14, 0.14), rgba(0, 0, 0, 0)) 100% 0 / 1rem 100% no-repeat, #e2f1d6">A line of linked words that runs on to the cut edge of a frame</p></main>',
       ),
     )
     await expectNoAxeViolations(page)

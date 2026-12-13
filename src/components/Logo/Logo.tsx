@@ -1,9 +1,9 @@
 import styles from './Logo.module.css'
 
 /**
- * The Press wordmark: Care4Mind in Playfair, with the 4 set in a vermilion
- * ring. Type and its ring only, still: the header sets the lotus beside
- * it, and the footer the Emblem.
+ * The Care4Mind wordmark in Playfair, with the 4 set inside a luminous accent ring
+ * (Mahalaxmi marigold on canopy chrome, emerald on daylight paper). The header sets the
+ * ring Emblem beside it, and the footer pairs it with the larger Emblem and motto.
  */
 export function Logo() {
   return (

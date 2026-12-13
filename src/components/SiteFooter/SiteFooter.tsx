@@ -43,12 +43,14 @@ export async function SiteFooter() {
   const library = section('library')
   return (
     // Its own transition name keeps it still while the page turns (globals.css).
-    <footer className={styles.footer} style={{ viewTransitionName: 'site-footer' }}>
+    <footer className={styles.footer} data-chrome="" style={{ viewTransitionName: 'site-footer' }}>
       <Fleuron className={styles.fleuron} />
       <div className={styles.inner}>
         <div className={styles.colophon}>
           <div className={styles.signature}>
-            <Emblem variant="ring" size={72} />
+            <span className={styles.emblemHalo}>
+              <Emblem variant="ring" size={72} className={styles.emblem} />
+            </span>
             <Logo />
             <p lang="sa-Deva" className={styles.motto}>
               {shloka.devanagari}

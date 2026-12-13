@@ -5,6 +5,16 @@
   overflow: visible;
 }
 
+.rule,
+.leaf {
+  stroke: var(--color-accent);
+}
+
+.bud {
+  stroke: currentColor;
+  fill: color-mix(in srgb, var(--color-chrome-accent) 28%, transparent);
+}
+
 /* The flower alone (LotusMark). Its box holds every pose, so nothing need clip it. */
 .mark,
 .mark svg {
@@ -63,6 +73,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .draw .centre,
   .draw .side,
+  .draw .leaf,
+  .draw .bud,
   .draw .rule {
     animation: draw var(--duration-stroke) var(--ease-in-out) backwards;
   }
@@ -71,7 +83,12 @@
     animation-delay: calc(var(--duration-stroke) / 3);
   }
 
-  .draw .rule {
+  .draw .leaf {
+    animation-delay: calc(var(--duration-stroke) / 2);
+  }
+
+  .draw .rule,
+  .draw .bud {
     animation-delay: calc(var(--duration-stroke) * 2 / 3);
     animation-timing-function: var(--ease-out);
   }
@@ -257,5 +274,21 @@
 
   [data-lotus-bloom='b'] .petalCentre .bloom {
     animation: bloom-centre-b var(--duration-bloom) var(--ease-in-out);
+  }
+}
+
+@media (forced-colors: active) {
+  .fleuron,
+  .mark {
+    color: CanvasText;
+  }
+
+  .fleuron path,
+  .mark path {
+    stroke: currentColor;
+  }
+
+  .bud {
+    fill: none;
   }
 }

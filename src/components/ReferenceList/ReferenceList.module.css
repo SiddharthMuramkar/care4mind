@@ -8,12 +8,17 @@
   align-items: baseline;
   gap: 0.5rem;
   min-height: 56px;
-  padding: 0.75rem 0;
+  padding: 0.75rem 0.5rem;
+  border-radius: 4px;
   list-style: none;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: var(--text-section);
   cursor: pointer;
+}
+
+.trigger:hover {
+  background: var(--color-surface);
 }
 
 .trigger::-webkit-details-marker {

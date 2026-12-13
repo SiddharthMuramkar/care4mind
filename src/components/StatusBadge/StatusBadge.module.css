@@ -1,16 +1,49 @@
 .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: fit-content;
   margin: 0;
-  padding: 0.2rem 0.75rem;
-  /* Its status's colour (globals.css), always beside the words. */
-  background: var(--status);
-  color: var(--status-ink);
+  padding: 0.2rem 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--status) 48%, var(--color-control-edge));
+  border-radius: 999px;
+  /* Pastel wash tinted by the Questionnaire's status, keeping crisp forest ink >= 4.5:1. */
+  background: var(--status-badge);
+  color: var(--color-surface-ink);
   font-size: var(--text-body);
   white-space: nowrap;
   font-family: var(--font-ui);
   --font-iast: var(--font-text);
 }
 
+.badge::before {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--status);
+}
+
 .small {
-  padding: 0.05rem 0.55rem;
+  gap: 0.35rem;
+  padding: 0.08rem 0.6rem;
   font-size: var(--text-small);
+}
+
+.small::before {
+  width: 0.4rem;
+  height: 0.4rem;
+}
+
+@media (forced-colors: active) {
+  .badge {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .badge::before {
+    background: CanvasText;
+  }
 }

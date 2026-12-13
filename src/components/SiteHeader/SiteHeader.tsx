@@ -10,18 +10,18 @@ import { ProposalNote } from '@/components/proposals'
 import { SearchTrigger } from '@/components/search'
 import { cx } from '@/lib/cx'
 
-import { LotusMark } from '../Fleuron'
+import { Emblem } from '../Emblem'
 import { HelpLine } from '../HelpLine'
 import { Logo } from '../Logo'
 import styles from './SiteHeader.module.css'
 
 /**
- * The header every page shares, stuck to the top of the screen: the lotus and the wordmark,
- * leading home, then the section links and Search, each a server-rendered link that works
- * without JavaScript. From 48rem the sections stand in the header as links; from 64rem Concepts
- * and Library also open panels. On a phone the sections move into the Menu's Drawer, which ends
- * with the help line, and Search stays. While its proposal is on, Start here follows the
- * wordmark wherever the strip has room for it (30 to 48rem, and from 80rem), and the Drawer
+ * The header every page shares, stuck to the top of the screen on the paddy canopy chrome:
+ * the Emblem and wordmark leading home, then the section links and Search, each a server-rendered
+ * link that works without JavaScript. From 48rem the sections stand in the header as links; from
+ * 64rem Concepts and Library also open panels. On a phone the sections move into the Menu's Drawer,
+ * which ends with the help line, and Search stays. While its proposal is on, Start here follows
+ * the wordmark wherever the strip has room for it (30 to 48rem, and from 80rem), and the Drawer
  * lists it. While the login switch is on, Log in sits beside Search, and Log out in its place for
  * a user who is in.
  */
@@ -30,10 +30,10 @@ export async function SiteHeader() {
   const mapNote = nav.concepts.map ? <ProposalNote /> : null
   return (
     // Its own transition name keeps it still while the page turns (globals.css).
-    <header className={styles.header} style={{ viewTransitionName: 'site-header' }}>
+    <header className={styles.header} data-chrome="" style={{ viewTransitionName: 'site-header' }}>
       <div className={styles.strip}>
         <Link href={nav.home.href} className={styles.home} aria-label="Care4Mind home">
-          <LotusMark className={styles.mark} />
+          <Emblem variant="ring" size={40} eager className={styles.emblem} />
           <Logo />
         </Link>
         {nav.start ? (

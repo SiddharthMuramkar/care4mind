@@ -49,3 +49,9 @@
     transition-duration: var(--duration-instant);
   }
 }
+
+@media (forced-colors: active) {
+  .sticker {
+    filter: none;
+  }
+}

@@ -1,4 +1,11 @@
-/* A phone number read across two lines is easy to misdial. */
+/* A phone number read across two lines is easy to misdial; keep inline links underlined (WCAG 1.4.1). */
 .number {
   white-space: nowrap;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.number:is(:hover, :focus-visible) {
+  color: var(--color-link-hover);
 }

@@ -40,6 +40,27 @@
   }
 }
 
+.nodePlate {
+  fill: color-mix(in srgb, var(--stage) 10%, var(--color-surface-raised));
+  stroke: color-mix(in srgb, var(--stage) 58%, transparent);
+  stroke-width: 2;
+}
+
+.centrePlate {
+  fill: color-mix(in srgb, var(--color-wash-marigold) 55%, var(--color-surface-raised));
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+/* Below 48rem the SVG text steps up to 50px to hold 15px on screen; hide fixed 32px-sized plates so borders never slice through glyphs. */
+@media (width < 48rem) {
+  .nodePlate,
+  .centrePlate {
+    display: none;
+  }
+}
+
 .node {
   fill: var(--color-surface-ink);
   text-anchor: middle;
@@ -52,7 +73,7 @@
 
 /* A touch larger than the labels, and no more: on a phone it leaves a clear gap before Dharmabaddha. */
 .centre {
-  fill: var(--color-surface-muted);
+  fill: var(--color-surface-ink);
   font-family: var(--font-display);
   font-size: 1.05em;
   text-anchor: middle;
@@ -66,6 +87,7 @@
 
 .arrow {
   fill: none;
+  stroke: var(--stage);
   stroke-width: 5;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -77,24 +99,30 @@
   }
 }
 
-.arrow[data-tone='1'] {
-  stroke: var(--color-cycle-arrow-1);
+/* Kashi Kshetra's five joyful hues: self Lotus Rose, mind Ganga Blue, practice Marigold Saffron, values Paddy Leaf, temperament Peacock Amethyst. */
+.arrow[data-tone='1'],
+.nodePlate[data-stage='1'] {
+  --stage: var(--color-topic-self);
 }
 
-.arrow[data-tone='2'] {
-  stroke: var(--color-cycle-arrow-2);
+.arrow[data-tone='2'],
+.nodePlate[data-stage='2'] {
+  --stage: var(--color-topic-mind);
 }
 
-.arrow[data-tone='3'] {
-  stroke: var(--color-cycle-arrow-3);
+.arrow[data-tone='3'],
+.nodePlate[data-stage='3'] {
+  --stage: var(--color-topic-practice);
 }
 
-.arrow[data-tone='4'] {
-  stroke: var(--color-cycle-arrow-4);
+.arrow[data-tone='4'],
+.nodePlate[data-stage='4'] {
+  --stage: var(--color-topic-values);
 }
 
-.arrow[data-tone='5'] {
-  stroke: var(--color-cycle-arrow-5);
+.arrow[data-tone='5'],
+.nodePlate[data-stage='5'] {
+  --stage: var(--color-topic-temperament);
 }
 
 .caption {
@@ -165,6 +193,12 @@
 }
 
 @media (forced-colors: active) {
+  .nodePlate,
+  .centrePlate {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
   .node,
   .label,
   .centre {

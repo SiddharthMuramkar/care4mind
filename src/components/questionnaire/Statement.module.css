@@ -76,12 +76,15 @@
   padding: 0.45rem 1rem;
   border: 1px solid var(--color-control-edge);
   border-radius: 1.5rem;
-  background: var(--color-surface-pale-45);
+  background: var(--color-surface);
   color: var(--color-surface-ink);
   font-size: 1.125rem;
   line-height: 1.15;
   cursor: pointer;
-  transition: transform var(--duration-instant) var(--ease-press);
+  transition:
+    transform var(--duration-instant) var(--ease-press),
+    background-color var(--duration-quick) var(--ease-out),
+    border-color var(--duration-quick) var(--ease-out);
 }
 
 /* With room, the five options run in a row as a scale, each mark over its label. */
@@ -102,20 +105,21 @@
   }
 }
 
-/* The ink a chosen answer takes, spreading from the middle of its pill. */
+/* The sky-water wash a chosen answer takes, spreading from the middle of its pill. */
 .option::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--color-ground);
+  background: var(--color-wash-sky);
   border-radius: inherit;
   opacity: 0;
   transform: scale(0.85);
 }
 
 .option:hover {
-  border-color: var(--color-surface-ink);
+  background: var(--color-wash-water);
+  border-color: var(--color-accent);
 }
 
 .option:active {
@@ -123,8 +127,10 @@
 }
 
 .option:has(.radio:checked) {
-  border-color: var(--color-ground);
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
   color: var(--color-ink);
+  font-weight: 600;
 }
 
 .option:has(.radio:checked)::before {
@@ -134,7 +140,20 @@
 
 /* Windows' contrast themes repaint the chosen pill's ink: ring it instead (focus, below, still wins). */
 @media (forced-colors: active) {
+  .option {
+    background: Canvas;
+  }
+
+  .option:hover {
+    background: Canvas;
+  }
+
+  .option::before {
+    display: none;
+  }
+
   .option:has(.radio:checked) {
+    box-shadow: none;
     outline: 2px solid CanvasText;
     outline-offset: -4px;
   }
@@ -163,7 +182,7 @@
   cursor: pointer;
 }
 
-/* A hollow roundel, like the ring round the wordmark's 4; chosen, it fills with vermilion. */
+/* A hollow roundel, like the ring round the wordmark's 4; chosen, it fills with forest emerald. */
 .mark {
   position: relative;
   flex: none;
@@ -171,6 +190,7 @@
   height: 0.95rem;
   border: 1.5px solid currentColor;
   border-radius: 50%;
+  background: var(--color-surface-raised);
 }
 
 .mark::after {
@@ -178,12 +198,12 @@
   position: absolute;
   inset: 2px;
   border-radius: 50%;
-  background: var(--color-highlight);
+  background: var(--color-accent);
   transform: scale(0);
 }
 
 .option:has(.radio:checked) .mark {
-  border-color: var(--color-ink);
+  border-color: var(--color-accent);
 }
 
 .option:has(.radio:checked) .mark::after {

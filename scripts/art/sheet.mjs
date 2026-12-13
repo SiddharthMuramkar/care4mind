@@ -36,13 +36,13 @@ const PDF_FILE = 'sheet.pdf'
 
 /** The sizes a picture is used at, in CSS pixels. */
 const SIZES = [64, 120, 240]
-const GROUNDS = ['paper', 'indigo']
+const GROUNDS = ['paper', 'canopy']
 /** The custom property behind each colour the sheet draws with. */
 const COLOUR_TOKENS = {
-  paper: '--press-paper',
-  indigo: '--press-indigo',
-  page: '--press-paper-fresh',
-  ink: '--press-paper-ink',
+  paper: '--kashi-folio',
+  canopy: '--kashi-canopy',
+  page: '--kashi-field',
+  ink: '--kashi-ink',
 }
 
 /** The sheet's colours, read from the site's stylesheet so the grounds cannot drift from it. */
@@ -107,7 +107,7 @@ small { margin-left: 12px; font-size: 16px; font-weight: normal }
 p { margin: 4px 0 16px; max-width: 72ch }
 .ground { padding: 16px 28px; margin-bottom: 16px; forced-color-adjust: none }
 .paper { background: ${colours.paper}; color: ${colours.ink} }
-.indigo { background: ${colours.indigo}; color: ${colours.paper} }
+.canopy { background: ${colours.canopy}; color: ${colours.paper} }
 .row { display: flex; gap: 16px }
 .row + .row { margin-top: 12px }
 .heads { padding: 0 28px 6px }
