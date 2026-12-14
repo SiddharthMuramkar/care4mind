@@ -1,16 +1,15 @@
 import Image from 'next/image'
 
-import { EMBLEM_BRAND, EMBLEM_MARK, EMBLEM_RING } from '@/art/emblem'
+import { EMBLEM_MARK, EMBLEM_RING } from '@/art/emblem'
 
-const RECORDS = { brand: EMBLEM_BRAND, ring: EMBLEM_RING, mark: EMBLEM_MARK }
+const RECORDS = { ring: EMBLEM_RING, mark: EMBLEM_MARK }
 
 /**
- * The Care4Mind Emblem: `brand` is the coral-rose brain cradling a marigold lotus, `ring` the
- * lotus in its ring of leaves, `mark` the lotus alone. Decorative unless it stands for the
- * organisation by itself. It reads the plain Emblem records rather than the registry, because
- * the error pages are client components. With `firstScreen`, at the head of a page, it loads at
- * once with high priority; with `eager` (such as in the persistent header), it loads eagerly
- * without claiming a high-priority preload slot.
+ * The Care4Mind Emblem: `ring` is the official ringed lotus-brain seal, `mark` the lotus-brain
+ * without its ring. Decorative unless it stands for the organisation by itself. It reads the plain
+ * Emblem records rather than the registry, because the error pages are client components. With
+ * `firstScreen`, at the head of a page, it loads at once with high priority; with `eager` (such as
+ * in the persistent header), it loads eagerly without claiming a high-priority preload slot.
  */
 export function Emblem({
   variant,

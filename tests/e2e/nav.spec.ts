@@ -333,12 +333,12 @@ test.describe('without JavaScript', () => {
   }) => {
     await page.goto('/concepts/vikshepa/')
     const footer = page.getByRole('contentinfo')
-    const emblem = footer.locator('img[src*="emblem-brand"]')
+    const emblem = footer.locator('img[src*="emblem-ring"]')
     await expect(emblem).toHaveCount(1)
     await emblem.scrollIntoViewIfNeeded()
     await expect(emblem).toHaveAttribute('alt', '')
     await expect(emblem).toHaveAttribute('width', '72')
-    await expect(emblem).toHaveAttribute('src', /emblem-brand/)
+    await expect(emblem).toHaveAttribute('src', /emblem-ring/)
     await expect(emblem).not.toHaveAttribute('sizes')
     const candidates = (await emblem.getAttribute('srcset'))?.split(', ') ?? []
     expect(candidates).toHaveLength(2)
@@ -376,7 +376,7 @@ test.describe('without JavaScript', () => {
         const page = await raised.newPage({ baseURL, viewport: { width: 360, height: 800 } })
         await page.goto('/search/')
         expect(
-          await page.getByRole('contentinfo').locator('img[src*="emblem-brand"]').boundingBox(),
+          await page.getByRole('contentinfo').locator('img[src*="emblem-ring"]').boundingBox(),
         ).toMatchObject({
           width: 72,
           height: 72,

@@ -30,7 +30,7 @@ export default async function NotFound() {
           {picture.family === 'plate' ? (
             <Medallion art={picture} size={200} firstScreen className={styles.picture} />
           ) : (
-            <Emblem variant="brand" size={200} firstScreen className={styles.picture} />
+            <Emblem variant="ring" size={200} firstScreen className={styles.picture} />
           )}
           <p className={reading.kicker}>Error 404 · Page not found</p>
           <h1 className={cx(page.title, styles.title)}>This page isn’t in the book</h1>

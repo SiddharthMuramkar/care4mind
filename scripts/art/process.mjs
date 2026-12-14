@@ -242,19 +242,6 @@ async function emblem(art) {
   return { bytes: await sharp(padded).png(PNG).toBuffer(), short: await shortSide(art) }
 }
 
-/** A generated Emblem arrives as a transparent PNG; trim, square up with 6% margin, and cap at MAX_PX. */
-async function generatedEmblem(input, label) {
-  if ((await sharp(input).stats()).isOpaque)
-    throw new ToolError(`${label} has no transparency. Remove its background first.`)
-  const trimmed = await trim(input, label)
-  const padded = await padSquare(trimmed, 0.06)
-  const bytes = await sharp(padded)
-    .resize(MAX_PX, MAX_PX, { fit: 'inside', withoutEnlargement: true })
-    .png(PNG)
-    .toBuffer()
-  return { bytes, short: await shortSide(trimmed) }
-}
-
 /** Unlike the client's Plates, a generated one arrives as a large PNG and is re-encoded. */
 async function generatedPlate(input, label) {
   const { width, height } = await sharp(input).metadata()
@@ -304,11 +291,7 @@ function generatedJobs(root) {
         return { family: 'plate', path: `plates/${id}.jpg`, master, make: generatedPlate }
       if (id.startsWith('sticker-') || id.startsWith('pothi-'))
         return { family: 'sticker', path: `stickers/${id}.png`, master, make: sticker }
-      if (id.startsWith('emblem-'))
-        return { family: 'emblem', path: `emblem/${id}.png`, master, make: generatedEmblem }
-      throw new ToolError(
-        `${name} in the generated folder needs a plate-, sticker-, pothi- or emblem- id.`,
-      )
+      throw new ToolError(`${name} in the generated folder needs a plate-, sticker- or pothi- id.`)
     })
 }
 

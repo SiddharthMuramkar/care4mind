@@ -1,12 +1,11 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
+import sharp from 'sharp'
 import { describe, expect, it } from 'vitest'
 
 import manifest from '@/app/manifest'
 import { customProperties, resolveColour } from '@/styles/contrast'
-
-const iconSvg = () => readFileSync('src/app/icon.svg', 'utf8')
 
 /** Every root colour token in the global stylesheet, by name, resolved: ground → #eef7e6. */
 function colourTokens(): Map<string, string> {
@@ -20,62 +19,9 @@ function colourTokens(): Map<string, string> {
   )
 }
 
-/** Each <tag> element in an SVG's source, as its attributes by name. */
-function elements(svg: string, tag: string): Record<string, string>[] {
-  return [...svg.matchAll(new RegExp(`<${tag}\\b([^>]*)>`, 'g'))].map(([, attributes = '']) =>
-    Object.fromEntries(
-      [...attributes.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, name, value]) => [name, value]),
-    ),
-  )
-}
-
-describe('the tab icon, icon.svg', () => {
-  it('draws the brain-lotus brand mark: symmetrical hemispheres, blooming lotus and calyx', () => {
-    const svg = iconSvg()
-    const tokens = colourTokens()
-    expect(Buffer.byteLength(svg, 'utf8'), 'icon.svg stays under 3 KB').toBeLessThan(3072)
-    expect(elements(svg, 'svg')).toContainEqual(
-      expect.objectContaining({ 'data-brand-mark': 'brain-lotus', viewBox: '0 0 64 64' }),
-    )
-    expect(elements(svg, 'g')).toEqual([
-      expect.objectContaining({ class: 'brain', fill: tokens.get('highlight') }),
-      expect.objectContaining({ class: 'lotus', fill: tokens.get('chrome-accent') }),
-      expect.objectContaining({ class: 'calyx', fill: tokens.get('chrome-ground') }),
-    ])
-    expect(elements(svg, 'path')).toContainEqual(expect.objectContaining({ class: 'lotus-crown' }))
-    // Symmetrical composition: 2 compound brain hemispheres (5 lobes each) + 5 lotus petals + 2 calyx leaves.
-    expect(elements(svg, 'path')).toHaveLength(9)
-  })
-
-  it('leaves its ground transparent, with no opaque backdrop disc or rectangle', () => {
-    const svg = iconSvg()
-    expect(elements(svg, 'rect'), 'backdrop rectangles in icon.svg').toHaveLength(0)
-    expect(elements(svg, 'circle'), 'backdrop discs in icon.svg').toHaveLength(0)
-    expect(elements(svg, 'ellipse'), 'backdrop ellipses in icon.svg').toHaveLength(0)
-  })
-
-  it('turns to coral-rose, marigold and sunlit paddy on a dark tab bar, where light fills would sink', () => {
-    const svg = iconSvg()
-    const tokens = colourTokens()
-    expect(svg).toContain('prefers-color-scheme: dark')
-    expect(svg).toContain(tokens.get('chrome-lotus'))
-    expect(svg).toContain(tokens.get('chrome-accent'))
-    expect(svg).toContain(tokens.get('chrome-link'))
-    expect(svg).toContain(tokens.get('paddy-sun'))
-  })
-
-  it('paints only in colour tokens, as an SVG served on its own can’t read var()', () => {
-    const hexes = iconSvg().match(/#[0-9a-f]{3,8}\b/gi) ?? []
-    expect(hexes, 'colours in icon.svg').not.toEqual([])
-    const tokens = [...colourTokens().values()]
-    const strays = hexes.filter((hex) => !tokens.includes(hex.toLowerCase()))
-    expect(strays, 'colours in icon.svg that aren’t --color-* tokens').toEqual([])
-  })
-})
-
-/** apple-icon.png's bytes, and the type of each of its chunks, in order. */
-function appleIcon() {
-  const png = readFileSync('src/app/apple-icon.png')
+/** A PNG file's bytes and the type of each of its chunks, in order. */
+function pngFile(path: string) {
+  const png = readFileSync(path)
   const chunks: string[] = []
   // After the 8-byte signature, each chunk is its data's length, its type, its data and a checksum.
   for (let at = 8; at + 8 <= png.length; at += 12 + png.readUInt32BE(at)) {
@@ -84,9 +30,52 @@ function appleIcon() {
   return { png, chunks }
 }
 
+/** Parses a 6-digit hex colour into [r, g, b]. */
+function rgbOf(hex: string): [number, number, number] {
+  return [
+    Number.parseInt(hex.slice(1, 3), 16),
+    Number.parseInt(hex.slice(3, 5), 16),
+    Number.parseInt(hex.slice(5, 7), 16),
+  ]
+}
+
+describe('the tab icon, icon.png', () => {
+  it('replaces the retired icon.svg with a 192×192 RGBA PNG of the ringed emblem', async () => {
+    expect(existsSync('src/app/icon.svg')).toBe(false)
+    const { png, chunks } = pngFile('src/app/icon.png')
+    expect(png.subarray(0, 8)).toEqual(Buffer.from('\x89PNG\r\n\x1a\n', 'latin1'))
+    expect(chunks[0]).toBe('IHDR')
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([192, 192])
+    // Colour type 6 is RGBA, keeping transparent corners outside the circular ring.
+    expect(png[25], 'colour type').toBe(6)
+
+    const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true })
+    const alphaAt = (x: number, y: number) => data[(y * info.width + x) * info.channels + 3]
+    for (const [x, y] of [
+      [0, 0],
+      [191, 0],
+      [0, 191],
+      [191, 191],
+    ] as const) {
+      expect(alphaAt(x, y), `corner (${x}, ${y}) alpha`).toBe(0)
+    }
+    expect(alphaAt(96, 96), 'centre pixel alpha').toBe(255)
+  })
+
+  it('matches public/art/emblem/emblem-ring.png resized to 192×192', async () => {
+    const actual = await sharp('src/app/icon.png').ensureAlpha().raw().toBuffer()
+    const expected = await sharp('public/art/emblem/emblem-ring.png')
+      .resize(192, 192)
+      .ensureAlpha()
+      .raw()
+      .toBuffer()
+    expect(actual.equals(expected)).toBe(true)
+  })
+})
+
 describe('the home-screen icon, apple-icon.png', () => {
   it('is a PNG 180×180', () => {
-    const { png, chunks } = appleIcon()
+    const { png, chunks } = pngFile('src/app/apple-icon.png')
     expect(png.subarray(0, 8)).toEqual(Buffer.from('\x89PNG\r\n\x1a\n', 'latin1'))
     expect(chunks[0]).toBe('IHDR')
     // IHDR's data begins with the width and the height.
@@ -94,10 +83,29 @@ describe('the home-screen icon, apple-icon.png', () => {
   })
 
   it('has no transparent pixel, which iOS would show as black', () => {
-    const { png, chunks } = appleIcon()
+    const { png, chunks } = pngFile('src/app/apple-icon.png')
     // IHDR's colour type, after the width, height and bit depth: 2 is red, green and blue, no alpha.
     expect(png[25], 'colour type').toBe(2)
     expect(chunks, 'a colour marked transparent').not.toContain('tRNS')
+  })
+
+  it('fills its outer corners with --color-chrome-ground', async () => {
+    const chrome = rgbOf(colourTokens().get('chrome-ground') ?? '')
+    const { data, info } = await sharp('src/app/apple-icon.png')
+      .raw()
+      .toBuffer({ resolveWithObject: true })
+    const pixelAt = (x: number, y: number) => {
+      const start = (y * info.width + x) * info.channels
+      return [data[start], data[start + 1], data[start + 2]]
+    }
+    for (const [x, y] of [
+      [0, 0],
+      [179, 0],
+      [0, 179],
+      [179, 179],
+    ] as const) {
+      expect(pixelAt(x, y), `corner (${x}, ${y})`).toEqual(chrome)
+    }
   })
 })
 
@@ -111,10 +119,13 @@ describe('the web manifest', () => {
     })
   })
 
-  it('names icons that are files beside it', async () => {
-    const sources = ((await manifest()).icons ?? []).map(({ src }) => src)
-    expect(sources).not.toEqual([])
-    const missing = sources.filter((src) => !existsSync(join('src/app', src)))
+  it('names PNG icons that are files beside it', async () => {
+    const icons = (await manifest()).icons ?? []
+    expect(icons).toEqual([
+      { src: '/icon.png', sizes: '192x192', type: 'image/png' },
+      { src: '/apple-icon.png', sizes: '180x180', type: 'image/png' },
+    ])
+    const missing = icons.map(({ src }) => src).filter((src) => !existsSync(join('src/app', src)))
     expect(missing, 'icons the manifest names that src/app doesn’t hold').toEqual([])
   })
 })

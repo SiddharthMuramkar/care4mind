@@ -181,7 +181,7 @@ export default async function HomePage() {
           aria-labelledby="who-behind-title"
         >
           <div className={styles.emblem}>
-            <Emblem variant="brand" size={120} decorative={false} className={styles.emblemImg} />
+            <Emblem variant="ring" size={120} decorative={false} className={styles.emblemImg} />
           </div>
           <h2 id="who-behind-title" className={styles.sectionTitle}>
             Who’s behind this

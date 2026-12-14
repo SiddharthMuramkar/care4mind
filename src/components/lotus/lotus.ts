@@ -1,4 +1,4 @@
-/** The Fleuron's flower in its 160×40 frame, which icon.svg repeats and the icons test checks. */
+/** The Fleuron's flower in its 160×40 frame. */
 export const LOTUS = {
   petals: {
     centre: 'M80 4c7 9 7 21 0 32-7-11-7-23 0-32Z',

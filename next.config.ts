@@ -34,8 +34,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 2_678_400, // 31 days
     // The widths the pictures use, so each is transformed at only a few sizes. 520 serves the phone hero Medallion at 2×/1.75×; 720 is served by the 750 device size.
     imageSizes: [
-      40, 44, 64, 72, 80, 88, 112, 120, 128, 144, 160, 168, 200, 224, 240, 320, 336, 360, 400, 480,
-      520,
+      40, 64, 72, 80, 112, 120, 128, 144, 160, 168, 200, 224, 240, 320, 336, 360, 400, 480, 520,
     ],
   },
   async headers() {
