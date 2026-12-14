@@ -50,7 +50,7 @@
   flex: none;
 }
 
-@container site-header (width < 24rem) {
+@container site-header (width < 26rem) {
   .capsule {
     gap: 0.3rem;
     padding: 0 0.65rem 0 0.55rem;

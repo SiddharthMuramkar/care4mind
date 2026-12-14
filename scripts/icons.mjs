@@ -1,24 +1,28 @@
 #!/usr/bin/env node
 // @ts-check
-// The home-screen icon, src/app/apple-icon.png: the brain-lotus tab icon, src/app/icon.svg, drawn
-// 148 px across on a 180 px square of the paddy canopy chrome ground. iOS shows a transparent pixel
-// as black, so the ground runs to every edge. Run it after changing either; it prints the file it
-// wrote.
+// Generates the browser tab icon (src/app/icon.png, 192×192 RGBA) and the iOS home-screen icon
+// (src/app/apple-icon.png, 180×180 opaque RGB on --color-chrome-ground) from the processed
+// ringed emblem at public/art/emblem/emblem-ring.png. iOS shows transparent pixels as black, so
+// apple-icon.png flattens the emblem onto the canopy chrome ground with no alpha channel.
 //
 //   pnpm icons
-//
-// Playwright, which the repo has, draws it, as it takes the pictures for `pnpm shots`.
 
 import { readFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import sharp from 'sharp'
+
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const ICON = join(ROOT, 'src/app/icon.svg')
-const OUT = join(ROOT, 'src/app/apple-icon.png')
-/** The square iOS asks for, and how wide the icon is drawn in it. */
-const SIZE = 180
-const DRAWN = 148
+const EMBLEM = join(ROOT, 'public/art/emblem/emblem-ring.png')
+const TAB_OUT = join(ROOT, 'src/app/icon.png')
+const APPLE_OUT = join(ROOT, 'src/app/apple-icon.png')
+
+const TAB_SIZE = 192
+/** The square iOS asks for, and how wide the ringed emblem sits inside it. */
+const APPLE_SIZE = 180
+const APPLE_DRAWN = 156
+const PNG = { compressionLevel: 9, adaptiveFiltering: true }
 
 /** --color-chrome-ground, from the stylesheet that declares every colour. */
 function chromeGround() {
@@ -29,29 +33,40 @@ function chromeGround() {
   // The token names a primitive colour with var(); follow it there.
   for (let alias; (alias = /^var\((--[\w-]+)\)$/.exec(colour ?? ''));)
     colour = declared(alias[1] ?? '')
-  if (!colour?.startsWith('#'))
-    throw new Error('src/styles/globals.css declares no --color-chrome-ground.')
+  if (!colour || !/^#[\da-f]{6}$/i.test(colour))
+    throw new Error('src/styles/globals.css declares no 6-digit hex --color-chrome-ground.')
   return colour
 }
 
-const icon = `data:image/svg+xml;base64,${readFileSync(ICON).toString('base64')}`
-const { chromium } = await import('@playwright/test')
-const browser = await chromium.launch()
-try {
-  // Dark, on the paddy canopy chrome: coral-rose brain, marigold lotus and sunlit paddy calyx.
-  const page = await browser.newPage({
-    viewport: { width: SIZE, height: SIZE },
-    colorScheme: 'dark',
-  })
-  await page.setContent(
-    `<!doctype html><body style="margin:0;height:100vh;display:grid;place-items:center;background:${chromeGround()}">` +
-      `<img src="${icon}" width="${DRAWN}" height="${DRAWN}" alt=""></body>`,
-  )
-  await page.locator('img').evaluate((image) => {
-    if (image instanceof HTMLImageElement) return image.decode()
-  })
-  await page.screenshot({ path: OUT })
-} finally {
-  await browser.close()
+/** @param {string} hex */
+function parseHex(hex) {
+  return {
+    r: Number.parseInt(hex.slice(1, 3), 16),
+    g: Number.parseInt(hex.slice(3, 5), 16),
+    b: Number.parseInt(hex.slice(5, 7), 16),
+  }
 }
-console.log(OUT)
+
+await sharp(EMBLEM).resize(TAB_SIZE, TAB_SIZE).ensureAlpha().png(PNG).toFile(TAB_OUT)
+
+const bg = parseHex(chromeGround())
+const margin = Math.floor((APPLE_SIZE - APPLE_DRAWN) / 2)
+const inset = await sharp(EMBLEM)
+  .resize(APPLE_DRAWN, APPLE_DRAWN)
+  .flatten({ background: bg })
+  .png()
+  .toBuffer()
+await sharp(inset)
+  .extend({
+    top: margin,
+    bottom: APPLE_SIZE - APPLE_DRAWN - margin,
+    left: margin,
+    right: APPLE_SIZE - APPLE_DRAWN - margin,
+    background: bg,
+  })
+  .removeAlpha()
+  .png(PNG)
+  .toFile(APPLE_OUT)
+
+console.log(TAB_OUT)
+console.log(APPLE_OUT)

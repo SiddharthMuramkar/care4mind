@@ -36,7 +36,7 @@ The Client's Varanasi paddy gradient (`#579d45` -> `#67a244` -> `#77a743`, store
   - `3` Plates: `plate-varanasi-paddy` (new lead of `heroPlates` in `src/art/assign.ts`), `plate-inner-blossoming` (third hero Plate), and `plate-404` (fulfilling the 404 slot).
   - `6` Stickers: `sticker-self`, `sticker-values`, `sticker-gunas`, `sticker-library`, `sticker-book-lotus`, and `sticker-palm-leaf`.
   - `6` *Pothi* manuscripts: `pothi-bhagavad-gita`, `pothi-dhammapada`, `pothi-sadhana-panchakam`, `pothi-sushruta-samhita`, `pothi-vedanta-sara`, and `pothi-yoga-sutra`.
-- Both `Emblem` files (`emblem-ring`, `emblem-mark` in `src/art/emblem.ts`) received contrast and pastel lift while preserving the Client's lotus-in-brain geometry, with `icon.svg` (`src/app/icon.svg`) and `apple-icon.png` (`src/app/apple-icon.png`, drawn by `scripts/icons.mjs`) updated to `#1b4d2a` / `#ffd86b` / `#fafdf5`.
+- Both `Emblem` files (`emblem-ring`, `emblem-mark` in `src/art/emblem.ts`) received contrast and pastel lift while preserving the Client's lotus-in-brain geometry, with `icon.svg` (later replaced by `src/app/icon.png` in ADR-0009) and `apple-icon.png` (`src/app/apple-icon.png`, drawn by `scripts/icons.mjs`) updated to `#1b4d2a` / `#ffd86b` / `#fafdf5`.
 - The contact-sheet tool (`scripts/art/sheet.mjs`) reads `--kashi-folio`, `--kashi-canopy`, `--kashi-field`, and `--kashi-ink` for its `paper` and `canopy` grounds. The remaining `19` Concept Plates stay unfulfilled in `src/art/slots.ts`.
 
 ## Considered options

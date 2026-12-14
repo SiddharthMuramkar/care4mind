@@ -274,7 +274,7 @@ test.describe('the sitemap and robots.txt (NFR-04)', () => {
 
 /** How every page's head links the tab icon, the home-screen icon and the manifest, and the type each answers with. */
 const HEAD_LINKS = [
-  { selector: 'link[rel="icon"][type="image/svg+xml"]', type: 'image/svg+xml' },
+  { selector: 'link[rel="icon"][type="image/png"]', type: 'image/png' },
   { selector: 'link[rel="apple-touch-icon"]', type: 'image/png' },
   { selector: 'link[rel="manifest"]', type: 'application/manifest+json' },
 ] as const

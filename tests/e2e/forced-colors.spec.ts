@@ -193,7 +193,7 @@ test('the 404 page keeps its picture and its Fleuron', async ({ page }) => {
 test('the footer keeps its Emblem and motto', async ({ page }) => {
   await gotoReady(page, '/concepts/vikshepa/')
   const footer = page.getByRole('contentinfo')
-  const emblem = footer.locator('img[src*="emblem-brand"]')
+  const emblem = footer.locator('img[src*="emblem-ring"]')
   // It loads lazily, so it has to come near the screen.
   await emblem.scrollIntoViewIfNeeded()
   await expect(emblem).toBeVisible()

@@ -38,7 +38,7 @@ export default function GlobalError({
         </a>
         <main id="main" className={reading.page}>
           <Folio variant="page" className={styles.folio}>
-            <Emblem variant="brand" size={96} firstScreen className={styles.emblem} />
+            <Emblem variant="ring" size={96} firstScreen className={styles.emblem} />
             <p className={reading.kicker}>Error · Page not shown</p>
             <h1 className={styles.title}>This page couldn’t be set</h1>
             <p className={styles.text}>

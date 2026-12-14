@@ -32,7 +32,7 @@ function itShowsTheEmblem(html: string) {
     expect(emblem).toMatch(/alt=""/)
     expect(emblem).toMatch(/width="96"/)
     expect(emblem).toMatch(/height="96"/)
-    expect(emblem).toContain('emblem-brand')
+    expect(emblem).toContain('emblem-ring')
     expect(emblem).not.toMatch(/\ssizes=/)
   })
 }

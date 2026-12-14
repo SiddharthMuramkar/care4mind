@@ -10,13 +10,14 @@ import { ProposalNote } from '@/components/proposals'
 import { SearchTrigger } from '@/components/search'
 import { cx } from '@/lib/cx'
 
+import { Emblem } from '../Emblem'
 import { HelpLine } from '../HelpLine'
 import { Logo } from '../Logo'
 import styles from './SiteHeader.module.css'
 
 /**
  * The header every page shares, stuck to the top of the screen on the paddy canopy chrome:
- * the integrated Care4Mind emblem-wordmark leading home, then the section links and Search, each a server-rendered
+ * the ringed Emblem beside the Care4Mind wordmark leading home, then the section links and Search, each a server-rendered
  * link that works without JavaScript. From 48rem the sections stand in the header as links; from
  * 64rem Concepts and Library also open panels. On a phone the sections move into the Menu's Drawer,
  * which ends with the help line, and Search stays. While its proposal is on, Start here follows
@@ -32,7 +33,8 @@ export async function SiteHeader() {
     <header className={styles.header} data-chrome="" style={{ viewTransitionName: 'site-header' }}>
       <div className={styles.strip}>
         <Link href={nav.home.href} className={styles.home} aria-label="Care4Mind home">
-          <Logo integrated />
+          <Emblem variant="ring" size={40} eager className={styles.emblem} />
+          <Logo />
         </Link>
         {nav.start ? (
           <CurrentLink href={nav.start.href} className={styles.start}>

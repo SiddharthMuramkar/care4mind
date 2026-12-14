@@ -20,13 +20,13 @@ for (const route of ROUTES_IN_SCOPE) {
     await expect
       .soft(
         logo.locator(
-          ':is(path, line, polyline, polygon, img, canvas):not(img[src*="emblem-brand"])',
+          ':is(path, line, polyline, polygon, img, canvas):not(img[src*="emblem-ring"])',
         ),
         `${where}: the Emblem and a set wordmark`,
       )
       .toHaveCount(0)
     await expect
-      .soft(logo.locator('img[src*="emblem-brand"]'), `${where}: header Emblem`)
+      .soft(logo.locator('img[src*="emblem-ring"]'), `${where}: header Emblem`)
       .toHaveCount(1)
     await expect
       .poll(() => unfinishedDrawings(page), { message: `${where}: unfinished drawings` })
