@@ -4,7 +4,7 @@ status: accepted
 
 # Build on Vercel and Neon, and drop WordPress
 
-The new site is hosted on Vercel, and its data lives in Neon (hosted Postgres). WordPress goes entirely, including as a content back end. The developer chose this on 2026-10-26, while charting the planning map, and chose not to compare other hosts first. The aim is to build the product now on a stack the developer already pays for (Vercel Pro, plus a paid Neon plan) and the coding agents that write all the code know well. Moving to another provider later stays possible but isn't planned.
+The new site is hosted on Vercel, and its data lives in Neon (hosted Postgres). WordPress goes entirely, including as a content back end. The developer chose this on 2026-10-26 to build on a stack the developer already pays for (Vercel Pro, plus a paid Neon plan) and the coding agents know well. Moving to another provider later stays possible but isn't planned.
 
 ## Considered options
 
@@ -13,6 +13,6 @@ The new site is hosted on Vercel, and its data lives in Neon (hosted Postgres). 
 
 ## Consequences
 
-- Content editors lose the WordPress admin screens, which ADR-0001 flagged as a possible consequence. The content back end has to run on Vercel and Neon, and is chosen in the planning map's Architecture review.
+- Content editors lose the WordPress admin screens, which ADR-0001 flagged as a possible consequence. The content back end has to run on Vercel and Neon.
 - The framework, content back end and search technology are still open. They are settled in a later ADR.
-- The site is built under the developer's Vercel and Neon accounts. The projects move to accounts the client owns at handover (FR-09), and the client takes over the bills. The client confirms this through the planning map's question list.
+- The site is built under the developer's Vercel and Neon accounts. The projects move to accounts the client owns at handover (FR-09), and the client takes over the bills. The client confirms these arrangements.

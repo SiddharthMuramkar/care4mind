@@ -22,7 +22,7 @@ The design should look made by a dedicated team of human designers: custom, rich
 - **The live site is the record of what exists.** The client brief is what the client first asked for; the rebuild's scope is this brief's Requirements and Out of scope. The live site is in worse shape than the client brief assumes: most questionnaires don't work, and several pages are empty or placeholders.
 - **The current site stays live and untouched until launch.** Its upkeep stays with the client.
 - **Subject-matter calls aren't the developer's.** Questionnaire scoring and interpretation belong to the Psychology expert; source accuracy belongs to the Research editor.
-- **No estimates, schedule or fixed launch date yet.** Estimate once the [planning map](https://github.com/SiddharthMuramkar/care4mind/issues/6) is done.
+- **No estimates, schedule or fixed launch date yet.** Estimate once the decisions that affect scope are settled.
 
 ## Roles
 
@@ -95,27 +95,27 @@ New ideas go on a later-phases list, not into this project.
 
 ## Open questions
 
-This brief decides none of these. "(Client)" means the Project owner answers it. They are worked in the [planning map](https://github.com/SiddharthMuramkar/care4mind/issues/6). Once one is decided, it gets a one-line pointer here to where its answer lives.
+These questions record what remains open and the decisions already made. "(Client)" means the Project owner answers it.
 
 1. **Platform and hosting.** What the site is built with and where it runs.
    - Hosting and data: decided in [ADR-0002](adr/0002-vercel-and-neon.md).
    - Framework: decided in [ADR-0003](adr/0003-nextjs-for-the-front-end.md) (Next.js).
-   - Content back end and search: open, worked in the map's [Architecture review](https://github.com/SiddharthMuramkar/care4mind/issues/19), with what search finds in [What search finds](https://github.com/SiddharthMuramkar/care4mind/issues/14).
+   - Content back end and search implementation: open. FR-04 lists what search must find.
 2. **Who runs the site after launch? (Client)** Who edits content, who keeps the site patched, and who pays for the hosting. The answer shapes what Content editors need to meet FR-02.
 3. **Which Questionnaires are in scope?** Only two have questions on the site today: KarmaYoga Scale (45 questions) and Dosha Survey (12). Sixteen more pages describe a questionnaire and its High/Moderate/Low results but contain no questions: Triguna, the eight "Profiling" pages and seven others (listed in [the current site](https://github.com/SiddharthMuramkar/care4mind/blob/505105015beb09f12a7532c9ed33377e131061cf/docs/current-site.md)). The homepage also links to a separate questionnaire app, which refused connections on 2026-10-26; whether these questionnaires lived there is unknown.
-   - The Client is sending the Questionnaires as PDFs, one first: [First Questionnaire](https://github.com/SiddharthMuramkar/care4mind/issues/353).
+   - The Client is sending the Questionnaires as PDFs, starting with one Questionnaire.
 4. **Where do each Questionnaire's questions and scoring rules come from?** For now: scrape what's public, then revisit. The public pages show only part of the scoring: the KarmaYoga Scale page flags one answer per question as correct and shows a percentage result, the sixteen pages above give no cut-offs, and nothing public shows how the Dosha Survey scores. Other possible sources are the client, whoever built the questionnaire app, and web archives. Without an in-scope Questionnaire's questions and scoring rules, it can't be rebuilt faithfully.
-   - The Client's PDFs replace scraping for the questions. Scoring rules and user-report wording are still open, worked in [First Questionnaire](https://github.com/SiddharthMuramkar/care4mind/issues/353).
+   - The Client's PDFs replace scraping for the questions. Scoring rules and user-report wording are still open.
 5. **Which pages to keep, merge or drop, and which topics matter most?** This includes the duplicate and empty pages listed in [the current site](https://github.com/SiddharthMuramkar/care4mind/blob/505105015beb09f12a7532c9ed33377e131061cf/docs/current-site.md).
-6. **Does the Dosha Survey give a result?** Finding out from the public site means submitting the live form, which sends an entry to the current site. If it only collects answers, it isn't a Questionnaire as the glossary defines it, and what becomes of it is part of question 5.
+6. **Does the Dosha Survey give a result?** Finding out from the public site means submitting the live form, which sends an entry to the current site. A Questionnaire gives the person answering a result based on documented scoring rules. If the survey only collects answers, decide what to keep under question 5.
 7. **Analytics:** which tool, and what it may record.
 8. **Privacy and consent for Questionnaires. (Client and advisers)** What is stored about the person answering, if anything, and for how long. Do past responses on the current site need keeping? Only the client can export them.
-   - Past responses aren't kept ([#334](https://github.com/SiddharthMuramkar/care4mind/issues/334)). What is stored and for how long is worked in [#352](https://github.com/SiddharthMuramkar/care4mind/issues/352) and [#353](https://github.com/SiddharthMuramkar/care4mind/issues/353).
+   - Past responses aren't kept. What to store from new responses and for how long is still open.
 9. **Domain and DNS. (Client)** Who controls care4mind.org and questionnaire.care4mind.org, and how the switch to the new site happens at launch.
-   - The domain stays registered at Namecheap for launch. The switch is [#341](https://github.com/SiddharthMuramkar/care4mind/issues/341), and `questionnaire.care4mind.org` is retired ([#334](https://github.com/SiddharthMuramkar/care4mind/issues/334)).
+   - The domain stays registered at Namecheap for launch, and `questionnaire.care4mind.org` is retired.
 10. **Content model details:** what a topic is, traditional texts and their passages, models and techniques, how authors and journals are recorded, and how a Concept links to a modern construct.
-   - Traditional texts and their passages are decided in [#12](https://github.com/SiddharthMuramkar/care4mind/issues/12).
-   - Links between content and to modern constructs: decided in [Links between content, and links to modern constructs](https://github.com/SiddharthMuramkar/care4mind/issues/10). Sanskrit names: decided in [Sanskrit terms: storage and display](https://github.com/SiddharthMuramkar/care4mind/issues/11).
+   - A numbered passage belongs to one traditional text and holds its original text, transliteration and quoted translations in one record.
+   - Links to modern constructs state the relationship and cite References. Sanskrit names follow NFR-03.
 11. **Client sign-off on the defaults marked †.**
 12. **Who fills the roles marked TBD?** The client names the Project owner, Psychology expert and Research editor (see Roles). The questions marked (Client) go to the Project owner, so they wait on this one.
 

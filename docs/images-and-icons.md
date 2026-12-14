@@ -1,6 +1,6 @@
 # Care4Mind: the pictures spec
 
-**Version 1 · 9 November 2026 · for Claude Code (Opus) working in `SiddharthMuramkar/care4mind`**
+**Version 1 · 9 November 2026**
 
 The client's own pictures come over from care4mind.org into the new site: the lotus-brain Emblem, the folk-ornament Stickers and the Plates, folk paintings of people at work. Then every topic, section, Concept, Questionnaire and Traditional text gets a picture in the same style, which the old site never had.
 
@@ -10,12 +10,11 @@ This file is `docs/images-and-icons.md`, and its companion data is `scripts/art/
 
 ## 0. How to use this spec
 
-- **Read first:** `CLAUDE.md`, `GLOSSARY.md`, `docs/project-brief.md` (NFR-01, NFR-02, FR-07), issue #166 (the Press look and its motion rule), `docs/later-phases.md`, `src/styles/globals.css`, `src/config/old-site-urls.ts` and `src/config/redirects.ts`.
+- **Read first** `CLAUDE.md`, `docs/project-brief.md` (NFR-01, NFR-02, FR-07), `docs/later-phases.md`, `src/styles/globals.css`, `src/config/old-site-urls.ts` and `src/config/redirects.ts`.
 - **The repo's rules still hold.** `pnpm check` says a change is done. Work goes through pull requests, never a push to `main`. Pages that change also run `pnpm check:e2e`. Components live in a folder named for them, styled by a CSS module, reading tokens from `globals.css`. Markup names no utility class but `sr-only`.
 - **Text in `src/content/data/` is not touched.** Pictures attach to content from a separate art registry (section 6.4), so `pnpm content:verify` has nothing new to check. Citations in Concept, Questionnaire and Library content are not picture sources: leave them alone.
-- **Work in the order of section 8.** Each ticket there is one PR with its own "done when", except ticket 12, which is several (section 8). Ticket PRs have base `images`, the integration branch, and land with `gh pr merge --squash` (this repo allows squash merges only, and auto-merge is off). Nothing merges into `main` from a ticket while one PR from `images` to `main` waits for Siddharth, because a merge to `main` goes live on care4mind.xyz. Everything runs without him except one step: making the new pictures (ticket 12).
 - **Section 10 lists the decisions this spec takes by default.** Siddharth confirms them with the client. Until he does, build to the defaults.
-- **Words in this spec** are the words in `GLOSSARY.md`: Emblem, Sticker, Pothi, Plate, Medallion, Frontispiece, Ornament and Interim picture. A Plate is any square folk painting, whether the client's or made for this site, and a Medallion is how a Plate is shown (a circle inside a drawn ring), so new painted pictures are `plate-x`. A Pothi is a Sticker of a palm-leaf manuscript, one per Traditional text (`pothi-x`). Picture families are Emblem, Sticker and Plate. Only shipped pictures have one: the other values in Appendix A and `originals.json` classify old files.
+- A Plate is any square folk painting, whether the client's or made for this site, and a Medallion is a Plate displayed inside a drawn ring. New painted pictures use `plate-x`. A Pothi is a Sticker of a palm-leaf manuscript, one per Traditional text (`pothi-x`). The shipped picture families are Emblem, Sticker and Plate. The other values in Appendix A and `originals.json` classify old files.
 
 ---
 
@@ -23,8 +22,8 @@ This file is `docs/images-and-icons.md`, and its companion data is `scripts/art/
 
 1. **What the client loves** is one coherent visual language: a pink lotus that is also a brain, folk-art Stickers, and folk paintings of Indians absorbed in skilled work (a jeweller, a sculptor, farmers, painters, a sage "painting" a brain). The paintings illustrate the motto *yad bhāvaṃ tad bhavati*: as are the thoughts, so are the manifestations. All of them look AI-made (1024 × 1024, numbered variants, uploaded May 2024), and the client chose the themes.
 2. **The old site has 71 files in its media library.** 22 are worth bringing over as they are (2 Emblems, 9 Stickers, 11 Plates). 4 are rebuilt as SVG (three borders and the Karma Yoga diagram). 4 wait on a licence check. 13 are archived. 28 are dropped: theme demo photos, stock pictures with no licence on record, an icon pack and fonts. Appendix A has all 71.
-3. **The new site keeps Press**, its indigo-and-paper look (#166), as the November 2026 UI/UX review (#402) refines it. The pictures sit on the paper as tipped-in Plates and Stickers. They are never recoloured or duotoned. That reverses the duotone idea in `docs/later-phases.md`, because the client's colours are the point.
-4. **Opus can draw some of it and not the rest.** It draws the borders, the Medallion rings and the Karma Yoga diagram as SVG. It cannot hand-draw the folk paintings or the detailed Stickers. Those need an image model: Recraft's official MCP server, which learns a custom style from the client's own Stickers. Thirty-two new pictures take one paid month of Recraft Basic, about US$12 plus tax (D4). Making them is the one step that waits for Siddharth (section 8, ticket 12). Everything else, including the contact sheet, the prompts and the placements, is built around it.
+3. **The new site keeps Press**, the indigo-and-paper look refined in the November 2026 UI/UX review. The pictures sit on the paper as tipped-in Plates and Stickers in the client's original colours.
+4. **The borders, Medallion rings and Karma Yoga diagram use SVG.** The folk paintings and detailed Stickers use a custom Recraft style based on the client's Stickers (section 7).
 5. **Nothing old breaks.** Every old media address (273 WordPress addresses plus 9 Elementor thumbnails, 282 in all) answers with a 301: to its new file where the picture survives, otherwise to the page that showed it (FR-07).
 
 ---
@@ -135,12 +134,12 @@ The client's choice of themes is consistent, and new pictures keep to it:
 ## 3. Ground rules
 
 1. **Keep the originals as they are.** Do not recolour, duotone, filter, re-crop the source files or "improve" them with AI. Circular crops are done in CSS, so the source stays whole.
-2. **Press stays.** The site's colours, type and header lotus (#166) change only as the November 2026 UI/UX review (#402) sets out: a dark colour scheme with light paper, the missing colour roles, one type scale and a system sans for small interface text (#403), and the later items its sub-issues build. The only layout changes are the ones section 5 sets out: the homepage's two-column hero, homepage sections at 72rem, and cards and page heads that make room for a picture. Pictures fit into Press, not the other way round.
+2. **Press stays.** The November 2026 UI/UX review calls for a dark colour scheme with light paper, one type scale and a system sans for small interface text. Section 5 describes where pictures fit in the layout.
 3. **No text inside pictures.** Text is real text (WCAG 1.4.5). This is why the Karma Yoga diagram is rebuilt and the Emblem is used without its baked-in motto.
-4. **Every picture shipped has a record:** its origin, its licence or proof of ownership, its alt text and its approval. Nothing with an unknown licence ships, with one exception: the 22 kept pictures go in now, and the client's answer on reusing them (section 11, question 1) is tracked in #25 as a launch blocker.
+4. **Every shipped picture has a record** with its origin, its licence or proof of ownership, its alt text and its approval. The 22 retained pictures go in pending the client's reuse confirmation (section 11, question 1), which is required for launch.
 5. **No layout shift, no slow pages.** Every picture has fixed dimensions and stays inside the budget in section 6.10. NFR-02 still passes.
-6. **Motion follows #166.** Nothing moves on its own for more than 5 s after load. Anything else moves only when the visitor scrolls, hovers, focuses or presses.
-7. **A new picture is approved by the client before it ships,** from the contact-sheet PDF (section 7.9). Until then it stays behind the `draftArt` flag. The Project owner and Research editor are not yet named, so the drafted alt text and captions ship as written assumptions, listed in #25.
+6. **Motion is limited.** Automatic motion stops within 5 s of load. Other motion follows a visitor's scroll, hover, focus or press.
+7. **The client approves each new picture** from the contact-sheet PDF (section 7.9). Pictures stay behind the `draftArt` flag until approved. The alt text and captions are drafts pending editorial review.
 8. **No source, origin, licence or credit text sits beside any picture on the site,** including on the `/credits/` gallery and in the lightbox. Origin and licence stay required in the registry, and appear only on the plain list linked from the end of `/credits/` (section 5.10).
 
 **The design bar.** The site stays minimal, and the client's folk art should feel as if it had always been there.
@@ -167,13 +166,13 @@ The old site's WordPress media library holds **71 files** (`/wp-json/wp/v2/media
 
 The full table, with each file's old address, size, family, where the old site showed it, verdict, new id and new file, is **Appendix A**. The same data, machine-readable, is **`scripts/art/originals.json`**: every script in this spec reads it. Its `kb` field holds the size WordPress reports, which fetch step 1 compares. Appendix A shows the real download where the two differ (498 and 515).
 
-Every file, whatever its verdict, gets downloaded once (ticket 2). WordPress is switched off after launch, and this library is the only copy anyone knows of.
+Every file gets downloaded once before WordPress is switched off after launch.
 
 ---
 
 ## 5. Where every picture goes
 
-Sizes are CSS pixels. An **Interim picture** is a stand-in, used until the new picture is made in ticket 12. Interim pictures appear only at the head of a page (and on that page's share card) and on the five topic cards. They never appear on Concept, Questionnaire or Traditional text cards, which stay bare until they have their own picture. A page can ship with Interim pictures.
+Sizes are CSS pixels. An **Interim picture** is a stand-in until the new picture is ready. Interim pictures appear at the head of a page, on its share card and on the five topic cards. Concept, Questionnaire and Traditional text cards stay bare until they have their own picture. A page can ship with Interim pictures.
 
 Every page head carries one picture, centred above its title, with these exceptions. The homepage hero's Plate sits beside the motto and heading. `/search/` shows its Sticker in the empty and no-results states only. `/proposals/`, `/questionnaires/[slug]/take/`, `/credits/` and `/credits/sources/` have no head picture.
 
@@ -181,7 +180,7 @@ Every page head carries one picture, centred above its title, with these excepti
 
 | Place | Picture | Size | Notes |
 |---|---|---|---|
-| Header | none (the line lotus and wordmark stay) | — | The lotus-brain turns to mush below about 48 px, and the header lotus has its own tested motion (#166). Decision D2 |
+| Header | none (the line lotus and wordmark stay) | — | The lotus-brain loses detail below about 48 px, and the header lotus has its own tested motion. Decision D2 |
 | Footer, beside the wordmark | `emblem-ring` | 72 | Decorative (`alt=""`). The motto goes under it as real Devanagari text, as it was under the old logo |
 | Share cards (`opengraph-image`) | The page's head picture from `artFor`: its Sticker, Pothi, Plate or Interim picture. A take page uses its Questionnaire's. The homepage, `/proposals/`, `/credits/` and `/credits/sources/` use the Emblem | 320 | Right-hand third of the 1200 × 630 card, x 800 to 1120 (6.7). Ticket 10 |
 | Home-screen icon (`apple-icon.png`) | unchanged | — | |
@@ -409,7 +408,7 @@ export interface ArtRecord {
 }
 ```
 
-- **`src/art/registry.ts`** holds every record, importing the two Emblem records from `src/art/emblem.ts`. It starts with the 22 KEEP pictures (Appendix B has their alt text and captions). They ship with `approved: true`, because they go in now (section 3, rule 4). Their `licence` reads "The client's own picture; reuse confirmation pending" until #25 is answered. Ticket 12 adds the generated ones.
+- **`src/art/registry.ts`** holds every record, importing the two Emblem records from `src/art/emblem.ts`. It starts with the 22 KEEP pictures (Appendix B has their alt text and captions). They ship with `approved: true`, because they go in now (section 3, rule 4). Their `licence` reads "The client's own picture; reuse confirmation pending" until the client confirms reuse rights.
 - **`src/art/slots.ts`** lists the 32 new pictures from section 7.8, one slot per brief: its id, family and where it goes. A slot has no file and no record yet. It is the id a placement names before the picture exists.
 - **`src/art/assign.ts`** says which picture goes where, exactly as in section 5:
   - `sectionArt`: concepts, map, texts, questionnaires, library, textbooks, inspirational-books, courses, methods, references, start, search and notFound (5.9).
@@ -453,7 +452,7 @@ Each one is a server component unless marked otherwise. Each uses `next/image` w
 - **Caption:** "The jeweller · 1 of 7", in a `figcaption` marked `aria-live="polite"`. It announces the change only.
 - **Changing Plates:** the new Plate fades in over the old in `--duration-move` with `--ease-out`. With reduced motion it swaps at once.
 - **Loading:** the next and previous Plates' files are fetched when a button is hovered or focused (`getImageProps` gives the `srcSet`), never before.
-- **It never moves on its own** (#166). No autoplay, no timer, no swipe-only control. A swipe may also work, but the buttons are always there.
+- **It never moves on its own.** No autoplay, no timer, no swipe-only control. A swipe may also work, but the buttons are always there.
 - **Opening whole:** with `onOpen`, a button lies over the Plate's circle, named "Open whole: " and the caption of the Plate on screen. Pressing it hands that Plate's index and the button to `HeroPlates`, which opens the lightbox; `onApproach` lets it fetch the lightbox's script as a pointer or focus reaches the button.
 - **Without JavaScript:** the first Plate and its caption show, and the buttons are not visible or usable. They stay `visibility: hidden` until `useHydrated` (`components/browser`) is true, which holds their row's height. Don't use `html[data-hydrated]`: nothing a visitor sees may depend on it.
 
@@ -461,7 +460,7 @@ Each one is a server component unless marked otherwise. Each uses `next/image` w
 
 The old picture (`Karma-Yoga.png`, 1077 × 742) bakes its words into pixels. The rebuild is an inline SVG with real text. Appendix C transcribes it.
 
-- **Wording:** keep the words exactly as the picture spells them (`Karmabija`, `Citta-shuddhi`, `Nischayam`…). They are old-site content. IAST spellings would be new words for the Research editor (#166), so leave them for a later change.
+- **Wording:** keep the words exactly as the picture spells them (`Karmabija`, `Citta-shuddhi`, `Nischayam`…). They are old-site content. IAST spellings would be new words for the Research editor, so leave them for a later change.
 - **Layout:** five nodes around a circle, clockwise from the top right: Karmabija, Dharmabaddha Kama (Desire), Nischayam Resolve, Karma Action, and Karmaphala / Punya or Papa at the top left. "Karmabandha Mochana" sits in the middle. Five curved arrows join them, each labelled: Manonigraha, Buddhi, Svadharma, Phala-Tyaga and Citta-shuddhi. A small curved arrow from "Lokasamgraha" points into Karmaphala.
 - **The strike-throughs carry meaning.** In the original, "Karmaphala", "Punya or Papa" and "Karmabija" are struck through: renounce the fruit, and the seed of further action is burnt. Draw each as a `<line>` over the word. Don't use `text-decoration`, which SVG renders unreliably. Say it in words in the text alternative.
 - **Colours:** tokens only, added under "Decorative only" in `globals.css`. Arrows in `--press-turmeric-deep`, vermilion, rose, indigo-rule and umber, echoing the original's orange, pink, slate and brown (plain turmeric is only 1.36:1 on the paper, too faint for an arrow). Arrow labels in `--color-surface-link`. The centre in `--color-surface-muted`. Check every text colour against the paper in `src/styles/contrast.ts`.
@@ -538,7 +537,7 @@ Every old media address answers with one 301, to a page or a file that answers 2
 
 ### 6.11 Motion
 
-Everything here sits inside `@media (prefers-reduced-motion: no-preference)` and is started by the visitor (#166). The default state is always finished: a ring or arrow is fully drawn unless a guarded rule says otherwise. `stroke-dashoffset` appears only inside those guards, so `tests/e2e/motion.spec.ts` and `tests/e2e/smoke.spec.ts` keep seeing finished drawings.
+Everything here sits inside `@media (prefers-reduced-motion: no-preference)` and is started by the visitor. The default state is always finished: a ring or arrow is fully drawn unless a guarded rule says otherwise. `stroke-dashoffset` appears only inside those guards, so `tests/e2e/motion.spec.ts` and `tests/e2e/smoke.spec.ts` keep seeing finished drawings.
 
 | What | Trigger | Motion |
 |---|---|---|
@@ -560,7 +559,7 @@ Everything here sits inside `@media (prefers-reduced-motion: no-preference)` and
   - "Is never the largest contentful paint" keeps `inDrawing` false, and now allows text or the first Plate as the largest element.
 - `tests/e2e/pages.spec.ts`. The 404 test asserts no `img` role (still true: the 404 picture is decorative) and exactly one `svg` in `main` (no longer true: the Medallion ring is an `svg` too). Point that locator at `svg[data-lotus]`.
 - `tests/e2e/library.spec.ts` ("No images: nothing from the current site but its words") and the "wait for a later phase" comment in `src/app/library/page.tsx`: update both, since the Library now shows its Sticker.
-- `tests/e2e/share-card.spec.ts`: strengthen it to check the card has a picture in its right-hand third (x 800 to 1120), not only that the PNG has the right size. `/credits/` and `/credits/sources/` need their own `opengraph-image` file, because the test visits one page of each kind. Ticket 9 adds both with the existing share card, and ticket 10 adds the picture to them.
+- `tests/e2e/share-card.spec.ts`: strengthen it to check the card has a picture in its right-hand third (x 800 to 1120), not only that the PNG has the right size. `/credits/` and `/credits/sources/` need their own `opengraph-image` file, because the test visits one page of each kind.
 - `tests/unit/redirects.test.ts`, as in 6.8.
 - `tests/unit/features.test.ts`, for `draftArt`, as in 6.4.
 - The route registry, for `/credits/` and `/credits/sources/`, two fixed pages of two new kinds, `credits` and `credits-sources`, titled "Picture credits" and "Where these pictures come from": `FixedPage` and `RouteKind` in `src/content/types.ts`, `src/content/views/href.ts`, `src/content/derive/routes.ts`, `src/content/derive/describe.ts`, the routes list in `tests/unit/content-derive.test.ts` and the sorted list of sample kinds in `tests/unit/content-sweep.test.ts`. `ABOUT` in `describe.ts` gets one sentence per kind, because a page with no description fails `tests/unit/site.test.ts` and `tests/e2e/share-card.spec.ts`:
@@ -581,7 +580,7 @@ Everything here sits inside `@media (prefers-reduced-motion: no-preference)` and
   - every topic, section and Traditional text resolves through `artFor`, and so does every Concept and Questionnaire;
   - `ownArt` never returns an Interim picture;
   - the 22 KEEP records have `approved: true`;
-  - the 32 slots each have a brief in `art/prompts.json` (ticket 11 adds this check, with the file);
+  - the 32 slots each have a brief in `art/prompts.json`;
   - no file under `public/art/` lacks a record;
   - each file is under 1.5 MB.
 - **`tests/e2e/art.spec.ts`:**
@@ -645,7 +644,7 @@ claude mcp add --transport http --scope user recraft https://mcp.recraft.ai/mcp
 
 - **In Claude Code on the web,** add `img.recraft.ai` to the environment's allowed network domains, or downloads fail.
 - **Recraft's result links expire after about 24 hours.** Save each candidate to `art/inbox/` as soon as it arrives.
-- **Before any client picture goes to Recraft or another image tool,** the client must have answered section 11, question 1. Uploading a picture means promising you have the right to. `create_style` uploads the 12 listed below, so without that answer ticket 12 stops here.
+- **Before any client picture goes to Recraft or another image tool,** the client must have answered section 11, question 1. Uploading a picture means promising you have the right to. `create_style` uploads the 12 listed below, so wait for the client's answer before uploading.
 - **Make the two styles once** with `create_style`, and record their ids in `art/styles.json` (committed; ids are not secrets):
   - **`c4m-sticker`**, from Cosmos-icon, Book-icon-2, Meditation-icon, Gear-Icon, Survey-1 and Psychology-Techniques-icon-4.
   - **`c4m-plate`**, from Jewellry-making-2, Sculptor-3, Indian-Farmer, Intricate-painting-1, Intricate-painting-2 and Karmayoga-Main-image.
@@ -809,28 +808,11 @@ Ticket 11 builds the contact sheet and fills `art/prompts.json` from the briefs 
 
 An editor writes a one-line brief. Someone with the image tool makes four candidates. Siddharth picks one, the client approves it, and a developer runs `pnpm art` and adds the record.
 
-## 8. Order of work
+## 8. Review
 
-Make each ticket a sub-issue labelled `ready-for-agent`, except ticket 12, labelled `ready-for-human`. Each lands as one PR with base `images`, by `gh pr merge --squash`, except ticket 12, which lands as several: the pictures, then the one-line approval PRs of 7.9. Its PRs have base `images` while the PR from `images` to `main` is open. After that merges they have base `main`, and Siddharth merges them, because each puts a picture live. One PR from `images` to `main` waits for Siddharth.
+Review changes to picture placement at 360, 768 and 1440 px. Check hover, focus-visible and active states for affected controls.
 
-**Only ticket 12 waits for Siddharth.** Making the new pictures needs his Recraft payment and sign-in, the client's answers on rights and subjects (7.3, 7.9), his picks and the client's approval. Everything else runs without him, and the site works with Interim pictures until ticket 12 is done.
-
-**Every ticket that changes a page** is done only when the changed pages meet the design bar in section 3 at 360, 768 and 1440 px, including the hover, focus-visible and active states of every link, card and button it adds or changes. The check is screenshots at those widths and in those states, reviewed by an independent critic agent that did not build the ticket. The ticket fixes whatever the critic finds short of the bar.
-
-| # | Ticket | Done when |
-|---|---|---|
-| 1 | **Repair what's already broken:** `pnpm shots` crashes with "This module cannot be imported from a Client Component module" (`server-only` under Vite's runner); the Library test "a volume lifts from the shelf under the pointer" fails on clean `main` (`expect.poll` timeout in `tests/e2e/page-turns.ts`, 4 of 6 runs at 1440 and 768). Exclude this spec in `tests/unit/pointers.test.ts` and add `/art/` and `scripts/art/originals.json` to `.prettierignore` | `pnpm shots` writes its screenshots. The Library test passes 10 runs out of 10 at each width. `pnpm check` passes with this spec, `GLOSSARY.md` and `scripts/art/originals.json` committed |
-| 2 | **Download the old media** (6.2): `scripts/art/fetch.mjs`, the `.gitignore` entries, `sharp` as a direct devDependency | All 71 files are in `art/wp-export/`, each compared with the server's `Content-Length`. The 22 KEEP masters are committed under `art/masters/`. The 273 addresses are listed. `art/wp-export/care4mind-wordpress-media.zip` exists, with a copy outside any ticket worktree, in the `art/wp-export/` of the checkout that holds the `images` branch, because removing a worktree deletes its gitignored files. The PR and the final report name that path. Nothing is served yet |
-| 3 | **Registry, processing and image settings** (6.3, 6.4, 6.7): `scripts/art/process.mjs`, `src/art/` including `slots.ts`, the `draftArt` flag, `images` in `next.config.ts`, `tests/unit/art.test.ts` without its prompts check | `public/art/` holds the 22 processed pictures, and `art/cards/` a 320 px PNG or JPEG copy of each. The registry has their records, with alt text, captions and `licence` from Appendix B and 6.4, each with `approved: true`. `slots.ts` has all 32 slot ids, so tickets 4 to 6 can name them. `pnpm check` passes |
-| 4 | **Art components, used first on the section pages** (6.5, 5.3): Emblem, Sticker, Medallion, MedallionRing, ArtFigure, FolkBorder | Every section page in 5.3 shows its Sticker, or its Interim picture. `pnpm check` and `pnpm check:e2e` pass, including axe, forced colours and reduced motion |
-| 5 | **Homepage** (5.2, 6.5): PlateViewer, topic Stickers on topic cards, Medallions on featured cards where a Concept has its own Plate, the Emblem in "Who's behind this" and the footer, the folk border, the two-column hero and 72rem sections; `home.spec.ts` updated | The homepage matches 5.2 at 360, 768 and 1440 px. The viewer works by keyboard and never moves on its own. The footer matches 5.1: `emblem-ring` at 72 px, `alt=""`, and the motto under it as real Devanagari text. `tests/e2e/art.spec.ts` exists and covers `/`. `tests/e2e/forced-colors.spec.ts` covers the homepage (6.9). Lighthouse on `/` passes `lighthouserc.cjs` |
-| 6 | **Topic, Concept, Questionnaire, Traditional text, Library and error pages** (5.4–5.9), with Interim pictures at page heads and bare cards where no picture exists yet; the `tests/e2e/pages.spec.ts` change in 6.12 | Every page kind in section 5 shows its picture or its Interim picture. `artFor` resolves for every slug, and no Concept, Questionnaire or Traditional text card shows an Interim picture. `tests/e2e/art.spec.ts` covers these page kinds. `tests/e2e/forced-colors.spec.ts` covers a Concept page, a topic page, a Traditional text page and the 404 (6.9) |
-| 7 | **The Karma Yoga cycle** (6.6) on the KarmaYoga Scale page | Every word in Appendix C is real text. The strike-throughs are drawn. The list alternative matches the SVG. Every SVG label renders at 15 px or more at 360 px. Forced colours pass on the page (6.9). Lighthouse on `/questionnaires/karmayoga-scale/` passes |
-| 8 | **Old media redirects** (6.8): `oldMedia` with all addresses and `wpId`s, `old-media-art.ts`, `redirects.ts`, `redirects.test.ts` | All 282 old media addresses answer one 301, to a file or page that answers 200. The redirect table has 370 rows. `pnpm check` and `pnpm check:e2e` pass, including `tests/e2e/redirects.spec.ts` over all media rows |
-| 9 | **Credits page, its plain list and the docs** (5.10, 6.13): `/credits/`, `/credits/sources/`, their two route kinds and `describe.ts` sentences (6.12), an `opengraph-image` file for each using the existing share card, the footer link, `docs/later-phases.md`, `docs/adr/0005-the-clients-pictures.md`, a comment on #25 | `/credits/` shows all 22 pictures with captions only and is in the sitemap. Its last link leads to `/credits/sources/`, which lists each picture's origin and licence. `tests/e2e/art.spec.ts` and `tests/e2e/forced-colors.spec.ts` cover `/credits/`. `tests/e2e/share-card.spec.ts` passes for both pages. The docs are updated. #25 has a comment with the rights question marked as blocking launch, the other questions in section 11, the Appendix B alt text and captions, and the Appendix C text alternative |
-| 10 | **Share cards with pictures** (5.1, 6.7): `src/lib/share-card.tsx` draws the page's picture on the right; `outputFileTracingIncludes` covers `art/cards/**` | `tests/e2e/share-card.spec.ts` passes, with a picture in the right-hand third of the card of every route kind, including `/proposals/`, `/questionnaires/[slug]/take/`, `/credits/` and `/credits/sources/` |
-| 11 | **Contact sheet and prompts** (7.7, 7.8, 7.9): `scripts/art/sheet.mjs`, `art/prompts.json`, the prompts check in `tests/unit/art.test.ts` | `pnpm art:sheet` writes `art/inbox/sheet.html` and `art/inbox/sheet.pdf`, showing each of the 32 briefs next to the client's own pictures, with empty places for candidates. `art/prompts.json` has a filled prompt for all 32. Each placement names its slot, and the site still shows Interim pictures or bare cards |
-| 12 | **Make the new pictures** (`ready-for-human`) (7.2, 7.3, 7.9): Recraft set up on Siddharth's account, the client's answer to section 11 question 1 before any of their pictures is uploaded (7.3), `art/styles.json`, the style test, question 5's answer applied to the briefs (7.9), 32 pictures, his picks, the client's approval | Each picture passes 7.10, is approved, is registered with `approved: true` and placed; its Interim picture is gone |
+Siddharth handles Recraft access and picks the pictures. The client confirms reuse rights and subjects and approves each new picture (sections 7.3 and 7.9).
 
 ---
 
@@ -859,7 +841,7 @@ Siddharth confirms these with the client. Until he does, build to them.
 | D4 | **Image tool:** Recraft's official MCP server on the Basic plan, Pay monthly, for one month, on Siddharth's own account. Rights pass to the client at handover | Prompts pasted by hand into ChatGPT or Gemini |
 | D5 | **Hero:** a viewer the visitor controls. No autoplay | One fixed Plate |
 | D6 | **The 22 kept masters are committed** (about 16 MB). The full 71-file WordPress export is zipped and handed to the client, not committed | Commit everything (about 36 MB) |
-| D7 | **The client approves each new picture** from the contact-sheet PDF. New pictures stay behind `draftArt` until then. The Project owner and Research editor are not yet named, so drafted alt text and captions ship as written assumptions in #25 | The developer approves |
+| D7 | **The client approves each new picture** from the contact-sheet PDF. New pictures stay behind `draftArt` until then. The Project owner and Research editor are not yet named, so drafted alt text and captions remain drafts pending editorial review | The developer approves |
 | D8 | **The Samarkan headings don't come back.** The font is shareware that needs a bought commercial licence, and Press has its own type | Buy a Samarkan licence, or look for an open-licence font with a similar feel |
 | D9 | **The Karma Yoga cycle lives on the KarmaYoga Scale page** | A page of its own, or the Kartā Concept |
 | D10 | **The old Courses page's university logos don't come over** | Self-hosted logos with each university's permission |
@@ -869,7 +851,7 @@ Siddharth confirms these with the client. Until he does, build to them.
 
 ## 11. Questions for the client
 
-1. Did your team make these pictures, and with which tool? May we reuse all of them? **The site can't launch without this answer.** Uploading them to Recraft means promising you have the right to, so ticket 12 can't start without it either (7.3).
+1. Did your team make these pictures, and with which tool? May we reuse all of them? **The site can't launch without this answer.** Uploading them to Recraft means promising you have the right to, so confirm reuse rights before uploading (7.3).
 2. Do you have any of them larger than 1024 × 1024?
 3. Is the Emblem with the green ring (version 4) your logo of record, or do you prefer another frame?
 4. Where did the galaxy and temple photos come from?
@@ -958,7 +940,7 @@ Checked against `https://care4mind.org/wp-json/wp/v2/media` on 9 November 2026. 
 
 ## Appendix B. Alt text and captions for the kept pictures
 
-These are drafts, written as assumptions and listed in #25 until the Project owner is named. A caption shows only where the picture stands alone (the hero Plates and the `/credits/` gallery). Stickers are always decorative where they are placed, so their alt text is used only on the credits page.
+These are drafts pending editorial review. A caption shows only where the picture stands alone (the hero Plates and the `/credits/` gallery). Stickers are always decorative where they are placed, so their alt text is used only on the credits page.
 
 | id | alt | caption |
 |---|---|---|
@@ -1004,7 +986,7 @@ From `2023/09/Karma-Yoga.png` (1077 × 742), as shown on the old homepage under 
 | Arrow, Karma → Karmaphala | Phala-Tyaga | brown arrow, purple label |
 | Small curved arrow into Karmaphala, from the top left | Lokasamgraha | red label |
 
-**Text alternative** (for `<desc>`, using only the diagram's words; it ships as a written assumption, listed in #25): "A cycle of action. Karmabija leads, through Manonigraha, to Dharmabaddha Kama (desire); through Buddhi to Nischayam (resolve); through Svadharma to Karma (action); and through Phala-Tyaga to Karmaphala, punya or papa. Lokasamgraha also leads into Karmaphala. Karmaphala and Karmabija are struck through, and Citta-shuddhi leads from Karmaphala back to Karmabija. At the centre: Karmabandha Mochana."
+**Text alternative** (for `<desc>`, using only the diagram's words; draft pending editorial review): "A cycle of action. Karmabija leads, through Manonigraha, to Dharmabaddha Kama (desire); through Buddhi to Nischayam (resolve); through Svadharma to Karma (action); and through Phala-Tyaga to Karmaphala, punya or papa. Lokasamgraha also leads into Karmaphala. Karmaphala and Karmabija are struck through, and Citta-shuddhi leads from Karmaphala back to Karmabija. At the centre: Karmabandha Mochana."
 
 ## Appendix D. Sources
 

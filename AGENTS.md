@@ -17,17 +17,3 @@ Create every git worktree and its checked-out branch directly under `.claude/wor
 git worktree add .claude/worktrees/fix-nav -b fix-nav
 git worktree add .claude/worktrees/ui-reading-paper -b ui/reading-paper
 ```
-
-## Agent skills
-
-### Issue tracker
-
-GitHub Issues in `SiddharthMuramkar/care4mind`, via `gh`. See `docs/agents/issue-tracker.md`.
-
-### Triage labels
-
-Default five: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context: a root GLOSSARY.md, created when first needed, + `docs/adr/`. See `docs/agents/domain.md`.
