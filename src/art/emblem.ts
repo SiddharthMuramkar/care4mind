@@ -36,3 +36,22 @@ export const EMBLEM_MARK = {
   licence: PENDING_LICENCE,
   approved: true,
 } as const satisfies ArtRecord
+
+export const EMBLEM_BRAND = {
+  id: 'emblem-brand',
+  family: 'emblem',
+  src: '/art/emblem/emblem-brand.png',
+  width: 1024,
+  height: 1024,
+  alt: "Care4Mind's emblem: twin coral-rose brain hemispheres cradling a blooming marigold lotus",
+  origin: {
+    kind: 'generated',
+    tool: 'ElevenLabs',
+    model: 'gpt-image-2.6-sunburst',
+    prompt:
+      'Compact bilateral flat geometric brain hemispheres in coral-rose cradling a five-petal marigold lotus on canopy leaves',
+    made: '2026-12-14',
+  },
+  licence: 'Made for Care4Mind',
+  approved: true,
+} as const satisfies ArtRecord

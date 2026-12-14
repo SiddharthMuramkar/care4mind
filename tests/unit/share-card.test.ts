@@ -15,7 +15,7 @@ describe('the picture on a share card', () => {
   it.each(['/', '/proposals/', '/credits/', '/credits/sources/'])(
     '%s carries the Emblem',
     async (pattern) => {
-      expect((await cardPicture(pattern, '')).id).toBe('emblem-ring')
+      expect((await cardPicture(pattern, '')).id).toBe('emblem-brand')
     },
   )
 

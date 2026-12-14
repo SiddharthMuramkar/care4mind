@@ -4,7 +4,6 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import manifest from '@/app/manifest'
-import { LOTUS } from '@/components/lotus'
 import { customProperties, resolveColour } from '@/styles/contrast'
 
 const iconSvg = () => readFileSync('src/app/icon.svg', 'utf8')
@@ -31,35 +30,38 @@ function elements(svg: string, tag: string): Record<string, string>[] {
 }
 
 describe('the tab icon, icon.svg', () => {
-  it('draws the Fleuron’s lotus: its three petals and its dot', () => {
+  it('draws the brain-lotus brand mark: symmetrical hemispheres, blooming lotus and calyx', () => {
     const svg = iconSvg()
-    expect(elements(svg, 'path').map(({ d }) => d)).toEqual([
-      LOTUS.petals.centre,
-      LOTUS.petals.left,
-      LOTUS.petals.right,
+    const tokens = colourTokens()
+    expect(Buffer.byteLength(svg, 'utf8'), 'icon.svg stays under 3 KB').toBeLessThan(3072)
+    expect(elements(svg, 'svg')).toContainEqual(
+      expect.objectContaining({ 'data-brand-mark': 'brain-lotus', viewBox: '0 0 64 64' }),
+    )
+    expect(elements(svg, 'g')).toEqual([
+      expect.objectContaining({ class: 'brain', fill: tokens.get('highlight') }),
+      expect.objectContaining({ class: 'lotus', fill: tokens.get('chrome-accent') }),
+      expect.objectContaining({ class: 'calyx', fill: tokens.get('chrome-ground') }),
     ])
-    expect(elements(svg, 'circle')).toContainEqual(
-      expect.objectContaining({
-        cx: String(LOTUS.dot.cx),
-        cy: String(LOTUS.dot.cy),
-        r: String(LOTUS.dot.r),
-      }),
-    )
+    expect(elements(svg, 'path')).toContainEqual(expect.objectContaining({ class: 'lotus-crown' }))
+    // Symmetrical composition: 2 compound brain hemispheres (5 lobes each) + 5 lotus petals + 2 calyx leaves.
+    expect(elements(svg, 'path')).toHaveLength(9)
   })
 
-  it('is drawn in lines: the petals stroked and unfilled, and no disc behind them', () => {
+  it('leaves its ground transparent, with no opaque backdrop disc or rectangle', () => {
     const svg = iconSvg()
-    expect(elements(svg, 'g')).toContainEqual(
-      expect.objectContaining({ fill: 'none', stroke: colourTokens().get('chrome-ground') }),
-    )
-    expect(elements(svg, 'circle'), 'circles in the icon beside its dot').toHaveLength(1)
+    expect(elements(svg, 'rect'), 'backdrop rectangles in icon.svg').toHaveLength(0)
+    expect(elements(svg, 'circle'), 'backdrop discs in icon.svg').toHaveLength(0)
+    expect(elements(svg, 'ellipse'), 'backdrop ellipses in icon.svg').toHaveLength(0)
   })
 
-  it('turns to marigold and dew cream on a dark tab bar, where canopy strokes would sink', () => {
+  it('turns to coral-rose, marigold and sunlit paddy on a dark tab bar, where light fills would sink', () => {
     const svg = iconSvg()
+    const tokens = colourTokens()
     expect(svg).toContain('prefers-color-scheme: dark')
-    expect(svg).toContain(colourTokens().get('chrome-link'))
-    expect(svg).toContain(colourTokens().get('chrome-ink'))
+    expect(svg).toContain(tokens.get('chrome-lotus'))
+    expect(svg).toContain(tokens.get('chrome-accent'))
+    expect(svg).toContain(tokens.get('chrome-link'))
+    expect(svg).toContain(tokens.get('paddy-sun'))
   })
 
   it('paints only in colour tokens, as an SVG served on its own can’t read var()', () => {

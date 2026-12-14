@@ -228,6 +228,8 @@ export const CONTRAST_PAIRS = [
   { foreground: 'chrome-accent', background: 'chrome-deep', minimum: 4.5 },
   { foreground: 'chrome-deep', background: 'chrome-accent', minimum: 4.5 },
   { foreground: 'chrome-deep', background: 'chrome-link', minimum: 4.5 },
+  { foreground: 'chrome-lotus', background: 'chrome-ground', minimum: 3 },
+  { foreground: 'chrome-lotus', background: 'chrome-deep', minimum: 4.5 },
 
   // Pastel washes (water-mist, lotus-blush, marigold-wash, field-soft)
   ...(['water', 'lotus', 'marigold', 'paddy'] as const).flatMap(

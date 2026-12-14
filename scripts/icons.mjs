@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // @ts-check
-// The home-screen icon, src/app/apple-icon.png: the tab icon, src/app/icon.svg, drawn 144 px
-// across on a 180 px square of the page's ground. iOS shows a transparent pixel as black, so the
-// ground runs to every edge. Run it after changing either; it prints the file it wrote.
+// The home-screen icon, src/app/apple-icon.png: the brain-lotus tab icon, src/app/icon.svg, drawn
+// 148 px across on a 180 px square of the paddy canopy chrome ground. iOS shows a transparent pixel
+// as black, so the ground runs to every edge. Run it after changing either; it prints the file it
+// wrote.
 //
 //   pnpm icons
 //
@@ -17,7 +18,7 @@ const ICON = join(ROOT, 'src/app/icon.svg')
 const OUT = join(ROOT, 'src/app/apple-icon.png')
 /** The square iOS asks for, and how wide the icon is drawn in it. */
 const SIZE = 180
-const DRAWN = 144
+const DRAWN = 148
 
 /** --color-chrome-ground, from the stylesheet that declares every colour. */
 function chromeGround() {
@@ -37,7 +38,7 @@ const icon = `data:image/svg+xml;base64,${readFileSync(ICON).toString('base64')}
 const { chromium } = await import('@playwright/test')
 const browser = await chromium.launch()
 try {
-  // Dark, on the paddy canopy chrome: marigold strokes and dew-cream centre on #1b4d2a.
+  // Dark, on the paddy canopy chrome: coral-rose brain, marigold lotus and sunlit paddy calyx.
   const page = await browser.newPage({
     viewport: { width: SIZE, height: SIZE },
     colorScheme: 'dark',

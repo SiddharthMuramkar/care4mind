@@ -8,6 +8,10 @@
   white-space: nowrap;
 }
 
+.integrated {
+  isolation: isolate;
+}
+
 /*
  * The 4 in an accent ring (Mahalaxmi marigold on canopy chrome, emerald on daylight/paper).
  * The 4 stays inline text, so "Care4Mind" reads as one word: a box of its own makes
@@ -18,6 +22,7 @@
 .four {
   position: relative;
   z-index: 0;
+  display: inline;
   margin-inline: 0.08em;
   /* The ring is 1.48em across: what of it lies past the figure. */
   padding-inline-end: 0.5em;
@@ -49,8 +54,86 @@
   will-change: transform;
 }
 
+:global([data-chrome]) .ring {
+  fill: var(--color-chrome-deep);
+}
+
+/*
+ * Integrated header lockup: the Brain-Lotus emblem sits between Care and Mind, cradling the 4
+ * inside a deep-canopy marigold core. Stays inline so "Care4Mind" remains one unbroken text node;
+ * padding-inline scales with --brain-size so Care and Mind clear the emblem at every breakpoint.
+ */
+.fourIntegrated {
+  position: relative;
+  z-index: 0;
+  display: inline;
+  margin-inline: 0.08em;
+  padding-inline: calc(var(--brain-size, 2.75rem) / 2 - 0.18em);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: max(var(--text-small), 0.72em);
+  font-weight: 600;
+  vertical-align: 0.18em;
+}
+
+/*
+ * Playfair Text's inline box spans +0.8855em ascent to -0.3145em descent (1.2em total), while the
+ * old-style 4 spans +0.421em to -0.114em; its optical centre sits at 61% from the top of the box.
+ */
+.brainMark {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  z-index: -2;
+  width: var(--brain-size, 2.75rem);
+  height: var(--brain-size, 2.75rem);
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  filter: drop-shadow(0 1px 6px var(--color-chrome-shadow));
+}
+
+.coreMedallion {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  z-index: -1;
+  width: calc(var(--brain-size, 2.75rem) * 0.6);
+  height: calc(var(--brain-size, 2.75rem) * 0.6);
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.coreHalo {
+  fill: var(--color-chrome-deep);
+  stroke: none;
+}
+
+.coreRing {
+  fill: var(--color-chrome-deep);
+  stroke: var(--color-accent);
+  stroke-width: 2.1;
+}
+
 @media (forced-colors: active) {
-  .ring {
+  .ring,
+  :global([data-chrome]) .ring {
+    fill: none;
     stroke: currentColor;
+  }
+
+  .coreHalo {
+    fill: Canvas;
+  }
+
+  .coreRing {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+
+  .brainMark {
+    filter: none;
   }
 }

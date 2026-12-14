@@ -67,8 +67,8 @@
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--color-paddy-sun) 42%, var(--color-surface)) 0%,
-    color-mix(in srgb, var(--color-paddy-fresh) 24%, transparent) 54%,
+    color-mix(in srgb, var(--color-chrome-accent) 18%, var(--color-chrome-deep)) 0%,
+    color-mix(in srgb, var(--color-chrome-deep) 45%, transparent) 55%,
     transparent 74%
   );
   pointer-events: none;
@@ -76,8 +76,7 @@
 
 .emblem {
   display: block;
-  border-radius: 9999px;
-  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--color-ink-muted) 45%, transparent);
+  filter: drop-shadow(0 2px 10px var(--color-chrome-shadow));
 }
 
 .motto {
@@ -376,7 +375,7 @@
   }
 
   .emblem {
-    box-shadow: none;
+    filter: none;
   }
 
   .topic::before {

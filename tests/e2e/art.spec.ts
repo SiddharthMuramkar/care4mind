@@ -2130,7 +2130,7 @@ const ringOf = (picture: Locator) => picture.locator('xpath=..')
 
 test.describe('the homepage, section and topic pages as a set', () => {
   const main = (page: Page) => page.getByRole('main')
-  const emblem = 'img[src*="emblem-ring"]'
+  const emblem = 'img[src*="emblem-brand"]'
 
   const SIZES: {
     name: string

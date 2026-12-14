@@ -19,6 +19,7 @@
   --kashi-marigold-light: #ffd86b;
   --kashi-marigold: #f2b82e;
   --kashi-marigold-deep: #875600;
+  --kashi-lotus-glow: #f7839f;
 
   /* Client Varanasi paddy swatch (decorative ribbons, borders, glows ONLY — never put body text on raw #579d45) */
   --kashi-paddy-fresh: #579d45;
@@ -252,6 +253,7 @@
   --color-chrome-muted: var(--kashi-dew);
   --color-chrome-accent: var(--kashi-marigold);
   --color-chrome-link: var(--kashi-marigold-light);
+  --color-chrome-lotus: var(--kashi-lotus-glow);
 
   /* Pastel washes */
   --color-wash-water: var(--kashi-water-mist);

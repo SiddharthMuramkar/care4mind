@@ -53,7 +53,7 @@ export async function cardPicture(pattern: string, slug: string): Promise<ArtRec
     case '/credits/':
     case '/credits/sources/':
     case '/privacy/':
-      return art('emblem-ring')
+      return art('emblem-brand')
     case '/concepts/':
       return artFor({ kind: 'section', key: 'concepts' })
     case '/concepts/map/':

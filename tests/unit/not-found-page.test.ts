@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 import NotFound from '@/app/not-found'
 import type { ArtRecord } from '@/art'
-import { EMBLEM_MARK } from '@/art/emblem'
+import { EMBLEM_BRAND } from '@/art/emblem'
 
 const answer = vi.hoisted(() => ({ picture: undefined as ArtRecord | undefined }))
 
@@ -42,9 +42,9 @@ const drawings = (html: string) => html.match(/<svg[^>]*>/g) ?? []
 
 describe('the 404 page’s picture', () => {
   it('is the decorative Emblem while `artFor` answers with it, and has no ring', async () => {
-    const html = await rendered(EMBLEM_MARK)
+    const html = await rendered(EMBLEM_BRAND)
     expect(pictures(html)).toHaveLength(1)
-    expect(pictures(html)[0]).toContain('emblem-mark')
+    expect(pictures(html)[0]).toContain('emblem-brand')
     expect(pictures(html)[0]).toMatch(/alt=""/)
     expect(pictures(html)[0]).toMatch(/width="200"/)
     expect(pictures(html)[0]).toMatch(/height="200"/)
@@ -65,7 +65,7 @@ describe('the 404 page’s picture', () => {
   })
 
   it('stands above the kicker and the title', async () => {
-    const html = await rendered(EMBLEM_MARK)
+    const html = await rendered(EMBLEM_BRAND)
     expect(html.indexOf('<img')).toBeGreaterThan(-1)
     expect(html.indexOf('<img')).toBeLessThan(html.indexOf('Error 404'))
     expect(html.indexOf('Error 404')).toBeLessThan(html.indexOf('<h1'))

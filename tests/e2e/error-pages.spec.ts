@@ -16,7 +16,7 @@ for (const { kind, name, action } of [
       await expect(emblem).toHaveCount(1)
       await expect(emblem).toBeVisible()
       await expect(emblem).toHaveAttribute('alt', '')
-      await expect(emblem).toHaveAttribute('src', /emblem-mark/)
+      await expect(emblem).toHaveAttribute('src', /emblem-brand/)
       await expect(emblem).not.toHaveAttribute('sizes')
       expect(await emblem.boundingBox()).toMatchObject({ width: 96, height: 96 })
       await expect

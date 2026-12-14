@@ -1,10 +1,11 @@
-import { EMBLEM_MARK, EMBLEM_RING, PENDING_LICENCE } from './emblem'
+import { EMBLEM_BRAND, EMBLEM_MARK, EMBLEM_RING, PENDING_LICENCE } from './emblem'
 import type { ArtRecord } from './types'
 
 /** Every picture on the site. A file under public/art/ never changes in place: a new version gets a new id. */
 export const ART = [
   EMBLEM_RING,
   EMBLEM_MARK,
+  EMBLEM_BRAND,
   {
     id: 'sticker-cosmos',
     family: 'sticker',
