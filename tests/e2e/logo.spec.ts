@@ -129,15 +129,15 @@ async function ring(wordmark: Locator) {
       return [data[at] ?? 0, data[at + 1] ?? 0, data[at + 2] ?? 0]
     }
     // Marigold is #f2b82e in the Kashi paddy canopy chrome; the 4 is cream (#fafdf5).
-    // Anti-aliased edge pixels on smaller phone wordmarks mix toward canopy (#1b4d2a), so shape measurement
-    // includes mixed warm-gold stroke / bright-cream glyph pixels while still asserting true marigold peaks.
+    // Anti-aliased edge pixels mix marigold (#f2b82e, b=46) with canopy (#1b4d2a, b=42), keeping
+    // blue under 65 and excluding Linux FreeType LCD subpixel fringes on adjacent cream letters (b>=80).
     const exactMarigold = (x: number, y: number) => {
       const [r = 0, g = 0, b = 0] = pixel(x, y)
       return Math.abs(r - 242) < 16 && Math.abs(g - 184) < 16 && Math.abs(b - 46) < 16
     }
     const marigold = (x: number, y: number) => {
       const [r = 0, g = 0, b = 0] = pixel(x, y)
-      return r > 150 && g > 130 && r - b > 100
+      return r > 150 && g > 130 && b < 65 && r - b > 100
     }
     const white = (x: number, y: number) => {
       const [r = 0, g = 0, b = 0] = pixel(x, y)

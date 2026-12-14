@@ -15,6 +15,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    agentUpgrade: 'security',
+  },
   // Next generates typedRoutes without trailing slashes despite trailingSlash, so it cannot check slashed paths.
   // Every redirect source joins the Route union, which tsc is unable to reduce any more: some Route
   // ternaries and spread literals fail with TS2590, and those are written another way.
@@ -29,9 +32,9 @@ const nextConfig: NextConfig = {
     formats: ['image/avif', 'image/webp'],
     // Files under /art/ never change in place, so a long cache is safe. Next.js 16's default is 4 hours.
     minimumCacheTTL: 2_678_400, // 31 days
-    // The widths the pictures use, so each is transformed at only a few sizes. 720 is served by the 750 device size.
+    // The widths the pictures use, so each is transformed at only a few sizes. 520 serves the phone hero Medallion at 2×/1.75×; 720 is served by the 750 device size.
     imageSizes: [
-      40, 64, 72, 80, 112, 120, 128, 144, 160, 168, 200, 224, 240, 320, 336, 360, 400, 480,
+      40, 64, 72, 80, 112, 120, 128, 144, 160, 168, 200, 224, 240, 320, 336, 360, 400, 480, 520,
     ],
   },
   async headers() {

@@ -25,13 +25,18 @@ export function lettersInView(row: Locator): Promise<string[]> {
 export async function swipeAcross(page: Page, row: Locator): Promise<string[]> {
   await row.hover()
   const seen = new Set(await lettersInView(row))
-  const at = () => row.evaluate((rail) => rail.scrollLeft)
-  const atEnd = () =>
-    row.evaluate((rail) => rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1)
-  for (let turn = 0; turn < 60 && !(await atEnd()); turn += 1) {
-    const before = await at()
+  const position = () =>
+    row.evaluate((rail) => ({
+      left: rail.scrollLeft,
+      end: rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1,
+    }))
+  for (let turn = 0; turn < 60; turn += 1) {
+    const { left: before, end } = await position()
+    if (end) break
     await page.mouse.wheel(100, 0)
-    await expect.poll(at, 'the wheel scrolls the row').toBeGreaterThan(before)
+    await expect
+      .poll(() => row.evaluate((rail) => rail.scrollLeft), 'the wheel scrolls the row')
+      .toBeGreaterThan(before)
     for (const letter of await lettersInView(row)) seen.add(letter)
   }
   for (const letter of await lettersInView(row)) seen.add(letter)
