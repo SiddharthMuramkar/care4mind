@@ -22,19 +22,14 @@
   position: relative;
 }
 
-/* A 3px Varanasi paddy ribbon along the lower edge, and once the page moves beneath it, a soft shadow. */
+/* A crisp 2px paddy-canopy accent hairline along the lower edge, and once the page moves beneath it, a soft shadow. */
 .header::after {
   content: '';
   position: absolute;
   inset-inline: 0;
   bottom: 0;
-  height: 3px;
-  background: linear-gradient(
-    90deg,
-    var(--color-paddy-fresh),
-    var(--color-paddy-mid),
-    var(--color-paddy-sun)
-  );
+  height: 2px;
+  background: color-mix(in srgb, var(--color-paddy-fresh) 78%, var(--color-chrome-rule));
   pointer-events: none;
 }
 
@@ -66,6 +61,7 @@
   align-items: center;
   gap: 0.25rem;
   height: var(--header-height);
+  padding-bottom: 2px;
   padding-inline: calc(max(0px, (100% - 72rem) / 2) + clamp(0.75rem, 4vw, 3rem));
 }
 
@@ -83,22 +79,27 @@
 }
 
 /*
- * Start here, while its proposal is on: set like the section links, beside the wordmark, where
- * the strip has room for it. That is from 30rem until the sections join the strip at 48rem, and
- * again from 80rem; between, the sections take its room, and the homepage's first button still
- * leads to it. On a phone the Drawer lists it too.
+ * Start here, while its proposal is on: beside the wordmark where the strip has room for it.
+ * That is from 30rem until the sections join the strip at 48rem, and again from 80rem; between,
+ * the sections take its room, and the homepage's first button still leads to it. On a phone the
+ * Drawer lists it too.
  */
 .start {
   display: none;
   flex: none;
   white-space: nowrap;
-  margin-inline: 1.25rem auto;
+  margin-inline: 0.5rem auto;
   color: var(--color-ink-muted);
-  font-size: 1.1875rem;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1;
   text-decoration: none;
+  transition: color var(--duration-quick) var(--ease-out);
 }
 
-.start:hover {
+.start:is(:hover, :focus-visible) {
   color: var(--color-link);
 }
 
@@ -106,17 +107,30 @@
   color: var(--color-ink);
 }
 
-@media (width >= 30rem) and (width < 48rem), (width >= 80rem) {
-  /* The wordmark's width in its stand-in font, so its late face doesn't shift Start here. */
+@media (width >= 30rem) and (width < 48rem) {
+  .strip:has(.start) {
+    padding-inline: 0.75rem;
+  }
+
   .home:has(+ .start) {
-    min-width: 11.25rem;
+    --wordmark-size: 1.375rem;
     margin-inline-end: 0;
   }
 
   .start {
     display: inline-flex;
     align-items: center;
-    min-height: 48px;
+    min-height: 44px;
+  }
+}
+
+@media (width >= 48rem) and (width < 64rem) {
+  .strip {
+    padding-inline: 1.25rem;
+  }
+
+  .home {
+    --wordmark-size: 1.375rem;
   }
 }
 
@@ -128,7 +142,7 @@
   flex: none;
   width: 2.5rem;
   height: 2.5rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   box-shadow:
     0 0 0 1.5px color-mix(in srgb, var(--color-ink-muted) 55%, transparent),
     0 0 14px color-mix(in srgb, var(--color-paddy-sun) 34%, transparent);
@@ -167,7 +181,7 @@
 
 /*
  * On a phone the sections are in the Drawer, so only Search and Log in stand here, side by side.
- * From 48rem the sections come first; Search's glass keeps its own margin from them.
+ * From 48rem the sections come first, separated from the utility cluster.
  */
 .nav {
   display: flex;
@@ -175,61 +189,100 @@
   gap: 0;
 }
 
-/* Search: a reading glass on narrow screens, a labelled field from 64rem. */
+.utilities {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+@media (width >= 48rem) {
+  .nav {
+    gap: 0.75rem;
+  }
+}
+
+/*
+ * Search: a 44px minimum target painting a sleek 34px circle (below 64rem) or labelled capsule
+ * (from 64rem) via ::before, keeping proportions calm beside the 40px emblem and section links.
+ */
 .search {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--color-ink-muted);
   text-decoration: none;
+  transition: color var(--duration-quick) var(--ease-out);
+}
+
+.search::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  z-index: -1;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  pointer-events: none;
+  transition:
+    background-color var(--duration-quick) var(--ease-out),
+    border-color var(--duration-quick) var(--ease-out);
 }
 
 .searchGlyph {
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
 }
 
 .search:is(:hover, :focus-visible) {
   color: var(--color-link);
 }
 
+.search:is(:hover, :focus-visible)::before {
+  border-color: var(--color-chrome-pill-edge);
+  background: var(--color-chrome-pill);
+}
+
+.search:focus-visible {
+  outline-offset: -1px;
+}
+
 .search[aria-current] {
-  color: var(--color-ink);
+  color: var(--color-chrome-link);
 }
 
-.search[aria-current]::after {
-  content: '';
-  position: absolute;
-  left: calc(50% - 3.5px);
-  bottom: -1px;
-  width: 7px;
-  height: 7px;
-  background: var(--color-accent);
-  transform: rotate(45deg);
+.search[aria-current]::before {
+  border-color: var(--color-chrome-accent);
+  background: var(--color-chrome-wash);
 }
 
-/* Log in, in words beside Search at every width, and Log out in its place: text the same size, so swapping doesn't shift the strip. */
+/* Log in beside Search, and Log out in its place: unified sans utility scale, reserving steady width from 24rem. */
 .login {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  min-width: 44px;
+  min-width: 4.5rem;
   min-height: 44px;
-  padding: 0 0.25rem;
+  padding: 0 0.35rem;
   border: none;
   background: none;
   color: var(--color-ink-muted);
-  font: inherit;
-  font-size: var(--text-base);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1;
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
+  transition: color var(--duration-quick) var(--ease-out);
 }
 
 .login:is(:hover, :focus-visible) {
@@ -238,35 +291,61 @@
 
 @container site-header (width < 24rem) {
   .login {
-    font-size: var(--text-small);
+    min-width: 44px;
     padding: 0;
   }
 }
 
 @media (width >= 64rem) {
   .nav {
-    gap: 1.25rem;
+    gap: 1.125rem;
   }
 
   .strip {
     gap: 1.5rem;
   }
 
+  .utilities {
+    gap: 0.5rem;
+    padding-inline-start: 1.125rem;
+  }
+
+  /* A quiet vertical canopy rule setting the utility cluster apart from the four sections. */
+  .utilities::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    height: 18px;
+    border-inline-start: 1px solid var(--color-rule-strong);
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
   .search {
-    gap: 0.55rem;
-    min-width: 0;
-    padding: 0 1rem 0 0.75rem;
-    border: 1px solid color-mix(in srgb, var(--color-control-edge) 72%, transparent);
+    gap: 0.4rem;
+    padding: 0.375rem 0.85rem;
+  }
+
+  .search::before {
+    inset: 5px 0;
+    border-color: var(--color-chrome-pill-edge);
     background: var(--color-chrome-pill);
   }
 
-  .search:is(:hover, :focus-visible) {
+  .search:is(:hover, :focus-visible)::before {
     border-color: var(--color-control-edge);
     background: var(--color-surface);
   }
 
-  .search[aria-current] {
-    border-color: var(--color-accent);
+  .search[aria-current]::before {
+    border-color: var(--color-chrome-accent);
+    background: var(--color-chrome-wash);
+  }
+
+  .searchGlyph {
+    width: 16px;
+    height: 16px;
   }
 
   /* Shown once there is room: undoes sr-only, which sits in a lower cascade layer. */
@@ -277,18 +356,32 @@
     margin: 0;
     overflow: visible;
     clip-path: none;
-    font-size: 1.1875rem;
+    font-family: var(--font-ui);
+    --font-iast: var(--font-text);
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1;
   }
 }
 
 @media (width >= 80rem) {
+  /* The wordmark's width in its stand-in font, so its late face doesn't shift Start here. */
+  .home:has(+ .start) {
+    min-width: 11.25rem;
+    margin-inline-end: 0;
+  }
+
   /* Start here takes the strip's spare width: tighter, or the strip overflows its padding. */
   .strip:has(.start) {
     gap: 1rem;
   }
 
   .start {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     margin-inline-start: 0;
+    font-size: var(--text-base);
   }
 }
 
@@ -321,14 +414,14 @@
   min-height: 48px;
   padding: 0 1rem;
   border: 1px solid var(--color-control-edge);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-surface-raised);
   color: var(--color-drawer-ink);
   font-size: var(--text-body);
   text-decoration: none;
 }
 
-.drawerSearch:hover {
+.drawerSearch:is(:hover, :focus-visible) {
   border-color: var(--color-accent);
 }
 
@@ -369,13 +462,13 @@
     box-shadow: none;
   }
 
-  .search {
+  .search::before {
     background: none;
   }
 
-  .search[aria-current]::after {
-    forced-color-adjust: none;
-    background: CanvasText;
+  .search[aria-current]::before {
+    border: 2px solid CanvasText;
+    background: none;
   }
 }
 

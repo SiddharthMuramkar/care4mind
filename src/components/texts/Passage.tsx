@@ -129,6 +129,7 @@ export function Passage({ passage, unit }: { passage: PassageView; unit: string 
                     transitionTypes={turnForward}
                     data-ink
                   >
+                    <span className={styles.dot} aria-hidden="true" />
                     <span {...(record.lang ? { lang: record.lang } : {})}>{record.title}</span>
                     {record.gloss ? <> · {record.gloss}</> : null}
                   </Link>

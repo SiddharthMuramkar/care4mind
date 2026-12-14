@@ -1,33 +1,35 @@
+/*
+ * A serene editorial Concept card: crisp morning-ivory surface, hairline border, and soft
+ * ambient elevation. The summary row takes spare height so card actions align evenly across a row.
+ */
 .card {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto 1fr auto;
   grid-template-areas:
     'title deva'
     'gloss gloss'
     'meta meta'
     'summary summary'
     'action action';
-  align-items: baseline;
-  gap: 0.5rem 1rem;
-  padding: 2rem;
-  background: var(--color-ground);
+  align-items: start;
+  gap: 0.5rem 0.75rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  background: var(--color-surface-raised);
   color: var(--color-surface-ink);
-  border-radius: 4px;
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-control-edge) 50%, transparent),
-    0 4px 14px -6px var(--color-paper-shadow);
-  transition:
-    transform var(--duration-instant) var(--ease-press),
-    box-shadow var(--duration-instant) var(--ease-press);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
 }
 
 /*
  * A card with its own Plate gives it a row above the title; a bare card keeps no such row. Two
- * classes, so it also outranks the phone's one-column `.card` below.
+ * classes, so it also outranks the phone's one-column bare `.card` below.
  */
 .card.withArt {
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto auto 1fr auto;
   grid-template-areas:
     'art deva'
     'title title'
@@ -48,85 +50,55 @@
   align-self: center;
 }
 
-/* A featured card takes the Folio's Madhubani double frame, diamond corners included. */
+/* A featured card adds a quiet botanical-emerald top accent while keeping the same calm geometry. */
 .featured {
-  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
-  box-shadow:
-    inset 0 0 0 9px var(--color-ground),
-    inset 0 0 0 11px var(--color-accent),
-    inset 0 0 0 14px var(--color-ground),
-    inset 0 0 0 15px color-mix(in srgb, var(--color-control-edge) 55%, transparent),
-    0 12px 28px -12px var(--color-paper-shadow);
-  /* The summary's row takes any spare height, so the links of a row of cards sit level. */
-  grid-template-rows: repeat(3, auto) 1fr auto;
+  border-top: 2px solid var(--color-accent);
 }
 
-.featured.withArt {
-  grid-template-rows: repeat(4, auto) 1fr auto;
-}
-
-/*
- * Three to a row, a bare card has no room for the Devanagari beside the title, so it goes below.
- * Its row keeps one line's height even when a Concept has no Devanagari, so the rows of three cards
- * stay level.
- */
-@media (width >= 64rem) {
-  .featured:not(.withArt) {
-    grid-template-columns: minmax(0, 1fr);
-    --deva-line: calc(var(--text-subsection) * 1.75);
-    grid-template-rows: auto minmax(var(--deva-line), auto) repeat(2, auto) 1fr auto;
-    grid-template-areas:
-      'title'
-      'deva'
-      'gloss'
-      'meta'
-      'summary'
-      'action';
-  }
-}
-
-/* The card lifts under the pointer, as a topic card does, and the press, which comes last, wins. */
-@media (prefers-reduced-motion: no-preference) {
+/* Hover colour and elevation apply only where a pointer can rest, avoiding sticky touch states. */
+@media (hover: hover) {
   .card:has(.action :is(a, button):hover) {
-    transform: translateY(-3px);
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-card-hover);
   }
+}
 
-  .card:not(.featured):has(.action :is(a, button):hover) {
-    box-shadow:
-      0 0 0 1px var(--color-control-edge),
-      0 12px 24px -10px var(--color-paper-shadow);
+/* The card lifts subtly under a pointer and presses into the page when pressed; press comes last. */
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      transform var(--duration-instant) var(--ease-press),
+      box-shadow var(--duration-quick) var(--ease-out),
+      border-color var(--duration-quick) var(--ease-out);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:has(.action :is(a, button):hover) {
+    transform: translateY(-2px);
   }
 
   /*
    * Lifted, the card would rise off a pointer at its bottom edge and drop back under it. So while
-   * it is up the action reaches past that edge, as far as a topic card's link does.
+   * it is up the action reaches past that edge, keeping the pointer anchored without jitter.
    */
   .action :is(a, button):hover::after {
     inset: -6px;
   }
+}
 
+@media (prefers-reduced-motion: no-preference) {
   .card:has(.action :is(a, button):active) {
     transform: translateY(2px);
   }
 }
 
-/* Pressing the card presses it into the page, like type into paper, and this part never moves. */
+/* Pressing the card marks the press into the paper even where motion is reduced. */
 .card:has(.action :is(a, button):active) {
-  box-shadow:
-    0 0 0 1px var(--color-control-edge),
-    inset 0 3px 8px color-mix(in srgb, var(--color-chrome-shadow) 16%, transparent);
+  border-color: var(--color-control-edge);
+  box-shadow: inset 0 2px 6px color-mix(in srgb, var(--color-chrome-shadow) 16%, transparent);
 }
 
-.featured:has(.action :is(a, button):active) {
-  box-shadow:
-    inset 0 0 0 9px var(--color-ground),
-    inset 0 0 0 11px var(--color-accent),
-    inset 0 0 0 14px var(--color-ground),
-    inset 0 0 0 15px color-mix(in srgb, var(--color-control-edge) 55%, transparent),
-    inset 0 3px 8px color-mix(in srgb, var(--color-chrome-shadow) 16%, transparent);
-}
-
-/* The edge and the double frame are drawn in shadows, which forced colours drop. */
 @media (forced-colors: active) {
   .card {
     border: 1px solid CanvasText;
@@ -134,27 +106,31 @@
   }
 }
 
-/* A sub-section's title, a step below the section's heading over the cards, and its Devanagari beside it at the same size. */
+/* A sub-section's title, a step below the section's heading over the cards. */
 .title {
   grid-area: title;
+  align-self: center;
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-subsection);
-  line-height: 1.3;
+  line-height: 1.35;
   font-weight: 500;
 }
 
 .deva {
   grid-area: deva;
+  align-self: center;
   margin: 0;
-  font-size: var(--text-subsection);
+  color: var(--color-surface-muted);
+  font-size: var(--text-body);
 }
 
 .gloss {
   grid-area: gloss;
   margin: 0;
   color: var(--color-surface-muted);
-  font-size: var(--text-large);
+  font-size: var(--text-body);
+  line-height: 1.4;
 }
 
 .meta {
@@ -163,10 +139,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.75rem;
+  gap: 0.45rem 0.7rem;
   margin: 0;
   color: var(--color-surface-muted);
-  font-size: var(--text-base);
+  font-size: var(--text-small);
   font-family: var(--font-ui);
   --font-iast: var(--font-text);
 }
@@ -175,11 +151,13 @@
   grid-area: summary;
   margin: 0;
   max-width: 48ch;
+  font-size: var(--text-base);
+  line-height: 1.6;
 }
 
 .action {
   grid-area: action;
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
 }
 
 .action :is(a, button) {
@@ -187,36 +165,55 @@
   align-items: center;
   min-height: 48px;
   color: var(--color-link);
+  font-size: var(--text-base);
   font-weight: 600;
   text-decoration-line: underline;
   text-underline-offset: 0.18em;
 }
 
-.action :is(a, button):hover {
-  color: var(--color-link-hover);
+@media (hover: hover) {
+  .action :is(a, button):hover {
+    color: var(--color-link-hover);
+  }
 }
 
-/* The action covers the whole card, so the card is one large target (WCAG 2.5.8). */
+/* The action covers the whole card, aligned to its outer border edge (WCAG 2.5.8). */
 .action :is(a, button)::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -1px;
   border-radius: inherit;
+}
+
+/* A data-ink action is itself positioned; keeping inset: 0 matches its own box cleanly. */
+.action :is(a, button)[data-ink]::after {
+  inset: 0;
+}
+
+.featured .action :is(a, button):not([data-ink])::after {
+  inset: -2px -1px -1px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .featured .action :is(a, button):hover::after {
+    inset: -6px;
+  }
 }
 
 .action :is(a, button):focus-visible {
   outline: none;
 }
 
-/* Inside the inner rule, on the card's morning-ivory paper. */
+/* Outer focus ring clear of the card's border and top accent. */
 .action :is(a, button):focus-visible::after {
   outline: 3px solid var(--color-focus);
-  outline-offset: -11px;
+  outline-offset: 2px;
 }
 
 @media (width < 30rem) {
-  .card {
-    grid-template-columns: 1fr;
+  .card:not(.withArt) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr auto;
     grid-template-areas:
       'title'
       'deva'
@@ -224,6 +221,5 @@
       'meta'
       'summary'
       'action';
-    padding: 1.5rem;
   }
 }

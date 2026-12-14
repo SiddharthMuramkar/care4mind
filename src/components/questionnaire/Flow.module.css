@@ -34,8 +34,13 @@
 
 .kicker {
   margin: 0;
-  font-size: 1.0625rem;
-  color: var(--color-surface-muted);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
 }
 
 .stepTitle {
@@ -45,8 +50,8 @@
   font-size: var(--text-section);
   line-height: 1.3;
   text-wrap: balance;
-  /* Clear of the header and the progress strip, with the kicker above it in view. */
-  scroll-margin-top: calc(var(--sticky-top) + 8rem);
+  /* Enough extra room above the heading to keep its kicker clear of the sticky progress strip. */
+  scroll-margin-top: 2rem;
 }
 
 .stepTitle:focus:not(:focus-visible) {
@@ -60,7 +65,7 @@
   padding: 0.95rem 1.25rem;
   border-block: 1px solid var(--color-rule-strong);
   border-inline-start: 3px solid var(--color-accent);
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
   background: var(--color-surface);
   font-style: italic;
   line-height: 1.65;
@@ -74,11 +79,10 @@
   line-height: 1.15;
 }
 
-/* Statements: a margin for their numbers, then each one with its options under it. */
+/* Statements span the full reading column cleanly; each statement sets its number inline with its text. */
 .statements {
   display: grid;
-  gap: 2.5rem;
-  padding-inline-start: 2.5rem;
+  gap: 2.25rem;
 }
 
 .controls {
@@ -110,9 +114,9 @@
   gap: 0.75rem;
   padding: 1.25rem clamp(1rem, 4vw, 1.75rem);
   border: 2px solid var(--color-highlight);
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   background: var(--color-wash-lotus);
-  scroll-margin-top: calc(var(--sticky-top) + 6rem);
+  scroll-margin-top: 0.75rem;
 }
 
 .summary p {
@@ -128,10 +132,11 @@
 }
 
 .summaryList {
+  list-style-type: disc;
   display: grid;
   gap: 0.45rem;
   margin: 0;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: 1.5em;
 }
 
 .summaryList li::marker {
@@ -253,12 +258,10 @@
   margin: 0.75rem 0 0;
   padding: clamp(2rem, 6vw, 3rem) clamp(1.25rem, 5vw, 3rem) clamp(1.5rem, 5vw, 2.5rem);
   background: var(--plate-leaf);
-  border-radius: 4px;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
   text-align: center;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--color-highlight) 55%, transparent),
-    inset 0 0 0 6px var(--plate-leaf),
-    inset 0 0 0 7px color-mix(in srgb, var(--color-accent) 40%, transparent);
 }
 
 .plateLabel {
@@ -268,7 +271,9 @@
   translate: -50% -50%;
   padding: 0 0.85rem;
   background: var(--color-ground);
-  font-size: 1.125rem;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
   font-weight: 600;
   color: var(--color-surface-link);
   white-space: nowrap;

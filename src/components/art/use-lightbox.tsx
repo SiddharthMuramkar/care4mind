@@ -21,8 +21,9 @@ function load() {
 
 /**
  * What a picture's opener needs: `warm` fetches the lightbox's script ahead of a press, `open`
- * shows a picture whole and remembers the control that asked, for focus to go back to, and
- * `lightbox` is the dialog to render beside the opener, nothing until the first press.
+ * shows a picture whole and remembers the control that asked, for focus to go back to, `isOpen`
+ * reports whether the dialog is open, and `lightbox` is the dialog to render beside the opener,
+ * nothing until the first press.
  */
 export function useLightbox() {
   const [Lightbox, setLightbox] = useState<ComponentType<LightboxProps>>()
@@ -31,6 +32,7 @@ export function useLightbox() {
   const opener = useRef<HTMLElement | null>(null)
 
   return {
+    isOpen: open,
     warm: () => {
       load().catch(() => undefined)
     },

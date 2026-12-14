@@ -1,13 +1,13 @@
 /* The Concepts A–Z's entries, set like a dictionary's on the folio's paper: two columns where there is room. */
 
 /*
- * A letter's section: its capital over a rule, then its entries. A letter or entry a link leads
- * to lands clear of the header and the rail's one row under it, at every width.
+ * A letter's section: its capital over a rule, then its entries. Added on top of html's
+ * scroll-padding-top (--sticky-top), so jumps land cleanly just below the sticky rail.
  */
 .section {
   display: grid;
   gap: 1rem;
-  scroll-margin-top: calc(var(--sticky-top) + 3.5rem);
+  scroll-margin-top: 4.25rem;
 }
 
 .section > * {
@@ -59,7 +59,7 @@
   gap: 0.2rem;
   padding: 0.5rem 0 0.9rem;
   break-inside: avoid;
-  scroll-margin-top: calc(var(--sticky-top) + 3.5rem);
+  scroll-margin-top: 4.25rem;
   overflow-wrap: anywhere;
   /*
    * A long list: the browser skips drawing entries far off screen, keeping the space their
@@ -113,6 +113,7 @@
 /* The entry a link leads to stands out for a moment's reading. */
 .entry:target,
 .entry:has(> .anchor:target) {
+  border-radius: var(--radius-sm);
   background: var(--color-highlight-wash-10);
   box-shadow: 0 0 0 0.5rem var(--color-highlight-wash-10);
 }
@@ -127,7 +128,7 @@
 }
 
 .anchor {
-  scroll-margin-top: calc(var(--sticky-top) + 3.5rem);
+  scroll-margin-top: 4.25rem;
 }
 
 .name {

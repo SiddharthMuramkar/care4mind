@@ -259,7 +259,9 @@ test.describe('the double frame', { tag: '@self-width' }, () => {
     expect(box.textFromRight).toBeCloseTo(20, 0)
   })
 
-  test('the hero and the featured cards keep the frame', async ({ page }) => {
+  test('the hero keeps the ceremonial corner frame while featured cards stay minimal', async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await gotoReady(page, '/')
     const hero = page.getByRole('heading', { level: 1 }).locator('..')
@@ -267,7 +269,7 @@ test.describe('the double frame', { tag: '@self-width' }, () => {
     const cards = page.locator('main ul li article[data-paper]')
     expect(await cards.count()).toBeGreaterThan(0)
     for (const card of await cards.all()) {
-      await expect.soft(card.locator('[data-corner]')).toHaveCount(4)
+      await expect.soft(card.locator('[data-corner]')).toHaveCount(0)
     }
   })
 

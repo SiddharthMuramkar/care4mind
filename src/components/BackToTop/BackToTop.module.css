@@ -1,6 +1,6 @@
 /*
- * Back to top: a morning-ivory disc edged in control-edge green, so it stands out over both the
- * daylight field and ivory folios, fixed at the lower right inside the screen's safe area.
+ * Back to top: a sleek morning-ivory pill button edged in control-edge green, so it stands out
+ * over both the daylight field and ivory folios, fixed at the lower right inside the safe area.
  * Hidden, it is out of the tab order and out of the accessibility tree.
  */
 .button {
@@ -14,10 +14,13 @@
   height: 44px;
   padding: 0;
   border: 1px solid var(--color-control-edge);
-  border-radius: 50%;
+  border-radius: var(--radius-pill);
   background: var(--color-surface-raised);
-  color: var(--color-ink);
-  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--color-chrome-shadow) 24%, transparent);
+  color: var(--color-surface-ink);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  box-shadow: var(--shadow-card);
   cursor: pointer;
   visibility: hidden;
   opacity: 0;
@@ -42,14 +45,15 @@
 @media (hover: hover) {
   .button:hover {
     border-color: var(--color-accent);
-    background: var(--color-card);
+    background: var(--color-wash-paddy);
     color: var(--color-accent);
+    box-shadow: var(--shadow-card-hover);
   }
 }
 
-/* The focus ring is drawn inside the disc, on its own ivory ground, so it shows over any paper. */
 .button:focus-visible {
-  outline-offset: -5px;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 /* The only arrow drawn points right: turned, it points up. */
@@ -64,7 +68,11 @@
   .button {
     transition:
       opacity var(--duration-quick) var(--ease-out),
-      visibility var(--duration-quick);
+      visibility var(--duration-quick),
+      background-color var(--duration-quick) var(--ease-out),
+      border-color var(--duration-quick) var(--ease-out),
+      color var(--duration-quick) var(--ease-out),
+      box-shadow var(--duration-quick) var(--ease-out);
   }
 }
 

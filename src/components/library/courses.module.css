@@ -1,7 +1,6 @@
 /*
- * Courses as cards printed on the page: a ruled frame, the provider set over the
- * course's name, its description, and its link, which covers the card. A card lifts under the
- * pointer and presses into the paper as it is followed.
+ * Courses as clean editorial cards on the folio: name, institution and city, optional
+ * description, and a visit link anchored at the foot that covers the card.
  */
 
 .group {
@@ -34,17 +33,14 @@
 
 .card {
   position: relative;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
-  gap: 0.5rem;
-  padding: 1.75rem 1.5rem 1.5rem;
-  background: var(--color-card);
-  border-radius: 4px;
-  /* A printed frame: a hairline, paper, and a second hairline inside it. */
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-control-edge) 75%, transparent),
-    inset 0 0 0 5px var(--color-card),
-    inset 0 0 0 6px color-mix(in srgb, var(--color-control-edge) 45%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.5rem;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
   overflow-wrap: anywhere;
 }
 
@@ -53,22 +49,11 @@
   min-width: 0;
 }
 
-/* A lotus diamond in the frame's top edge, as on the folio. */
-.card::before {
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: calc(50% - 5px);
-  width: 10px;
-  height: 10px;
-  background: var(--color-highlight);
-  box-shadow: 0 0 0 3px var(--color-ground);
-  transform: rotate(45deg);
-}
-
 .provider {
-  font-size: var(--text-base);
-  line-height: 1.35;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  line-height: 1.4;
   color: var(--color-surface-muted);
 }
 
@@ -91,15 +76,18 @@
 }
 
 .description {
+  margin-bottom: 0.35rem;
   font-size: var(--text-body);
   line-height: 1.6;
 }
 
 .visit {
-  margin-top: 0.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid color-mix(in srgb, var(--color-surface-rule) 50%, transparent);
-  font-size: var(--text-base);
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--color-rule);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
 }
 
 /* Its link covers the card, so the whole card is one large target (WCAG 2.5.8). */
@@ -107,7 +95,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: 2px;
+  border-radius: var(--radius-md);
 }
 
 .visit a:focus-visible {
@@ -119,12 +107,11 @@
   outline-offset: 3px;
 }
 
-.card:has(a:hover) {
-  transform: translateY(-3px);
-}
-
-.card:has(a:active) {
-  transform: translateY(1px);
+@media (hover: hover) {
+  .card:has(a:hover) {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-card-hover);
+  }
 }
 
 @media (forced-colors: active) {
@@ -137,10 +124,22 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .card {
-    transition: transform var(--duration-quick) var(--ease-out);
+    transition:
+      transform var(--duration-quick) var(--ease-out),
+      box-shadow var(--duration-quick) var(--ease-out),
+      border-color var(--duration-quick) var(--ease-out);
+  }
+
+  .card:has(a:hover) {
+    transform: translateY(-2px);
+  }
+
+  .visit a:hover::after {
+    inset: -4px;
   }
 
   .card:has(a:active) {
+    transform: translateY(1px);
     transition-duration: var(--duration-instant);
   }
 }

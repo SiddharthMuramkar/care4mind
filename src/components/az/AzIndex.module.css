@@ -46,22 +46,27 @@
 }
 
 .groupLabel {
+  flex-basis: 100%;
   color: var(--color-surface-muted);
   font-family: var(--font-ui);
   --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 /* Wide: each group's label in a margin of its own, its chips wrapping beside it. */
 @media (width >= 48rem) {
   .chipGroup {
     position: relative;
-    padding-inline-start: 5rem;
+    padding-inline-start: 5.5rem;
   }
 
   .groupLabel {
+    flex-basis: auto;
     position: absolute;
     inset-inline-start: 0;
-    top: 0.45rem;
+    top: 0.5rem;
   }
 }
 
@@ -69,24 +74,6 @@
 .chip :lang(sa-Latn),
 .chip :lang(pi-Latn) {
   font-style: italic;
-}
-
-/* The pressed chip's vermilion mark, a lozenge before its name (::before is the ink's). */
-.chip[aria-pressed='true']::after {
-  content: '';
-  order: -1;
-  flex: none;
-  width: 0.4em;
-  height: 0.4em;
-  margin-inline-end: 0.5em;
-  background: var(--color-highlight);
-  transform: rotate(45deg);
-}
-
-@media (forced-colors: active) {
-  .chip[aria-pressed='true']::after {
-    background: HighlightText;
-  }
 }
 
 .tally {
@@ -117,25 +104,26 @@
 .railBand {
   position: sticky;
   top: var(--sticky-top);
-  z-index: 1;
-  margin-inline: -0.5rem;
-  padding: 0.35rem 0.5rem;
+  z-index: var(--layer-sticky);
+  padding: 0.35rem 0.4rem;
   background: var(--color-rail-wash);
   border-block: 3px double var(--color-surface-rule);
+  /* Masks the 1 rem gap between the sticky header and the rail so scrolling entries never peek through. */
+  box-shadow: 0 -1.25rem 0 var(--color-ground);
 }
 
 /* A short list is soon passed, and the band would only cover it: it stays where it stands. */
 .railBand[data-short] {
   position: static;
+  box-shadow: none;
 }
 
 /*
  * While the band sticks, the list passes under it: focus inside the list lands below the band
- * as well as the header (WCAG 2.4.11). On the list's links and buttons rather than in the
- * page's scroll padding, which the stuck band's own letters sit inside.
+ * as well as the header (WCAG 2.4.11). Added on top of html's scroll-padding-top (--sticky-top).
  */
 .railBand:not([data-short]) ~ .list :is(a[href], button) {
-  scroll-margin-top: 4rem;
+  scroll-margin-top: 4.25rem;
 }
 
 .rail {
@@ -154,16 +142,19 @@
   place-items: center;
   min-width: 1.75rem;
   min-height: 2.5rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-display);
-  font-size: 1.1875rem;
+  font-weight: 500;
+  font-size: var(--text-large);
   color: var(--color-surface-ink);
   text-decoration: none;
 }
 
-a.letter:hover {
-  color: var(--color-link);
-  background: var(--color-wash-lotus);
+@media (hover: hover) {
+  a.letter:hover {
+    color: var(--color-link);
+    background: var(--color-wash-lotus);
+  }
 }
 
 a.letter:focus-visible {
@@ -206,6 +197,7 @@ a.letter:focus-visible {
 @media (width < 48rem) {
   .railBand {
     padding-block: 0.125rem;
+    padding-inline: 0;
   }
 
   .rail {
@@ -260,25 +252,29 @@ a.letter:focus-visible {
 /* The search box: a ruled line to write on, as on a library's catalogue slip. */
 .search {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.35rem;
 }
 
 /* Its label stands above the box at every width, not in a margin as a chip group's does. */
 .search .groupLabel {
   position: static;
+  flex-basis: auto;
 }
 
 .searchBox {
+  box-sizing: border-box;
   inline-size: 100%;
   max-inline-size: 32rem;
-  min-block-size: 2.75rem;
-  padding: 0.45rem 0.85rem;
+  min-block-size: 48px;
+  padding: 0.65rem 0.9rem;
   border: 1px solid var(--color-control-edge);
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   background: var(--color-surface-raised);
   color: var(--color-surface-ink);
-  font: inherit;
-  font-size: 1.125rem;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-body);
+  line-height: 1.25;
 }
 
 .searchBox:focus-visible {
@@ -290,6 +286,7 @@ a.letter:focus-visible {
 @media (forced-colors: active) {
   .railBand {
     background: none;
+    box-shadow: none;
   }
 
   a.letter:hover {

@@ -11,7 +11,7 @@
 /* The running head, over a printer's double rule. */
 .head {
   margin: 0;
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.45rem;
   border-bottom: 3px double var(--color-surface-rule);
   font-variant-caps: all-small-caps;
   letter-spacing: 0.14em;
@@ -21,11 +21,15 @@
 
 .group {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.45rem;
 }
 
 .groupTitle {
   margin: 0.75rem 0 0;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
   color: var(--color-surface-muted);
 }
 
@@ -34,19 +38,26 @@
   margin: 0;
   padding: 0;
   display: grid;
+  gap: 0.25rem;
 }
 
+/*
+ * Two-line contents row: the Concept name spans the full column beside its compact numeral so it
+ * reads effortlessly on 1–2 lines, while its dotted leader runs out to the Devanagari beneath.
+ */
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, max-content) minmax(1rem, 1fr) auto;
-  grid-template-areas: 'numeral name leader trailing';
-  /* A name that wraps runs its leader out from its last line, as a book's contents do. */
-  align-items: last baseline;
+  grid-template-columns: 2.75rem minmax(1rem, 1fr) auto;
+  grid-template-areas:
+    'numeral name name'
+    '. leader trailing';
+  align-items: baseline;
+  row-gap: 0.15rem;
   column-gap: 0.5rem;
-  padding: 0.45rem 0.5rem;
-  margin-inline: -0.5rem;
-  border-radius: 4px;
+  padding: 0.5rem 0.6rem;
+  margin-inline: -0.6rem;
+  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--color-highlight) calc(var(--lit, 0) * 9%), transparent);
 }
 
@@ -76,8 +87,9 @@
 .numeral {
   grid-area: numeral;
   font-family: var(--font-deva);
-  font-size: var(--text-large);
-  /* Vermilion on the lit row is under 4.5:1 at this size. */
+  font-size: var(--text-base);
+  line-height: 1.3;
+  /* Surface-link keeps ≥ 4.5:1 on the lit row at this size. */
   color: color-mix(
     in srgb,
     var(--color-surface-link) calc(var(--lit, 0) * 100%),
@@ -87,6 +99,7 @@
 
 .link {
   grid-area: name;
+  min-width: 0;
   color: inherit;
   text-decoration: none;
 }
@@ -99,10 +112,11 @@
 }
 
 .name {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   font-family: var(--font-display);
-  font-size: var(--text-title);
-  line-height: 1.25;
+  font-weight: 500;
+  font-size: var(--text-large);
+  line-height: 1.3;
   color: color-mix(
     in srgb,
     var(--color-surface-link) calc(var(--lit, 0) * 100%),
@@ -113,6 +127,9 @@
 .leader {
   grid-area: leader;
   position: relative;
+  min-width: 1rem;
+  height: 2px;
+  align-self: center;
   border-bottom: 2px dotted var(--color-surface-rule);
 }
 
@@ -121,7 +138,7 @@
   grid-column-end: -1;
 }
 
-/* The leader's ink: vermilion dots over the plain ones, uncovered from the centre outwards. */
+/* The leader's ink: lotus dots over the plain ones, uncovered from the centre outwards. */
 .ink {
   position: absolute;
   inset-inline: 0;
@@ -134,12 +151,13 @@
   grid-area: trailing;
   max-width: 14rem;
   text-align: end;
+  font-size: var(--text-base);
   color: var(--color-surface-muted);
 }
 
 .trailing:lang(sa-Deva) {
   font-family: var(--font-deva);
-  font-size: var(--text-large);
+  font-size: var(--text-base);
 }
 
 /*

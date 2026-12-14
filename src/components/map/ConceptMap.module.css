@@ -29,6 +29,11 @@
   .figure:not(:target) {
     display: none;
   }
+
+  /* Once the plate is open on a phone, hide the opener so it doesn't sit directly above "Back to the list". */
+  .spread:has(.figure:target) .toPlate {
+    display: none;
+  }
 }
 
 .spread {
@@ -38,17 +43,18 @@
 
 /*
  * Wide: the plate stays in view on the left while the filters and the list run beside it. The
- * filters come first in the page's order, so Tab reaches them before the Concepts.
+ * filters come first in the page's order, so Tab reaches them before the Concepts. Giving the
+ * plate generous width at 64 rem prevents harsh label truncation at 1024 px.
  */
 @media (width >= 64rem) {
   .spread {
-    grid-template-columns: minmax(0, 3fr) minmax(19rem, 2fr);
+    grid-template-columns: minmax(0, 1.65fr) minmax(17rem, 1fr);
     grid-template-areas:
       'plate filters'
       'plate list';
     grid-template-rows: auto 1fr;
     align-items: start;
-    gap: 2rem 3.5rem;
+    gap: 1.75rem 2rem;
   }
 
   .spread > :first-child {
@@ -63,6 +69,13 @@
 
   .connections {
     grid-area: list;
+  }
+}
+
+@media (width >= 80rem) {
+  .spread {
+    grid-template-columns: minmax(0, 3fr) minmax(20rem, 2fr);
+    gap: 2rem 3rem;
   }
 }
 
@@ -266,11 +279,11 @@
 }
 
 /*
- * A small plate (a phone, after "See the map"): each name keeps to one line, cut short where it
- * can't fit, so neighbours never overlap. The list below names everything in full, with links
- * of full size to the same pages.
+ * A phone-width plate (after "See the map"): each name keeps to one line, cut short where it
+ * can't fit, so neighbours never overlap. Larger plates (tablet and 1024 px+ desktop) keep
+ * full untruncated labels.
  */
-@container (width < 30rem) {
+@container (width < 26rem) {
   .point {
     min-height: 0;
     font-size: max(var(--text-small), 3.2cqi);
@@ -306,6 +319,9 @@
 
 .legendTitle {
   margin: 0 0 0.35rem;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-weight: 600;
   color: var(--color-surface-muted);
 }
 

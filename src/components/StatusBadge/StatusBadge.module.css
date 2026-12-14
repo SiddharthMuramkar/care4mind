@@ -4,13 +4,15 @@
   gap: 0.45rem;
   width: fit-content;
   margin: 0;
-  padding: 0.2rem 0.8rem;
-  border: 1px solid color-mix(in srgb, var(--status) 48%, var(--color-control-edge));
-  border-radius: 999px;
+  padding: 0.2rem 0.72rem;
+  border: 1px solid color-mix(in srgb, var(--status) 35%, var(--color-rule-strong));
+  border-radius: var(--radius-pill);
   /* Pastel wash tinted by the Questionnaire's status, keeping crisp forest ink >= 4.5:1. */
   background: var(--status-badge);
   color: var(--color-surface-ink);
-  font-size: var(--text-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.35;
   white-space: nowrap;
   font-family: var(--font-ui);
   --font-iast: var(--font-text);
@@ -19,21 +21,21 @@
 .badge::before {
   content: '';
   flex: none;
-  width: 0.45rem;
-  height: 0.45rem;
+  width: 0.44rem;
+  height: 0.44rem;
   border-radius: 50%;
   background: var(--status);
 }
 
 .small {
   gap: 0.35rem;
-  padding: 0.08rem 0.6rem;
+  padding: 0.12rem 0.6rem;
   font-size: var(--text-small);
 }
 
 .small::before {
-  width: 0.4rem;
-  height: 0.4rem;
+  width: 0.38rem;
+  height: 0.38rem;
 }
 
 @media (forced-colors: active) {

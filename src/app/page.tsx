@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { art, heroPlates } from '@/art'
 import { FolkBorder, HeroPlates, MedallionRing, Sticker } from '@/components/art'
 import { ConceptCard } from '@/components/ConceptCard'
+import cta from '@/components/Cta'
 import { Emblem } from '@/components/Emblem'
 import { Fleuron } from '@/components/Fleuron'
 import { Folio } from '@/components/Folio'
@@ -12,11 +13,10 @@ import { PageTurn, turnForward } from '@/components/PageTurn'
 import { Text } from '@/components/prose'
 import { TopicCard } from '@/components/topics'
 import { home, hrefFor, site, topics } from '@/content'
-import { heroLinks } from './hero-links'
 import { cx } from '@/lib/cx'
 import { metadataFor } from '@/lib/metadata'
 
-import cta from '@/components/Cta'
+import { heroLinks } from './hero-links'
 import styles from './page.module.css'
 
 export function generateMetadata(): Promise<Metadata> {
@@ -37,11 +37,14 @@ export default async function HomePage() {
       <main id="main" className={styles.main}>
         <section className={styles.hero} aria-labelledby="home-title">
           <Folio className={styles.heroFolio}>
-            <HeroPlates
-              plates={plates}
-              ring={<MedallionRing size={480} still />}
-              className={styles.heroPlate}
-            />
+            <div className={styles.heroMedia}>
+              <HeroPlates
+                plates={plates}
+                ring={<MedallionRing size={480} still />}
+                className={styles.heroPlate}
+              />
+              <Fleuron draw className={styles.heroFleuron} />
+            </div>
             <p className={styles.motto}>
               <span lang="sa-Deva" className={styles.heroDeva}>
                 {page.shloka.devanagari}
@@ -58,12 +61,7 @@ export default async function HomePage() {
             <p className={styles.ctas}>
               {heroLinks(page.hero, startHereListed).map((link, i) =>
                 i === 0 ? (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={cx(cta.primary, styles.primaryCta)}
-                    data-ink
-                  >
+                  <Link key={link.href} href={link.href} className={cta.primary} data-ink>
                     {link.label}
                   </Link>
                 ) : (
@@ -73,7 +71,6 @@ export default async function HomePage() {
                 ),
               )}
             </p>
-            <Fleuron draw className={styles.heroFleuron} />
             <p className={styles.intro}>
               <Text text={page.intro} />
             </p>
@@ -168,14 +165,12 @@ export default async function HomePage() {
           className={cx(styles.section, styles.howItWorksBand)}
           aria-labelledby="how-it-works-title"
         >
-          <FolkBorder variant="rule-dots" className={styles.waterBorder} />
           <h2 id="how-it-works-title" className={styles.sectionTitle}>
             How it works
           </h2>
           <p className={styles.sectionIntro}>
             <Text text={page.howItWorks} />
           </p>
-          <FolkBorder variant="rule-dots" className={styles.waterBorder} />
         </section>
 
         <OrnamentRule className={styles.rule} />
@@ -203,11 +198,7 @@ export default async function HomePage() {
           </p>
           {closingLink ? (
             <p className={styles.closingCta}>
-              <Link
-                href={closingLink.href}
-                className={cx(cta.primary, styles.closingButton)}
-                data-ink
-              >
+              <Link href={closingLink.href} className={cta.primary} data-ink>
                 {closingLink.label}
               </Link>
             </p>

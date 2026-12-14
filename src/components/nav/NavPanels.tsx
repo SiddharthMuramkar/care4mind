@@ -174,7 +174,7 @@ export function NavPanels({
           className={styles.positioner}
           anchor={anchor}
           align="start"
-          sideOffset={14}
+          sideOffset={21}
           collisionPadding={16}
         >
           <NavigationMenu.Popup

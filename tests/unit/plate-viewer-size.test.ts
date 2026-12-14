@@ -41,7 +41,7 @@ async function viewerChunk(file = 'src/components/art/PlateViewer.tsx') {
 describe('the Plate viewer script', () => {
   it('is at most 3 KB gzipped', { timeout: 60_000 }, async () => {
     const { code } = await viewerChunk()
-    expect(code).toContain('Next painting')
+    expect(code).toContain('Open whole: ')
     expect(gzipSync(code, { level: 9 }).length).toBeLessThanOrEqual(3 * 1024)
   })
 
@@ -62,7 +62,7 @@ describe('the homepage hero script', () => {
 
   it('is at most 3 KB gzipped, the lightbox left out', { timeout: 60_000 }, async () => {
     const { code, dynamicImports } = await viewerChunk(HERO)
-    expect(code).toContain('Next painting')
+    expect(code).toContain('Open whole: ')
     expect(dynamicImports.length).toBeGreaterThan(0)
     expect(gzipSync(code, { level: 9 }).length).toBeLessThanOrEqual(3 * 1024)
   })

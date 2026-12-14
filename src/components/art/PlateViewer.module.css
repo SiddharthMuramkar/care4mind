@@ -1,7 +1,7 @@
 .viewer {
   display: grid;
   justify-items: center;
-  gap: 0.5rem;
+  gap: 0.65rem;
 }
 
 /* The figure's own margin goes, at no weight, so a page's class can always set it: this file
@@ -22,15 +22,42 @@
   aspect-ratio: 1;
 }
 
-/* Each Plate sits in the ring as a Medallion's picture does. */
+/*
+ * Circular clipping viewport beneath the ring: keeps the outer 5% band clear for MedallionRing
+ * while matching the medallion's full bounding box and clipping horizontal slide motion cleanly.
+ */
+.viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: circle(45% at 50% 50%);
+  overflow: hidden;
+  background: var(--color-surface-pale-18);
+}
+
+/* Each Plate fills the circular viewport so gentle horizontal slides never expose an edge seam. */
 .plate {
-  composes: picture from './Medallion.module.css';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   opacity: 0;
+  pointer-events: none;
 }
 
 .current {
   z-index: 1;
   opacity: 1;
+}
+
+.entering {
+  z-index: 2;
+}
+
+.leaving {
+  z-index: 1;
+  opacity: 0;
 }
 
 .medallion > svg {
@@ -52,131 +79,57 @@
   cursor: zoom-in;
 }
 
+.open:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .caption {
-  order: 1;
+  margin: 0;
+  min-height: 1.5em;
   color: var(--color-surface-muted);
   font-size: var(--text-small);
   font-style: italic;
-}
-
-/*
- * Held at the buttons' own height from first paint, so that nothing below it moves. A figcaption
- * has to come last in its figure, so `order` is what stands this row under the caption.
- */
-.controls {
-  order: 2;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.75rem;
-  height: 2.75rem;
-  visibility: hidden;
-}
-
-.ready {
-  visibility: visible;
+  line-height: 1.5;
+  text-align: center;
 }
 
 /* Paper can't press a button. The Plate and its caption print. */
 @media print {
-  .controls,
   .open {
     display: none;
   }
 }
 
-/* A real border, because forced colours drop box-shadows. */
-.button {
-  display: grid;
-  place-items: center;
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  border: 1px solid var(--color-control-edge);
-  border-radius: 50%;
-  background: var(--color-surface-raised);
-  color: var(--color-surface-ink);
-  cursor: pointer;
-}
-
-/* Only where a pointer can rest: a touch screen would hold the hover after a tap. */
-@media (hover: hover) {
-  .button:hover {
-    border-color: var(--color-accent);
-    background: var(--color-wash-paddy);
+@keyframes plate-enter {
+  from {
+    opacity: 0;
+    transform: translateX(12%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
-.button:focus-visible {
-  border-color: var(--color-accent);
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
-}
-
-.button:active {
-  box-shadow: inset 0 2px 4px var(--color-paper-shadow);
-}
-
-@media (forced-colors: active) {
-  .button {
-    border-color: CanvasText;
-    background: Canvas;
-    color: CanvasText;
+@keyframes plate-leave {
+  from {
+    opacity: 1;
+    transform: translateX(0);
   }
-
-  .button:active {
-    box-shadow: none;
+  to {
+    opacity: 0;
+    transform: translateX(-12%);
   }
-}
-
-/* The only arrow drawn points right. */
-.previous .arrow {
-  transform: scaleX(-1);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The Plate leaving stays whole under the one arriving, then goes. */
-  .plate {
-    transition: opacity 0s linear var(--duration-move);
+  .entering {
+    animation: plate-enter 600ms var(--ease-out) both;
   }
 
-  .current {
-    transition: opacity var(--duration-move) var(--ease-out);
-  }
-
-  /*
-   * A file the browser already holds loads before its Plate is first painted, and a transition then
-   * has nothing to start from. Never the first Plate, which is on the page from the start.
-   */
-  @starting-style {
-    .current:not(:first-child) {
-      opacity: 0;
-    }
-  }
-
-  .arrow {
-    transition: transform var(--duration-quick) var(--ease-out);
-  }
-
-  @media (hover: hover) {
-    .button:hover .arrow {
-      transform: translateX(3px);
-    }
-
-    .previous:hover .arrow {
-      transform: translateX(-3px) scaleX(-1);
-    }
-  }
-
-  .button:focus-visible .arrow {
-    transform: translateX(3px);
-  }
-
-  .previous:focus-visible .arrow {
-    transform: translateX(-3px) scaleX(-1);
-  }
-
-  .button:active {
-    transform: translateY(1px);
+  .leaving {
+    animation: plate-leave 600ms var(--ease-out) forwards;
   }
 }
 

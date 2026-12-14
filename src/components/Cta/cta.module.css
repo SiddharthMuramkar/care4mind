@@ -9,11 +9,14 @@
   align-items: center;
   justify-content: center;
   min-height: 48px;
-  padding: 0 1.5rem;
-  border-radius: 4px;
-  font-family: inherit;
-  font-size: 1.1875rem;
+  padding: 0.65rem 1.45rem;
+  border-radius: var(--radius-md);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-base);
   font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -21,15 +24,16 @@
     box-shadow var(--duration-instant) var(--ease-press);
 }
 
-/* On hover and focus a line draws in under the label, by transform. */
+/* On hover and focus a subtle hairline draws under the label, by transform alone. */
 .primary::after,
 .secondary::after {
   content: '';
   position: absolute;
-  inset-inline: 1.5rem;
-  top: calc(50% + 0.72em);
+  inset-inline: 1.45rem;
+  top: calc(50% + 0.68em);
   height: 1px;
   background: currentColor;
+  opacity: 0.72;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform var(--duration-quick) var(--ease-out);
@@ -43,7 +47,7 @@
   border: 1px solid var(--color-accent);
   background: var(--color-accent);
   color: var(--color-accent-ink);
-  box-shadow: 0 3px 0 var(--color-accent-shadow);
+  box-shadow: var(--shadow-card);
 }
 
 @media (hover: hover) {
@@ -55,17 +59,15 @@
 }
 
 .primary:not(:disabled):active {
-  transform: translateY(2px);
-  box-shadow:
-    0 1px 0 var(--color-accent-shadow),
-    inset 0 2px 5px color-mix(in srgb, var(--color-chrome-shadow) 35%, transparent);
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px color-mix(in srgb, var(--color-chrome-shadow) 30%, transparent);
 }
 
 .secondary {
   border: 1px solid var(--color-control-edge);
   background: var(--color-surface-raised);
   color: var(--color-surface-ink);
-  box-shadow: 0 2px 0 color-mix(in srgb, var(--color-control-edge) 28%, transparent);
+  box-shadow: 0 1px 2px var(--color-paper-shadow);
 }
 
 @media (hover: hover) {

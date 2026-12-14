@@ -6,6 +6,7 @@ import { hrefFor } from '@/content'
 import { metadataFor } from '@/lib/metadata'
 
 import reading from '@/styles/reading.module.css'
+import styles from './page.module.css'
 
 const PATH = hrefFor({ page: 'privacy' })
 
@@ -31,7 +32,7 @@ export default function PrivacyPage() {
         <h2 id="privacy-keep-title" className={reading.sectionTitle}>
           What we keep
         </h2>
-        <ul>
+        <ul className={styles.list}>
           <li>Your name and email address, which you give when you sign up.</li>
           <li>
             A user-session, the record that you are logged in, with your connection address and
@@ -58,7 +59,7 @@ export default function PrivacyPage() {
         <h2 id="privacy-who-title" className={reading.sectionTitle}>
           Who helps run the site
         </h2>
-        <ul>
+        <ul className={styles.list}>
           <li>
             Vercel hosts the site, and sees your connection address and browser details when you
             open a page.

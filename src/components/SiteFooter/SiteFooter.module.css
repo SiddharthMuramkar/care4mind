@@ -1,48 +1,35 @@
 /* The colophon: paddy-canopy band with wordmark, full navigation columns, and imprint beneath. */
 .footer {
   position: relative;
-  margin-top: clamp(4rem, 10vw, 7rem);
-  padding: 2.5rem 0 3rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding: 2.25rem 0 3rem;
   background: var(--color-ground);
   color: var(--color-ink);
-  border-top: 1px solid var(--color-line);
-}
-
-.footer::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  top: 0;
-  height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--color-paddy-fresh),
-    var(--color-paddy-mid),
-    var(--color-paddy-sun),
-    var(--color-accent),
-    var(--color-paddy-sun),
-    var(--color-paddy-mid),
-    var(--color-paddy-fresh)
-  );
-  pointer-events: none;
+  border-top: 2px solid color-mix(in srgb, var(--color-paddy-fresh) 78%, var(--color-chrome-rule));
 }
 
 .fleuron {
   display: block;
-  width: 8rem;
-  margin: 0 auto 2.5rem;
+  width: 7.5rem;
+  margin: 0 auto 2rem;
   color: var(--color-accent);
 }
 
 .inner {
   display: grid;
-  gap: 2rem 3rem;
+  gap: 2rem 2.25rem;
   padding-inline: calc(max(0px, (100% - 72rem) / 2) + clamp(1rem, 4vw, 3rem));
 }
 
 @media (width >= 48rem) {
   .inner {
     grid-template-columns: minmax(14rem, 1fr) 3fr;
+  }
+}
+
+@media (width >= 64rem) {
+  .inner {
+    gap: 2rem 3rem;
   }
 }
 
@@ -107,39 +94,41 @@
 
 .groups {
   list-style: none;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  align-items: start;
   margin: 0;
   padding: 0;
 }
 
-/*
- * On a phone the columns stand in a grid's rows, so opening a folded list moves only what is
- * under it. A column holds 'Questionnaires' whole, so phones under about 26rem get one column.
- */
-@media (width < 48rem) {
+@media (width >= 48rem) {
   .groups {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-    column-gap: 2rem;
-    align-items: start;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem 1.5rem;
   }
 }
 
-@media (width >= 48rem) {
+@media (width >= 64rem) {
   .groups {
-    columns: 3 11rem;
     column-gap: 2rem;
-  }
-
-  /* Concepts, the longest, fills the first column; the other sections share the rest. */
-  .group:first-child {
-    break-after: column;
   }
 }
 
 .group {
   position: relative;
-  break-inside: avoid;
-  margin-bottom: 1.25rem;
+}
+
+.proposalsGroup {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+@media (width >= 48rem) {
+  .proposalsGroup {
+    grid-column: 1 / -1;
+    padding-top: 0.75rem;
+  }
 }
 
 /* A column's heading: its section's name, a link where the section has a page of its own. */
@@ -148,8 +137,15 @@
   align-items: center;
   min-height: 44px;
   margin: 0;
+  padding-inline-end: 2.75rem;
   color: var(--color-ink);
   font-size: 1.1875rem;
+}
+
+@media (width >= 48rem) {
+  .heading {
+    padding-inline-end: 0;
+  }
 }
 
 /* A section's name heads its pages; on hover and focus a line draws in under it. */
@@ -236,7 +232,7 @@
   display: none;
 }
 
-.toggle:hover,
+.toggle:is(:hover, :focus-visible),
 .fold[open] > .toggle {
   color: var(--color-ink);
 }
@@ -272,10 +268,10 @@
   }
 }
 
-/* Each topic carries its hue, as a small lozenge before its name: the folio's corner diamond. */
+/* Each topic carries its canopy-safe hue, as a small lozenge before its name: the folio's corner diamond. */
 .topic {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 0.55rem;
 }
 
@@ -285,8 +281,17 @@
   width: 6px;
   height: 6px;
   background: var(--topic);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink-muted) 60%, transparent);
-  transform: translateY(-0.2em) rotate(45deg);
+  transform: rotate(45deg);
+}
+
+@media (width >= 48rem) {
+  .topic {
+    align-items: baseline;
+  }
+
+  .topic::before {
+    transform: translateY(-0.18em) rotate(45deg);
+  }
 }
 
 .proposal {
@@ -299,11 +304,43 @@
 .imprint {
   display: grid;
   justify-items: center;
-  gap: 0.6rem;
-  margin: 2.5rem clamp(1rem, 4vw, 3rem) 0;
+  gap: 1.25rem;
+  margin: 2.25rem calc(max(0px, (100% - 72rem) / 2) + clamp(1rem, 4vw, 3rem)) 0;
   padding-top: 1.75rem;
   border-top: 1px solid var(--color-line);
   text-align: center;
+}
+
+.creditBlock {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.partnerPlaque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-partner-plaque);
+  forced-color-adjust: none;
+}
+
+.partnerLogo {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 100%;
 }
 
 .help,
@@ -313,24 +350,25 @@
   max-width: 52ch;
   color: var(--color-ink-muted);
   font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+/* The help line comes first, in full cream ink, so it reads before the credit. */
+.help {
+  color: var(--color-ink);
+  font-size: var(--text-base);
 }
 
 .credit {
-  font-size: var(--text-body);
-}
-
-/* The help line comes first, in ink, so it reads before the credit. */
-.help {
-  color: var(--color-ink);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 500;
 }
 
 @media (forced-colors: active) {
   .footer {
     border-top: 1px solid CanvasText;
-  }
-
-  .footer::before {
-    display: none;
   }
 
   .emblemHalo::before {
@@ -344,7 +382,10 @@
   .topic::before {
     forced-color-adjust: none;
     background: CanvasText;
-    box-shadow: none;
+  }
+
+  .partnerPlaque {
+    border: 1px solid CanvasText;
   }
 }
 

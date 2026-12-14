@@ -127,6 +127,8 @@
 
   /* Reviewed mixed washes for chrome controls, rails, notes, verses, homepage bands, and cards. */
   --color-chrome-pill: color-mix(in srgb, var(--kashi-canopy-wash) 45%, transparent);
+  --color-chrome-pill-edge: color-mix(in srgb, var(--kashi-dew) 55%, var(--kashi-canopy));
+  --color-partner-plaque: var(--kashi-folio);
   --color-rail-wash: color-mix(in srgb, var(--color-wash-paddy) 65%, var(--color-ground));
   --color-note-wash: color-mix(in srgb, var(--color-wash-lotus) 55%, var(--color-ground));
   --color-why-wash: color-mix(in srgb, var(--color-wash-paddy) 52%, var(--color-ground));
@@ -304,6 +306,19 @@
 
   /* How far text keeps off the screen's sides on a phone, where the paper runs edge to edge. */
   --inset-phone: 1.25rem;
+
+  /* Geometry & ambient elevation tokens shared across cards, controls, panels and folios. */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px var(--color-paper-shadow), 0 4px 12px -4px var(--color-paper-shadow);
+  --shadow-card-hover:
+    0 4px 12px -2px var(--color-paper-shadow), 0 12px 28px -8px var(--color-paper-shadow);
+  --shadow-panel:
+    0 12px 32px -8px var(--color-paper-shadow), 0 2px 8px -2px var(--color-paper-shadow);
+  --shadow-folio:
+    0 16px 40px -20px var(--color-paper-shadow), 0 4px 12px -4px var(--color-paper-shadow);
 
   /* A press: quick enough to feel direct, long enough to be seen. */
   --duration-instant: 140ms;
@@ -514,6 +529,13 @@
     --color-rule-strong: color-mix(in srgb, var(--kashi-dew) 42%, transparent);
     --color-control-edge: var(--kashi-dew);
     --color-line: var(--kashi-canopy-rule);
+    --color-proposal: var(--kashi-canopy-wash);
+    --color-proposal-ink: var(--kashi-dew);
+    --color-topic-self: color-mix(in srgb, var(--kashi-lotus) 25%, var(--kashi-lotus-blush));
+    --color-topic-mind: var(--kashi-sky);
+    --color-topic-practice: var(--kashi-marigold-light);
+    --color-topic-values: var(--kashi-mint);
+    --color-topic-temperament: var(--kashi-lavender);
   }
 
   /*
@@ -715,8 +737,11 @@
     inset-block-start: 1rem;
     z-index: var(--layer-skip-link);
     padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
     background: var(--color-accent);
     color: var(--color-accent-ink);
+    font-family: var(--font-ui);
+    font-size: var(--text-base);
     font-weight: 600;
     transform: translateY(calc(-100% - 2rem));
     transition: transform var(--duration-quick) var(--ease-out);

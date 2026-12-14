@@ -6,14 +6,21 @@
 /*
  * Each column as wide as ArtFigure draws its picture: 150 px on a phone, 180 from 48rem and 240
  * from 64rem, where three columns and their two gaps fill the text's 784 px at most.
+ * Below 48rem, columns centre cleanly with even spacing instead of stretching apart.
  */
 .gallery {
   --thumbnail: 150px;
 
   display: grid;
   grid-template-columns: repeat(auto-fill, var(--thumbnail));
-  justify-content: space-between;
-  gap: 2rem;
+  justify-content: center;
+  gap: 2rem 1.25rem;
+}
+
+@media (width >= 30rem) {
+  .gallery {
+    column-gap: 1.5rem;
+  }
 }
 
 /* Three columns from 768px, though four would fit wider: nine Stickers then stand 3 x 3 and
@@ -24,6 +31,8 @@
 
     /* Columns that give way a little, should a classic scrollbar narrow the page at 768px. */
     grid-template-columns: repeat(3, minmax(0, var(--thumbnail)));
+    justify-content: space-between;
+    column-gap: 2rem;
   }
 }
 
@@ -48,13 +57,6 @@
   }
 }
 
-/* At 360px the text is 320px wide, so two 150px columns keep their room. */
-@media (width < 48rem) {
-  .gallery {
-    column-gap: 1.25rem;
-  }
-}
-
 /* Too narrow for two columns: the one column stands in the middle. */
 /* The gallery's own width: 20rem is its width on a 360 px phone. */
 @container credits-gallery (width < 20rem) {
@@ -71,25 +73,21 @@
   margin: 0;
 }
 
-/* A link at the foot of a page, with room to take a thumb. */
+/* A link at the foot of a page, flush with the column above and tall enough for a thumb. */
 .sources a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 0.75rem;
-  border-radius: 4px;
+  padding: 0;
+  border-radius: var(--radius-sm);
 }
 
-.sources a:hover {
-  background: var(--color-wash-water);
+@media (hover: hover) {
+  .sources a:hover {
+    color: var(--color-link-hover);
+  }
 }
 
 .sources a:active {
   color: var(--color-surface-ink);
-}
-
-@media (forced-colors: active) {
-  .sources a:hover {
-    background: Canvas;
-  }
 }

@@ -40,6 +40,7 @@
   align-items: flex-end;
   justify-content: center;
   gap: 0.5rem 1rem;
+  font-size: var(--text-small);
   line-height: 1.2;
   color: var(--color-surface-muted);
   font-family: var(--font-ui);
@@ -75,12 +76,12 @@
 @media (width >= 64rem) {
   .body {
     grid-template-columns: 10.5rem minmax(0, 1fr);
-    column-gap: clamp(2rem, 4vw, 3.5rem);
+    column-gap: clamp(2.5rem, 4vw, 3.5rem);
   }
 
   .verses {
-    padding-inline-start: calc(0.5 * clamp(2rem, 4vw, 3.5rem));
-    margin-inline-start: calc(-0.5 * clamp(2rem, 4vw, 3.5rem));
+    padding-inline-start: calc(0.5 * clamp(2.5rem, 4vw, 3.5rem));
+    margin-inline-start: calc(-0.5 * clamp(2.5rem, 4vw, 3.5rem));
     border-inline-start: 1px solid var(--color-rule-strong);
   }
 }
