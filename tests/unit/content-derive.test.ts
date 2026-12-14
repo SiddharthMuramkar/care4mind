@@ -380,8 +380,6 @@ describe('site.routes', () => {
         sample: true,
       },
       { path: '/search/', kind: 'search', pattern: '/search/', title: 'Search', sample: true },
-      { path: '/log-in/', kind: 'log-in', pattern: '/log-in/', title: 'Log in', sample: true },
-      { path: '/sign-up/', kind: 'sign-up', pattern: '/sign-up/', title: 'Sign up', sample: true },
       { path: '/privacy/', kind: 'privacy', pattern: '/privacy/', title: 'Privacy', sample: true },
       {
         path: '/proposals/',
@@ -420,8 +418,6 @@ describe('site.routes', () => {
         '/concepts/map/',
         '/proposals/',
         '/questionnaires/work-scale/take/',
-        '/log-in/',
-        '/sign-up/',
         '/privacy/',
       ),
     )
@@ -429,9 +425,7 @@ describe('site.routes', () => {
       without('/questionnaires/work-scale/take/'),
     )
     expect(await paths({ ...ON, conceptMap: false })).toEqual(without('/concepts/map/'))
-    expect(await paths({ ...ON, login: false })).toEqual(
-      without('/log-in/', '/sign-up/', '/privacy/'),
-    )
+    expect(await paths({ ...ON, login: false })).toEqual(without('/privacy/'))
     expect(await paths({ ...ON, startHere: false })).toEqual(without('/start/'))
   })
 

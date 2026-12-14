@@ -25,9 +25,11 @@ describe('the address to return to after getting in', () => {
     ['a dot segment that resolves to two slashes', '/.//evil.example/'],
     ['an up-level segment that resolves to two slashes', '/a/..//evil.example/'],
     ['no leading slash', 'questionnaires/x/take/'],
-    ['the screen it came from', '/log-in/'],
-    ['the other screen', '/sign-up/?next=/x/'],
-    ['the auth route', '/api/auth/sign-out/'],
+    ['the old log-in path', '/log-in/'],
+    ['the old sign-up path', '/sign-up/?next=/x/'],
+    ['the auth sign-in route', '/auth/sign-in/'],
+    ['the auth callback route', '/auth/callback/?code=1'],
+    ['the auth api route', '/api/auth/session/'],
   ])('refuses %s and goes home instead', (_name, value) => {
     expect(safeReturnAddress(value)).toBe('/')
   })

@@ -60,9 +60,8 @@ function onlyIgnore() {
 }
 
 const PORT = port()
-// The login stand-ins' ports, one and two above the site's, so builders' runs side by side don't meet.
+// The WorkOS stand-in's port, one above the site's, so builders' runs side by side don't meet.
 const STAND_IN_PORT = PORT + 1
-const DATABASE_PORT = PORT + 2
 const ONLY = onlyIgnore()
 e2eScope() // read by the specs that loop over routes; checked here so a typo stops the run at once
 
@@ -177,8 +176,8 @@ export default defineConfig({
   ...(!process.env.PLAYWRIGHT_BASE_URL && {
     webServer: [
       {
-        // Postgres, Brevo and Cloudflare's token check, on this machine only (login-stand-ins.mjs).
-        command: `pnpm exec node tests/e2e/login-stand-ins.mjs ${DATABASE_PORT} ${STAND_IN_PORT}`,
+        // Local WorkOS AuthKit wire-protocol stand-in (workos-stand-in.mjs).
+        command: `pnpm exec node tests/e2e/workos-stand-in.mjs ${STAND_IN_PORT} ${PORT}`,
         port: STAND_IN_PORT,
         reuseExistingServer: reuse(),
         timeout: 60_000,
@@ -192,21 +191,14 @@ export default defineConfig({
         reuseExistingServer: reuse(),
         timeout: 120_000,
         env: {
-          BETTER_AUTH_URL: baseURL,
-          // Signs user-sessions in this throwaway database only.
-          BETTER_AUTH_SECRET: 'browser-tests-only-this-signs-nothing-real',
-          DATABASE_URL: `postgres://postgres:postgres@127.0.0.1:${DATABASE_PORT}/postgres`,
-          // Cloudflare's published test secret: it can only pass tokens made with its test site key.
-          TURNSTILE_SECRET_KEY: '1x0000000000000000000000000000000AA',
-          TURNSTILE_VERIFY_URL: `http://127.0.0.1:${STAND_IN_PORT}/turnstile/v0/siteverify`,
-          // Google's token endpoint is faked in this server's own process (google-stand-in.mjs).
-          NODE_OPTIONS: `--import=${fileURLToPath(new URL('tests/e2e/google-stand-in.mjs', import.meta.url))}`,
-          GOOGLE_CLIENT_ID: 'browser-tests-only',
-          GOOGLE_CLIENT_SECRET: 'browser-tests-only',
-          BREVO_API_KEY: 'browser-tests-only',
-          BREVO_API_URL: `http://127.0.0.1:${STAND_IN_PORT}/v3/smtp/email`,
-          LOGIN_EMAIL_FROM: 'login@care4mind.test',
-          LOGIN_ALERT_EMAIL: 'developer@care4mind.test',
+          WORKOS_CLIENT_ID: 'client_e2e_browser_tests_only',
+          WORKOS_API_KEY: 'sk_test_e2e_browser_tests_only',
+          // Encrypts WorkOS session cookies in this throwaway E2E server only.
+          WORKOS_COOKIE_PASSWORD: 'browser-tests-only-workos-cookie-password-32-chars',
+          NEXT_PUBLIC_WORKOS_REDIRECT_URI: `${baseURL}/auth/callback/`,
+          WORKOS_API_HOSTNAME: '127.0.0.1',
+          WORKOS_API_HTTPS: 'false',
+          WORKOS_API_PORT: String(STAND_IN_PORT),
         },
       },
     ],

@@ -35,7 +35,7 @@ describe('login before Start', () => {
       logIn: string
     }>
     expect(isValidElement(gate)).toBe(true)
-    expect(gate.props).toMatchObject({ children: 'the Questionnaire', logIn: '/log-in/' })
+    expect(gate.props).toMatchObject({ children: 'the Questionnaire', logIn: '/auth/sign-in/' })
   })
 })
 
@@ -49,7 +49,7 @@ describe('the Log in link', () => {
   it('is in the header while the switch is on', async () => {
     buildWithLogin(true)
     const { siteNav } = await import('@/components/nav')
-    expect((await siteNav()).login?.href).toBe('/log-in/')
+    expect((await siteNav()).login?.href).toBe('/auth/sign-in/')
   })
 })
 
@@ -69,15 +69,13 @@ describe('the addresses that must not answer while the switch is off', () => {
   // Next and Vercel serve a page's prerendered body at these addresses too, without the page.
   it.each([
     '/privacy/',
-    '/log-in/',
-    '/sign-up/',
+    '/auth/sign-in/',
+    '/auth/sign-up/',
+    '/auth/callback/',
+    '/api/auth/session/',
     '/privacy.rsc',
-    '/log-in.rsc',
-    '/sign-up.rsc',
     '/privacy.segments/_full.segment.rsc',
     '/privacy.segments/privacy/__PAGE__.segment.rsc',
-    '/log-in.segments/_tree.segment.rsc',
-    '/sign-up.segments/sign-up/__PAGE__.segment.rsc',
   ])('sends %s to the 404', async (address) => {
     expect(await goesNowhere(address)).toBe(true)
   })

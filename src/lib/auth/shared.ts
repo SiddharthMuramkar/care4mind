@@ -1,28 +1,25 @@
-/** What the login screens and the auth route both need to agree on: no secrets, safe in a browser bundle. */
+/** What the login shell and auth routes both need to agree on: no secrets, safe in a browser bundle. */
 
-/** The hostnames a bot check token may have been issued for, as Cloudflare's widget lists them. */
-export const BOT_CHECK_HOSTNAMES = ['www.care4mind.xyz', 'care4mind.org', 'www.care4mind.org']
+/** The route that starts a WorkOS AuthKit sign-in (also registered as the Initiate login URI). */
+export const SIGN_IN_PATH = '/auth/sign-in/'
 
-/** The routes every request to must carry a bot check token the server has verified. */
-export const BOT_CHECKED_PATHS: readonly string[] = [
-  '/email-otp/send-verification-otp',
-  '/sign-in/social',
-]
+/** The route that starts a WorkOS AuthKit sign-up directly. */
+export const SIGN_UP_PATH = '/auth/sign-up/'
 
-/** The action the Turnstile widget stamps on a token and the server insists on. */
-export const BOT_CHECK_ACTION = 'login'
+/** The WorkOS AuthKit callback route (must match the Redirect URI registered in WorkOS). */
+export const CALLBACK_PATH = '/auth/callback/'
 
-/** The screen a request to send an emailed code came from, named by the screen itself. */
-export const LOGIN_INTENT_HEADER = 'x-login-intent'
+/** The GET endpoint that asks the server whether the current browser holds a WorkOS user-session. */
+export const SESSION_API_PATH = '/api/auth/session/'
 
-/** Set beside the user-session cookie, which pages can't read, so a page can tell a logged-out browser without a request. */
-export const SESSION_HINT_COOKIE = 'c4m-logged-in'
-
-/** The Privacy page's address, where a Delete my account link lands. */
+/** The Privacy page's address, where account deletion lives. */
 export const PRIVACY_PATH = '/privacy/'
 
-/** On the Privacy page's address, the token an emailed Delete my account link carries. */
-export const DELETE_ACCOUNT_PARAM = 'delete-account'
+/** Set beside the HTTP-only WorkOS session cookie so static pages know a logged-out browser without a request. */
+export const SESSION_HINT_COOKIE = 'c4m-logged-in'
 
-/** The auth route's address, with the trailing slash every address on the site has. */
-export const authAddress = (path: string) => `/api/auth${path}/`
+/** Query parameter set when returning from fresh WorkOS re-authentication to finish deleting an account. */
+export const CONFIRM_DELETE_PARAM = 'confirm-delete'
+
+/** Query parameter set on the Privacy page once an account has been deleted. */
+export const ACCOUNT_DELETED_PARAM = 'account-deleted'

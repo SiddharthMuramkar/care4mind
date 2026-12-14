@@ -2,6 +2,7 @@ import type { APIRequestContext, Page } from '@playwright/test'
 
 import { siteConfig as config } from '@/config/site'
 import { concepts, library, questionnaires, site, topics, works } from '@/content'
+import { SIGN_IN_PATH } from '@/lib/auth/shared'
 
 import { expect, test } from './fixtures'
 import { MISSING, PAGES, ROUTES } from './routes'
@@ -193,14 +194,20 @@ test.describe('the crawl from the homepage', () => {
     }
   })
 
-  test('every internal link answers 200 directly, never leaning on a redirect', () => {
-    const failing = crawled.internal.filter(({ to }) => crawled.answers.get(to)?.status !== 200)
+  test('every internal link answers 200 directly, except the WorkOS sign-in initiation redirect', () => {
+    const failing = crawled.internal.filter(({ to }) => {
+      const answer = crawled.answers.get(to)
+      if (pathOf(to) === SIGN_IN_PATH) {
+        return answer?.status !== 307 || !answer.location?.includes('/user_management/authorize')
+      }
+      return answer?.status !== 200
+    })
     const lines = grouped(failing).map(({ link, on }) => {
       const answer = crawled.answers.get(link.to)
       const redirect = answer?.location ? `, redirecting to ${answer.location}` : ''
       return `<a href="${link.href}"> on ${pagesIn(on)}: ${link.to} answers ${answer?.status}${redirect}`
     })
-    expect(lines, 'internal links that don’t answer 200 directly').toEqual([])
+    expect(lines, 'internal links with unexpected status').toEqual([])
   })
 
   test('every #fragment is an id on the page it leads to', () => {

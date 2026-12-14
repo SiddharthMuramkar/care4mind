@@ -1,3 +1,4 @@
+import { AuthKitProvider } from '@workos-inc/authkit-nextjs/components'
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
@@ -51,16 +52,18 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SiteHeader />
-        {children}
-        <SiteFooter />
-        <BackToTop />
-        <Toaster />
-        <LinkPreviewRoot />
-        <InkSpread />
-        <LotusPointer />
-        <HydrationMarker />
-        <LateFonts faces={[...playfairTextStyles, playfairDisplay, tiroDevanagariSanskrit]} />
+        <AuthKitProvider initialAuth={{ user: null }} onSessionExpired={false}>
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+          <BackToTop />
+          <Toaster />
+          <LinkPreviewRoot />
+          <InkSpread />
+          <LotusPointer />
+          <HydrationMarker />
+          <LateFonts faces={[...playfairTextStyles, playfairDisplay, tiroDevanagariSanskrit]} />
+        </AuthKitProvider>
       </body>
     </html>
   )

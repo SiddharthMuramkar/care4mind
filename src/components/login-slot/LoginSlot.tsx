@@ -1,17 +1,18 @@
 'use client'
 
 import type { Route } from 'next'
-import Link from 'next/link'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { Suspense, useEffect, useState, useSyncExternalStore } from 'react'
 
+import { signOutAction } from '@/lib/auth/actions'
+
 import { useHydrated } from '../browser'
-import { hasSessionHint, isLoggedIn, logOut } from './user-session'
+import { hasSessionHint, isLoggedIn } from './user-session'
 
 const never = () => () => {}
 
-/** The screens that get a user in: Log in from one of them returns nowhere new. */
-const LOGIN_SCREENS = /^\/(?:log-in|sign-up)\//
+/** Auth initiation routes: starting Log in from one of them returns nowhere new. */
+const AUTH_ROUTES = /^\/auth\//
 
 interface LinkProps {
   href: Route
@@ -25,20 +26,22 @@ function LogInLink({ href, className }: LinkProps) {
   const query = useSearchParams().toString()
   // Only once the page is interactive: a static page was built without a real address to return to.
   const here =
-    hydrated && !LOGIN_SCREENS.test(pathname)
+    hydrated && !AUTH_ROUTES.test(pathname)
       ? `?next=${encodeURIComponent(query ? `${pathname}?${query}` : pathname)}`
       : ''
+  // Plain anchor rather than next/link: `/auth/sign-in/` redirects off-site to WorkOS AuthKit,
+  // so it must perform a full document navigation without RSC prefetching.
   return (
-    <Link href={`${href}${here}` as Route} className={className}>
+    <a href={`${href}${here}`} className={className}>
       Log in
-    </Link>
+    </a>
   )
 }
 
 /**
  * Log in beside Search, and Log out in its place once a user is in. It reads only a cookie set
- * beside the user-session, never the server, so the page around it stays static; the server is
- * asked only for a browser that says it is logged in, and the answer corrects the first guess.
+ * beside the WorkOS user-session, never the server, so the page around it stays static; the server
+ * is asked only for a browser that says it is logged in, and the answer corrects the first guess.
  */
 export function LoginSlot({ href, className }: LinkProps) {
   const hinted = useSyncExternalStore(never, hasSessionHint, () => false)
@@ -50,22 +53,20 @@ export function LoginSlot({ href, className }: LinkProps) {
 
   if (verified ?? hinted) {
     return (
-      <button
-        type="button"
-        className={className}
-        onClick={() => void logOut().then(() => window.location.reload())}
-      >
-        Log out
-      </button>
+      <form action={signOutAction} style={{ display: 'contents' }}>
+        <button type="submit" className={className}>
+          Log out
+        </button>
+      </form>
     )
   }
   // The boundary keeps the page static: reading the query is left to the browser.
   return (
     <Suspense
       fallback={
-        <Link href={href} className={className}>
+        <a href={href} className={className}>
           Log in
-        </Link>
+        </a>
       }
     >
       <LogInLink href={href} className={className} />

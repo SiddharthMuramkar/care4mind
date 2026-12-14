@@ -53,7 +53,7 @@ const START_LINK = ROUTES.some(({ path }) => path === hrefFor({ page: 'start' })
 const startShows = (width: number) => (width >= 480 && width < TABLET) || width >= 1280
 
 /** Log in sits beside Search, at every width, while the login switch is on. */
-const LOG_IN_LINK = ROUTES.some(({ path }) => path === hrefFor({ page: 'log-in' }))
+const LOG_IN_LINK = ROUTES.some(({ path }) => path === hrefFor({ page: 'privacy' }))
   ? [/^\s*Log in\s*$/]
   : []
 

@@ -33,15 +33,14 @@ export default function PrivacyPage() {
           What we keep
         </h2>
         <ul className={styles.list}>
-          <li>Your name and email address, which you give when you sign up.</li>
+          <li>Your name and email address, which you give when you sign up through WorkOS.</li>
           <li>
-            A user-session, the record that you are logged in, with your connection address and
-            browser details from when you logged in. It lasts 7 days, renewed whenever you use the
-            site, and ends when you log out.
+            A user-session, the record that you are logged in, managed by WorkOS and kept in an
+            encrypted cookie in your browser until you log out or it expires.
           </li>
-          <li>Your emailed code, in a scrambled form, for the 10 minutes it works.</li>
           <li>
-            A count of recent requests from your connection address, to stop automated sign-ups.
+            Basic sign-in security signals checked by WorkOS Radar (such as connection address and
+            browser details) to stop automated sign-ups and account abuse.
           </li>
         </ul>
         <p>
@@ -50,8 +49,9 @@ export default function PrivacyPage() {
           the page.
         </p>
         <p>
-          Once you log in, your browser holds two cookies: one keeps you logged in and the other
-          tells our pages whether to show Log in or Log out.
+          Once you log in, your browser holds two cookies: an encrypted session cookie that keeps
+          you logged in, and a plain browser hint cookie that tells our pages whether to show Log in
+          or Log out.
         </p>
       </section>
 
@@ -64,12 +64,10 @@ export default function PrivacyPage() {
             Vercel hosts the site, and sees your connection address and browser details when you
             open a page.
           </li>
-          <li>Neon runs the database that holds your account.</li>
           <li>
-            Cloudflare runs the bot check on Sign up and Log in, which reads details of your browser
-            and connection to tell people from bots.
+            WorkOS handles sign-up, log-in, one-time sign-in emails, Google sign-in, your account
+            record, and built-in bot and fraud protection (WorkOS Radar).
           </li>
-          <li>Brevo sends our emails, so your email address and the message pass through it.</li>
         </ul>
       </section>
 
@@ -78,12 +76,13 @@ export default function PrivacyPage() {
           Deleting your account
         </h2>
         <p>
-          You can delete your account at any time. We email you a link to confirm it, so nobody else
-          using your phone or computer can do it for you. Deleting removes your name, your email
-          address and every user-session from our database, and it can’t be undone. If you aren’t
-          logged in, log in first and come back to this page.
+          You can delete your account at any time from this page while you are logged in. If you
+          logged in more than five minutes ago, WorkOS will ask you to log in again to confirm it is
+          really you. Deleting removes your name, your email address and every user-session from
+          WorkOS immediately, and it can’t be undone. If you aren’t logged in, log in first and come
+          back to this page.
         </p>
-        <DeleteAccount logIn={hrefFor({ page: 'log-in' })} />
+        <DeleteAccount />
       </section>
 
       <section className={reading.section} aria-labelledby="privacy-contact-title">
