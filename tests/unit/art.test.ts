@@ -18,7 +18,7 @@ import {
   type PictureId,
   type SectionKey,
 } from '@/art/assign'
-import { EMBLEM_MARK, EMBLEM_RING } from '@/art/emblem'
+import { EMBLEM_BRAND, EMBLEM_MARK, EMBLEM_RING } from '@/art/emblem'
 import { ART } from '@/art/registry'
 import { createArt } from '@/art/resolve'
 import { SLOTS, type SlotId } from '@/art/slots'
@@ -91,6 +91,7 @@ describe('the Emblem records', { timeout: 30_000 }, () => {
   it('are the registry’s own', () => {
     expect(art('emblem-ring')).toBe(EMBLEM_RING)
     expect(art('emblem-mark')).toBe(EMBLEM_MARK)
+    expect(art('emblem-brand')).toBe(EMBLEM_BRAND)
   })
 
   // Error pages are client components, so anything `emblem.ts` brings in reaches the browser.
@@ -130,6 +131,19 @@ describe('the Emblem', () => {
     expect(html).toContain('emblem-mark')
     expect(html).toContain('width="96"')
     expect(html).toContain('height="96"')
+  })
+
+  it('shows the brand Emblem at the size asked for, eagerly when requested', () => {
+    const html = render({ variant: 'brand', size: 44, eager: true })
+    expect(html).toContain('emblem-brand')
+    expect(html).toContain('alt=""')
+    expect(html).toContain('width="44"')
+    expect(html).toContain('height="44"')
+    expect(html).toContain('loading="eager"')
+    expect(html).toMatch(/fetchpriority="low"/i)
+    expect(render({ variant: 'brand', size: 120, decorative: false })).toContain(
+      `alt="${EMBLEM_BRAND.alt.replace("'", '&#x27;')}"`,
+    )
   })
 
   it('leaves its width list to the size, so the page lists two files', () => {
@@ -414,7 +428,7 @@ const SECTION_HEADS: Record<SectionKey, string> = {
   references: 'sticker-book-clasp',
   start: 'sticker-cosmos',
   search: 'sticker-mind-dome',
-  notFound: 'emblem-mark',
+  notFound: 'emblem-brand',
 }
 
 const TOPIC_CARDS: Record<string, string> = {
@@ -679,8 +693,8 @@ describe('shipped', () => {
       .shipped()
       .map(({ id }) => id)
     expect(ids).not.toContain('plate-ahimsa')
-    // 22 kept pictures from the old site + 15 approved Kashi Kshetra generated assets.
-    expect(ids).toHaveLength(37)
+    // 22 kept pictures from the old site + 16 approved generated assets.
+    expect(ids).toHaveLength(38)
   })
 
   it('includes an unapproved picture while the draftArt flag is on', () => {

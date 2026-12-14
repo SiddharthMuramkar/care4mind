@@ -409,7 +409,7 @@ describe('a run that stops', () => {
       'an id with no known first word',
       'ornament-vine',
       () => solid(300, 300),
-      'ornament-vine.png in the generated folder needs a plate-, sticker- or pothi- id.',
+      'ornament-vine.png in the generated folder needs a plate-, sticker-, pothi- or emblem- id.',
     ],
     [
       'a generated picture that is not a .png',

@@ -43,7 +43,7 @@ export const sectionArt: Readonly<Record<SectionKey, SectionPicture>> = {
   references: { art: 'sticker-palm-leaf', interim: 'sticker-book-clasp' },
   start: { art: 'sticker-cosmos' },
   search: { art: 'sticker-mind-dome' },
-  notFound: { art: 'plate-404', interim: 'emblem-mark' },
+  notFound: { art: 'plate-404', interim: 'emblem-brand' },
 }
 
 /** Whether `key` names a section with a picture, such as a Library page's slug. */

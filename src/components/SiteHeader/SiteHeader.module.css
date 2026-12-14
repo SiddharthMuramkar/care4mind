@@ -66,12 +66,11 @@
 }
 
 /*
- * The ring Emblem beside the wordmark, centred vertically in a 48px minimum target.
+ * The integrated Care4Mind lockup (Care [Brain-4] Mind), centred vertically in a 48px minimum target.
  */
 .home {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   min-height: 48px;
   margin-inline-end: auto;
   color: var(--color-ink);
@@ -135,22 +134,8 @@
 }
 
 /*
- * The 40px ring Emblem, framed in a soft sunlit paddy-dew aura so it stands cleanly off the
- * deep canopy green without crowding the strip.
- */
-.emblem {
-  flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-pill);
-  box-shadow:
-    0 0 0 1.5px color-mix(in srgb, var(--color-ink-muted) 55%, transparent),
-    0 0 14px color-mix(in srgb, var(--color-paddy-sun) 34%, transparent);
-}
-
-/*
- * Compact phone proportions so the 40px Emblem, Care4Mind wordmark, Search, Log in, and Menu
- * fit cleanly on a single row at 360px without clipping, and step down once more below 360px.
+ * Compact phone proportions so the integrated lockup, Search, Log in, and Menu fit cleanly on a
+ * single row at 360px without clipping, and step down once more below 360px.
  */
 @container site-header (width < 24rem) {
   .strip {
@@ -159,7 +144,6 @@
 
   .home {
     --wordmark-size: 1.25rem;
-    gap: 0.375rem;
   }
 }
 
@@ -170,12 +154,7 @@
 
   .home {
     --wordmark-size: 1.1875rem;
-    gap: 0.25rem;
-  }
-
-  .emblem {
-    width: 2rem;
-    height: 2rem;
+    --brain-size: 2.25rem;
   }
 }
 
@@ -204,7 +183,7 @@
 
 /*
  * Search: a 44px minimum target painting a sleek 34px circle (below 64rem) or labelled capsule
- * (from 64rem) via ::before, keeping proportions calm beside the 40px emblem and section links.
+ * (from 64rem) via ::before, keeping proportions calm beside the lockup and section links.
  */
 .search {
   position: relative;
@@ -365,9 +344,9 @@
 }
 
 @media (width >= 80rem) {
-  /* The wordmark's width in its stand-in font, so its late face doesn't shift Start here. */
+  /* The integrated lockup's width in its stand-in font, so its late face doesn't shift Start here. */
   .home:has(+ .start) {
-    min-width: 11.25rem;
+    min-width: 10rem;
     margin-inline-end: 0;
   }
 
@@ -456,10 +435,6 @@
     height: 0;
     background: none;
     border-bottom: 1px solid CanvasText;
-  }
-
-  .emblem {
-    box-shadow: none;
   }
 
   .search::before {

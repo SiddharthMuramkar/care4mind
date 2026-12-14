@@ -51,7 +51,7 @@ export async function SiteFooter() {
         <div className={styles.colophon}>
           <div className={styles.signature}>
             <span className={styles.emblemHalo}>
-              <Emblem variant="ring" size={72} className={styles.emblem} />
+              <Emblem variant="brand" size={72} className={styles.emblem} />
             </span>
             <Logo />
             <p lang="sa-Deva" className={styles.motto}>

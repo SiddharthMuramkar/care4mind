@@ -97,7 +97,7 @@ async function headerBesideTheEmblem(page: Page) {
   const emblem = await page
     .getByRole('banner')
     .getByRole('link', { name: 'Care4Mind home', exact: true })
-    .locator('img[src*="emblem-ring"]')
+    .locator('img[src*="emblem-brand"]')
     .boundingBox()
   if (!header || !emblem) throw new Error('the header and its Emblem must be on screen')
   const afterEmblem = emblem.x + emblem.width

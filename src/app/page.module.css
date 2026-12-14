@@ -441,15 +441,13 @@
   display: inline-grid;
   place-items: center;
   justify-self: start;
-  border-radius: 50%;
 }
 
 .emblemImg {
   display: block;
   width: 120px;
   height: 120px;
-  border-radius: 50%;
-  box-shadow: var(--shadow-card);
+  filter: drop-shadow(0 6px 16px var(--color-paper-shadow));
 }
 
 @media (width >= 48rem) {
@@ -560,6 +558,6 @@
   }
 
   .emblemImg {
-    box-shadow: none;
+    filter: none;
   }
 }
