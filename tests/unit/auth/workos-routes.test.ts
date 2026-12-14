@@ -5,7 +5,12 @@ import { GET as sessionGet } from '@/app/api/auth/session/route'
 import { GET as callbackGet } from '@/app/auth/callback/route'
 import { GET as signInGet } from '@/app/auth/sign-in/route'
 import { GET as signUpGet } from '@/app/auth/sign-up/route'
-import { isSecureOrigin, resolveLogoutReturnTo, resolveRedirectUri } from '@/lib/auth/server'
+import {
+  canonicalAuthStartUrl,
+  isSecureOrigin,
+  resolveLogoutReturnTo,
+  resolveRedirectUri,
+} from '@/lib/auth/server'
 import proxy from '@/proxy'
 
 afterEach(() => vi.unstubAllEnvs())
@@ -69,5 +74,47 @@ describe('WorkOS server helpers', () => {
       'https://care4mind.org/',
     )
     expect(resolveLogoutReturnTo(['https://care4mind-preview-123.vercel.app/'])).toBeUndefined()
+  })
+
+  it('bounces unregistered hosts to the callback origin before starting PKCE', async () => {
+    vi.stubEnv('FEATURE_LOGIN', '1')
+    vi.stubEnv('NEXT_PUBLIC_WORKOS_REDIRECT_URI', 'https://www.care4mind.xyz/auth/callback/')
+
+    expect(
+      canonicalAuthStartUrl(
+        'https://www.care4mind.xyz',
+        'https://www.care4mind.xyz/auth/callback/',
+        '/auth/sign-in/',
+        '?next=%2Fstart%2F',
+      ),
+    ).toBeUndefined()
+    expect(
+      canonicalAuthStartUrl(
+        'https://care4mind-preview-123.vercel.app',
+        'https://www.care4mind.xyz/auth/callback/',
+        '/auth/sign-in/',
+        '?next=%2Fstart%2F',
+      ),
+    ).toBe('https://www.care4mind.xyz/auth/sign-in/?next=%2Fstart%2F')
+
+    const signInRes = await signInGet(
+      new NextRequest('https://care4mind-preview-123.vercel.app/auth/sign-in/?next=%2Fstart%2F'),
+    )
+    expect(signInRes.status).toBe(307)
+    expect(signInRes.headers.get('location')).toBe(
+      'https://www.care4mind.xyz/auth/sign-in/?next=%2Fstart%2F',
+    )
+    expect(signInRes.headers.get('cache-control')).toBe('no-store')
+    expect(signInRes.headers.get('set-cookie')).toBeNull()
+
+    const signUpRes = await signUpGet(
+      new NextRequest('https://care4mind-preview-123.vercel.app/auth/sign-up/?next=%2Fstart%2F'),
+    )
+    expect(signUpRes.status).toBe(307)
+    expect(signUpRes.headers.get('location')).toBe(
+      'https://www.care4mind.xyz/auth/sign-up/?next=%2Fstart%2F',
+    )
+    expect(signUpRes.headers.get('cache-control')).toBe('no-store')
+    expect(signUpRes.headers.get('set-cookie')).toBeNull()
   })
 })

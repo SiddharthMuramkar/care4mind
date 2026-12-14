@@ -59,6 +59,28 @@ export function resolveRedirectUri(origin?: string): string | undefined {
   return readConfiguredRedirectUri()
 }
 
+/**
+ * When a sign-in or sign-up request arrives on an unregistered host (such as a Vercel alias or
+ * preview domain) whose resolved WorkOS callback belongs to a different origin, bounce the
+ * browser to that callback origin before starting PKCE so the PKCE verifier cookie is set on
+ * the same host that will handle `/auth/callback/`.
+ */
+export function canonicalAuthStartUrl(
+  origin: string,
+  redirectUri: string | undefined,
+  pathname: string,
+  search: string,
+): string | undefined {
+  if (!redirectUri) return undefined
+  try {
+    const targetOrigin = new URL(redirectUri).origin
+    if (targetOrigin === origin) return undefined
+    return new URL(`${pathname}${search}`, targetOrigin).toString()
+  } catch {
+    return undefined
+  }
+}
+
 function isHttpsOrUnparseable(url: string): boolean {
   try {
     return new URL(url).protocol === 'https:'
