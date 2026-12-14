@@ -57,6 +57,7 @@ export function PlateViewer({
   const [shown, setShown] = useState(0)
   const [leaving, setLeaving] = useState<number | null>(null)
   const [warming, setWarming] = useState<number | null>(null)
+  const [retry, setRetry] = useState(0)
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const [inView, setInView] = useState(true)
@@ -122,7 +123,7 @@ export function PlateViewer({
       clearTimeout(warmId)
       clearTimeout(advanceId)
     }
-  }, [active, shown, count])
+  }, [active, shown, count, retry])
 
   const onScreen = plates[shown]
   if (!onScreen) return null
@@ -178,8 +179,10 @@ export function PlateViewer({
                     ? undefined
                     : () => {
                         loaded.current.delete(index)
+                        const wasPending = pending.current
                         pending.current = false
                         setWarming((current) => (current === index ? null : current))
+                        if (wasPending && index === next) setRetry((n) => n + 1)
                       }
                 }
                 data-hero-plate
