@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { features } from '@/config/features'
-import { hrefFor } from '@/content'
+import { SIGN_IN_PATH } from '@/lib/auth/shared'
 
 import { LoginGate } from './LoginGate'
 
@@ -11,5 +11,5 @@ import { LoginGate } from './LoginGate'
  */
 export function LoginRequired({ children }: { children: ReactNode }) {
   if (!features.login) return children
-  return <LoginGate logIn={hrefFor({ page: 'log-in' })}>{children}</LoginGate>
+  return <LoginGate logIn={SIGN_IN_PATH}>{children}</LoginGate>
 }

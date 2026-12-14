@@ -23,6 +23,6 @@ export function safeReturnAddress(next: string | null | undefined): string {
   }
   // `/.//evil.example/` resolves to `//evil.example/`, which a browser reads as another site.
   if (url.origin !== BASE || url.pathname.startsWith('//')) return HOME
-  if (/^\/(?:log-in|sign-up|api)(?:\/|$)/.test(url.pathname)) return HOME
+  if (/^\/(?:auth|api|log-in|sign-up)(?:\/|$)/.test(url.pathname)) return HOME
   return `${url.pathname}${url.search}${url.hash}`
 }

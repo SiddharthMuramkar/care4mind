@@ -1,6 +1,6 @@
-import { authAddress, SESSION_HINT_COOKIE } from '@/lib/auth/shared'
+import { SESSION_API_PATH, SESSION_HINT_COOKIE } from '@/lib/auth/shared'
 
-/** The auth route's user-session cookie is HTTP-only: this is the hint set beside it. */
+/** The WorkOS user-session cookie is HTTP-only: this is the hint set beside it. */
 export function hasSessionHint(): boolean {
   return document.cookie.split('; ').includes(`${SESSION_HINT_COOKIE}=1`)
 }
@@ -23,23 +23,18 @@ export function isLoggedIn(): Promise<boolean> {
 
 async function askServer(): Promise<boolean> {
   try {
-    const response = await fetch(authAddress('/get-session'))
+    const response = await fetch(SESSION_API_PATH)
     // Only a real answer of no user-session clears the hint: the check failing says nothing.
     if (!response.ok) return false
     const session: unknown = await response.json()
-    const loggedIn = typeof session === 'object' && session !== null && 'user' in session
+    const loggedIn =
+      typeof session === 'object' &&
+      session !== null &&
+      'user' in session &&
+      (session as { user: unknown }).user !== null
     if (!loggedIn) clearSessionHint()
     return loggedIn
   } catch {
     return false
   }
-}
-
-/** End the user-session on the server; the reload that follows shows the logged-out page. */
-export async function logOut(): Promise<void> {
-  await fetch(authAddress('/sign-out'), {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: '{}',
-  })
 }

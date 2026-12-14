@@ -31,6 +31,11 @@ const answer = async (response: Response) => {
 
 describe('asking the server whether a browser is logged in', () => {
   it('clears the hint when the server says there is no user-session', async () => {
+    expect(await answer(Response.json({ user: null }))).toBe(false)
+    expect(cookies).toBe('')
+  })
+
+  it('also clears the hint on a null body', async () => {
     expect(await answer(Response.json(null))).toBe(false)
     expect(cookies).toBe('')
   })

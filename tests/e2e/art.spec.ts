@@ -955,8 +955,6 @@ async function headPicture({ kind, path }: RouteEntry): Promise<ArtRecord | unde
     case 'home':
     case 'questionnaire-flow':
     case 'proposals':
-    case 'log-in':
-    case 'sign-up':
     case 'privacy':
     case 'credits':
     case 'credits-sources':

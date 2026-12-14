@@ -1,6 +1,7 @@
 import type { Route } from 'next'
 
 import { home, hrefFor, library, questionnaires, references, site, topics } from '@/content'
+import { SIGN_IN_PATH } from '@/lib/auth/shared'
 import { count } from '@/lib/text'
 
 import type { Holding, LibraryLink, NavLink, SiteNav } from './types'
@@ -103,7 +104,7 @@ async function build(): Promise<SiteNav> {
     search: link('Search', hrefFor({ page: 'search' })),
     credits: link('Picture credits', hrefFor({ page: 'credits' })),
     ...(has('start') ? { start: link('Start here', hrefFor({ page: 'start' })) } : {}),
-    ...(has('log-in') ? { login: link('Log in', hrefFor({ page: 'log-in' })) } : {}),
+    ...(has('privacy') ? { login: link('Log in', SIGN_IN_PATH as Route) } : {}),
     ...(has('privacy') ? { privacy: link('Privacy', hrefFor({ page: 'privacy' })) } : {}),
     ...(has('proposals') ? { proposals: link('Proposals', hrefFor({ page: 'proposals' })) } : {}),
   }

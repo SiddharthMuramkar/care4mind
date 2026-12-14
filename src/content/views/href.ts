@@ -14,8 +14,6 @@ const FIXED_PAGES = {
   search: '/search/',
   proposals: '/proposals/',
   start: '/start/',
-  'log-in': '/log-in/',
-  'sign-up': '/sign-up/',
   privacy: '/privacy/',
   credits: '/credits/',
   'credits-sources': '/credits/sources/',

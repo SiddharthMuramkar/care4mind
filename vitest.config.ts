@@ -12,6 +12,8 @@ export default defineConfig({
   },
   test: {
     include: ['tests/unit/**/*.test.ts'],
+    // @workos-inc/authkit-nextjs imports extensionless next/* paths from ESM; Vite resolves them.
+    server: { deps: { inline: ['@workos-inc/authkit-nextjs'] } },
     // A record file changes the registry, and vitest on its own never writes it.
     globalSetup: ['./vitest.global-setup.ts'],
     environment: 'node',

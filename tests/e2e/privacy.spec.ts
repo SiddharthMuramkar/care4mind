@@ -1,172 +1,147 @@
 import type { Page } from '@playwright/test'
 
 import { hrefFor } from '@/content'
+import { PRIVACY_PATH, SESSION_API_PATH } from '@/lib/auth/shared'
 
 import { expectNoAxeViolations } from './axe'
 import { expect, gotoReady, test } from './fixtures'
 import { tabTo } from './focus-ring'
-import { freshEmail, inbox, signUpInBrowser } from './login'
+import { freshEmail, signInInBrowser, workosStandInState } from './login'
 import { ROUTES } from './routes'
 
-// The Privacy page and Delete my account, as a user meets them in a browser. The server's rules
-// are tested request by request in tests/unit/auth/delete-account.test.ts.
+// The Privacy page and direct WorkOS account deletion, as a user meets them in a browser.
 
 const LOGIN_ON = ROUTES.some(({ path }) => path === hrefFor({ page: 'privacy' }))
-const PRIVACY = '/privacy/'
 
 test.skip(!LOGIN_ON, 'the login switch is off in this build')
-test.skip(Boolean(process.env.PLAYWRIGHT_BASE_URL), 'a deployed site has no local stand-ins')
+test.skip(Boolean(process.env.PLAYWRIGHT_BASE_URL), 'a deployed site has no local stand-in')
 
 const header = (page: Page) => page.getByRole('banner')
 const askButton = (page: Page) =>
   page.getByRole('button', { name: 'Delete my account', exact: true })
 const confirmButton = (page: Page) => page.getByRole('button', { name: 'Yes, delete my account' })
-const linkSent = (page: Page) => page.getByRole('status').filter({ hasText: /emailed you a link/ })
+const cancelButton = (page: Page) => page.getByRole('button', { name: 'Cancel' })
 
 async function userSession(page: Page) {
-  const response = await page.request.get('/api/auth/get-session/')
-  return (await response.json()) as { user: { email: string } } | null
-}
-
-/** The Delete my account link in the newest email to this address, as a path on this server. */
-async function deleteLink(email: string): Promise<string> {
-  await expect
-    .poll(async () => (await inbox(email)).at(-1)?.subject, { message: `an email to ${email}` })
-    .toMatch(/delete/i)
-  const link = (await inbox(email)).at(-1)?.text.match(/https?:\/\/\S+/)?.[0]
-  if (!link) throw new Error(`The email to ${email} held no link.`)
-  const { pathname, search } = new URL(link)
-  return `${pathname}${search}`
+  const response = await page.request.get(SESSION_API_PATH)
+  return (await response.json()) as { user: { id: string; email: string } | null }
 }
 
 test.describe('the Privacy page', { tag: '@one-width' }, () => {
   test('is linked from the footer', async ({ page }) => {
     await gotoReady(page, '/')
     await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy' }).click()
-    await expect(page).toHaveURL(PRIVACY)
+    await expect(page).toHaveURL(PRIVACY_PATH)
     await expect(page.getByRole('heading', { name: 'Privacy', level: 1 })).toBeVisible()
   })
 
-  test('says what the site keeps, and marks the contact address it still needs', async ({
+  test('names Vercel and WorkOS (not removed providers) and marks the placeholder contact', async ({
     page,
   }) => {
-    await gotoReady(page, PRIVACY)
-    await expect(page.getByRole('heading', { name: 'What we keep' })).toBeVisible()
+    await gotoReady(page, PRIVACY_PATH)
+    const body = await page.getByRole('main').innerText()
+    expect(body).toContain('Vercel')
+    expect(body).toContain('WorkOS')
+    expect(body).not.toContain('Neon')
+    expect(body).not.toContain('Cloudflare')
+    expect(body).not.toContain('Brevo')
     await expect(page.getByText('[CONTACT ADDRESS TO BE ADDED]')).toBeVisible()
   })
 
   test('offers Delete my account to nobody who isn’t logged in', async ({ page }) => {
-    await gotoReady(page, PRIVACY)
+    await gotoReady(page, PRIVACY_PATH)
     await expect(askButton(page)).toHaveCount(0)
   })
 })
 
 test.describe('Delete my account', { tag: '@one-width' }, () => {
-  test('is confirmed by the emailed link, and removes the account', async ({ page }, info) => {
+  test('confirms, deletes the WorkOS user, and ends the session', async ({ page }, info) => {
     const email = freshEmail(info)
-    await signUpInBrowser(page, email)
-    await gotoReady(page, PRIVACY)
+    await signInInBrowser(page, email, { next: PRIVACY_PATH })
+    await expect(page).toHaveURL(PRIVACY_PATH)
+
+    const before = await userSession(page)
+    expect(before.user?.email).toBe(email)
+    const userId = before.user?.id ?? ''
 
     await askButton(page).click()
-    await expect(linkSent(page)).toBeVisible()
+    await expect(confirmButton(page)).toBeVisible()
+    await cancelButton(page).click()
+    await expect(askButton(page)).toBeVisible()
+    expect((await userSession(page)).user?.id, 'cancelling deletes nothing').toBe(userId)
 
-    await gotoReady(page, await deleteLink(email))
-    expect((await userSession(page))?.user.email, 'opening the link deletes nothing').toBe(email)
+    await askButton(page).click()
+    await confirmButton(page).click()
 
+    await expect(page.getByText('Your account has been deleted.')).toBeVisible()
+    await expect(page).toHaveURL(`${PRIVACY_PATH}?account-deleted=1`)
+    await expect(header(page).getByRole('link', { name: 'Log in' })).toBeVisible()
+    expect((await userSession(page)).user).toBeNull()
+    expect((await workosStandInState()).deletedUsers).toContain(userId)
+  })
+
+  test('asks WorkOS for fresh re-authentication when login is older than 5 minutes', async ({
+    page,
+  }, info) => {
+    const email = freshEmail(info)
+    // Simulate a session authenticated 10 minutes ago (past the 300s checkRecentAuth window).
+    await signInInBrowser(page, email, { next: PRIVACY_PATH, authTimeOffsetSeconds: -600 })
+    const userId = (await userSession(page)).user?.id ?? ''
+
+    await askButton(page).click()
+    await confirmButton(page).click()
+
+    // Re-auth redirect completes via WorkOS stand-in with max_age=300 and returns to ?confirm-delete=1.
+    await expect(page).toHaveURL(`${PRIVACY_PATH}?confirm-delete=1`)
+    await expect(confirmButton(page)).toBeVisible()
+    const stateAfterReauth = await workosStandInState()
+    expect(
+      stateAfterReauth.authorizeRequests.some(
+        (req) => req.loginHint === email && req.maxAge === '300',
+      ),
+    ).toBe(true)
+    expect(stateAfterReauth.deletedUsers).not.toContain(userId)
+
+    // With fresh auth_time, confirming now deletes the account.
     await confirmButton(page).click()
     await expect(page.getByText('Your account has been deleted.')).toBeVisible()
-    await expect(page).toHaveURL(`${PRIVACY}?account-deleted=1`)
-    await expect(header(page).getByRole('link', { name: 'Log in' })).toBeVisible()
-    expect(await userSession(page)).toBeNull()
+    await expect(page).toHaveURL(`${PRIVACY_PATH}?account-deleted=1`)
+    expect((await workosStandInState()).deletedUsers).toContain(userId)
   })
 
   test('works with only a keyboard', async ({ page }, info) => {
     const email = freshEmail(info)
-    await signUpInBrowser(page, email)
-    await gotoReady(page, PRIVACY)
+    await signInInBrowser(page, email, { next: PRIVACY_PATH })
 
     await tabTo(page, askButton(page))
     await page.keyboard.press('Enter')
-    await expect(linkSent(page), 'focus follows the press').toBeFocused()
+    await expect(
+      page.getByText('Press this to delete your account now. It can’t be undone.'),
+    ).toBeFocused()
 
-    await gotoReady(page, await deleteLink(email))
     await tabTo(page, confirmButton(page))
     await page.keyboard.press('Enter')
+
     const deleted = page.getByText('Your account has been deleted.')
     await expect(deleted, 'focus lands on the confirmation').toBeFocused()
     await expect(deleted, 'and it is on screen').toBeInViewport()
   })
 
   test('passes axe at every step', async ({ page }, info) => {
+    await gotoReady(page, PRIVACY_PATH)
+    await expectNoAxeViolations(page, 'logged-out Privacy page')
+
     const email = freshEmail(info)
-    await signUpInBrowser(page, email)
-    await gotoReady(page, PRIVACY)
+    await signInInBrowser(page, email, { next: PRIVACY_PATH })
     await expect(askButton(page)).toBeVisible()
-    await expectNoAxeViolations(page)
+    await expectNoAxeViolations(page, 'logged-in Privacy page')
 
     await askButton(page).click()
-    await expect(linkSent(page)).toBeVisible()
-    await expectNoAxeViolations(page)
-
-    await gotoReady(page, await deleteLink(email))
     await expect(confirmButton(page)).toBeVisible()
-    await expectNoAxeViolations(page)
-  })
-
-  test('in a browser that isn’t logged in, asks to log in and keeps the link', async ({
-    page,
-  }, info) => {
-    const email = freshEmail(info)
-    await signUpInBrowser(page, email)
-    await gotoReady(page, PRIVACY)
-    await askButton(page).click()
-    await expect(linkSent(page)).toBeVisible()
-    const link = await deleteLink(email)
-    await page.context().clearCookies()
-
-    await gotoReady(page, link)
-    await expect(confirmButton(page)).toHaveCount(0)
-    await expect(page.getByText(/only works in a browser where you’re logged in/)).toBeVisible()
-    await expectNoAxeViolations(page)
-
-    await page.getByRole('main').getByRole('link', { name: 'Log in' }).click()
-    await expect(page).toHaveURL(`/log-in/?next=${encodeURIComponent(link)}`)
-  })
-
-  test('says why when an account has asked for too many links', async ({ page }, info) => {
-    const email = freshEmail(info)
-    await signUpInBrowser(page, email)
-    await gotoReady(page, PRIVACY)
-    await page.route('**/api/auth/delete-user/', (route) =>
-      route.fulfill({ status: 429, json: { code: 'DELETE_LINK_LIMIT' } }),
-    )
-
-    await askButton(page).click()
-
-    await expect(page.getByRole('main').getByRole('alert')).toHaveText(/wait an hour/)
-    await expect(askButton(page), 'the button stays').toBeVisible()
-  })
-
-  test('moves a keyboard user to the message when the link is no good', async ({ page }, info) => {
-    const email = freshEmail(info)
-    await signUpInBrowser(page, email)
-    await gotoReady(page, `${PRIVACY}?delete-account=not-a-real-token`)
-
-    await tabTo(page, confirmButton(page))
-    await page.keyboard.press('Enter')
-
-    await expect(page.getByRole('alert').filter({ hasText: /run out/ })).toBeFocused()
-  })
-
-  test('says so when the link is no good, and offers a new one', async ({ page }, info) => {
-    const email = freshEmail(info)
-    await signUpInBrowser(page, email)
-    await gotoReady(page, `${PRIVACY}?delete-account=not-a-real-token`)
+    await expectNoAxeViolations(page, 'Delete my account confirmation step')
 
     await confirmButton(page).click()
-
-    await expect(page.getByRole('alert').filter({ hasText: /run out/ })).toBeVisible()
-    await expect(askButton(page)).toBeVisible()
-    expect((await userSession(page))?.user.email).toBe(email)
+    await expect(page.getByText('Your account has been deleted.')).toBeVisible()
+    await expectNoAxeViolations(page, 'Account deleted confirmation')
   })
 })

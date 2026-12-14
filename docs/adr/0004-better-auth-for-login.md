@@ -1,5 +1,6 @@
 ---
-status: accepted
+status: superseded
+superseded-by: 0007-workos-authkit-for-login
 ---
 
 # Run login inside the site with Better Auth
