@@ -1,7 +1,7 @@
 import type { Locator, Page } from '@playwright/test'
 
 import { expectNoAxeViolations } from './axe'
-import { expect, gotoReady, test } from './fixtures'
+import { expect, gotoReady, scrollsSideways, test } from './fixtures'
 import { hrefFor } from '@/content'
 
 import { ROUTES } from './routes'
@@ -333,7 +333,7 @@ test.describe('without JavaScript', () => {
   }) => {
     await page.goto('/concepts/vikshepa/')
     const footer = page.getByRole('contentinfo')
-    const emblem = footer.locator('img')
+    const emblem = footer.locator('img[src*="emblem-ring"]')
     await expect(emblem).toHaveCount(1)
     await emblem.scrollIntoViewIfNeeded()
     await expect(emblem).toHaveAttribute('alt', '')
@@ -375,7 +375,9 @@ test.describe('without JavaScript', () => {
       try {
         const page = await raised.newPage({ baseURL, viewport: { width: 360, height: 800 } })
         await page.goto('/search/')
-        expect(await page.getByRole('contentinfo').locator('img').boundingBox()).toMatchObject({
+        expect(
+          await page.getByRole('contentinfo').locator('img[src*="emblem-ring"]').boundingBox(),
+        ).toMatchObject({
           width: 72,
           height: 72,
         })
@@ -384,6 +386,27 @@ test.describe('without JavaScript', () => {
       }
     },
   )
+
+  test('the footer shows the IIT Bombay-SJMSOM and HUA partner logos cleanly beside the credit', async ({
+    page,
+  }) => {
+    await page.goto('/concepts/vikshepa/')
+    const footer = page.getByRole('contentinfo')
+    const iitb = footer.locator('img[src*="iitb-sjmsom"]')
+    const hua = footer.locator('img[src*="hua.svg"]')
+    await expect(iitb).toHaveCount(1)
+    await expect(hua).toHaveCount(1)
+    await iitb.scrollIntoViewIfNeeded()
+    for (const logo of [iitb, hua]) {
+      await expect(logo).toBeVisible()
+      await expect(logo).toHaveAttribute('alt', '')
+      await expect(logo).not.toHaveAttribute('sizes')
+      await expect
+        .poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+        .toBeGreaterThan(0)
+    }
+    expect(await scrollsSideways(page)).toEqual([])
+  })
 })
 
 test.describe('the section you are in', () => {

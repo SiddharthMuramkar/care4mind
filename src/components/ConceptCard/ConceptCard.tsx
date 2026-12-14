@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 
 import { ownArt } from '@/art'
 import { Medallion } from '@/components/art'
-import { FrameCorners } from '@/components/Folio'
 import { TitleMorph } from '@/components/PageTurn'
 import { TopicChip } from '@/components/TopicChip'
 import type { ConceptCard as Card } from '@/content'
@@ -20,7 +19,7 @@ interface Props {
   /** The card's one action: a link or button, stretched to cover the whole card. */
   action: ReactNode
   className?: string
-  /** A featured card takes the printer's double frame; the rest keep a single thin rule. */
+  /** A featured card takes a refined top accent and generous padding; the rest keep a single crisp hairline. */
   featured?: boolean
   /** The width of the Concept's Medallion, where it has its own Plate. */
   pictureSize?: 64 | 72
@@ -45,7 +44,6 @@ export function ConceptCard({
       data-paper
       data-plate={picture ? '' : undefined}
     >
-      {featured ? <FrameCorners /> : null}
       {picture ? <Medallion art={picture} size={pictureSize} className={styles.art} /> : null}
       <TitleMorph kind="concept" slug={concept.slug}>
         <h3 className={styles.title}>

@@ -43,11 +43,13 @@ export async function SiteHeader() {
         ) : null}
         <nav aria-label="Main" className={styles.nav}>
           <SectionNav nav={nav} mapNote={mapNote} />
-          <SearchTrigger placement="header" className={styles.search}>
-            <SearchGlyph className={styles.searchGlyph} />
-            <span className={cx('sr-only', styles.searchLabel)}>Search</span>
-          </SearchTrigger>
-          {nav.login ? <LoginSlot href={nav.login.href} className={styles.login} /> : null}
+          <div className={styles.utilities}>
+            <SearchTrigger placement="header" className={styles.search}>
+              <SearchGlyph className={styles.searchGlyph} />
+              <span className={cx('sr-only', styles.searchLabel)}>Search</span>
+            </SearchTrigger>
+            {nav.login ? <LoginSlot href={nav.login.href} className={styles.login} /> : null}
+          </div>
         </nav>
         <MenuButton
           nav={nav}

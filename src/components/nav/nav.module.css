@@ -32,6 +32,7 @@
 
 .link {
   position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -141,6 +142,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .toggle {
+    transition: color var(--duration-quick) var(--ease-out);
+  }
+
   .chevron {
     transition: transform var(--duration-panel) var(--ease-out);
   }

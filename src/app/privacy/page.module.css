@@ -1,0 +1,11 @@
+.list {
+  list-style-type: disc;
+  margin: 0;
+  padding-inline-start: 1.5em;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.list li::marker {
+  color: var(--color-highlight);
+}

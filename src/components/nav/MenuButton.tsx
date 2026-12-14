@@ -117,8 +117,10 @@ export function MenuButton({ nav, search, login, mapNote, help }: Props) {
           if (event.key === ' ') press(event)
         }}
       >
-        <MenuGlyph className={cx(styles.glyph, nav.login && styles.glyphBesideLogIn)} />
-        Menu
+        <span className={styles.capsule}>
+          <MenuGlyph className={cx(styles.glyph, nav.login && styles.glyphBesideLogIn)} />
+          Menu
+        </span>
       </a>
       {Drawer ? (
         <Drawer

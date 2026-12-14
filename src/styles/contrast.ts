@@ -402,4 +402,9 @@ export const CHROME_CONTRAST_PAIRS = [
   { foreground: 'ink-muted', background: 'chrome-pill', over: 'ground', minimum: 4.5 },
   { foreground: 'link', background: 'chrome-pill', over: 'ground', minimum: 4.5 },
   { foreground: 'focus', background: 'chrome-pill', over: 'ground', minimum: 3 },
+  { foreground: 'chrome-pill-edge', background: 'ground', minimum: 3 },
+  { foreground: 'proposal-ink', background: 'proposal', minimum: 4.5 },
+  ...(['self', 'mind', 'practice', 'values', 'temperament'] as const).map(
+    (topic) => ({ foreground: `topic-${topic}`, background: 'ground', minimum: 3 }) as const,
+  ),
 ] as const

@@ -1,35 +1,39 @@
-/* The query, set on a morning-ivory control, and its button pressed into the paper. */
+/* The query, set on a morning-ivory control, beside a button of the same height. */
 .form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas:
     'label label'
     'input button';
-  align-items: end;
+  align-items: stretch;
   gap: 0.5rem 0.75rem;
   width: min(32rem, 100%);
+  margin-inline: auto;
   text-align: start;
 }
 
 .label {
   grid-area: label;
-  font-size: var(--text-body);
-  color: var(--color-surface-muted);
   font-family: var(--font-ui);
   --font-iast: var(--font-text);
+  font-size: var(--text-base);
+  color: var(--color-surface-muted);
 }
 
 .input {
   grid-area: input;
+  box-sizing: border-box;
   min-width: 0;
   min-height: 48px;
-  padding: 0.45rem 0.85rem;
+  padding: 0.65rem 0.9rem;
   border: 1px solid var(--color-control-edge);
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   background: var(--color-surface-raised);
   color: var(--color-surface-ink);
-  font: inherit;
-  font-size: var(--text-title);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-body);
+  line-height: 1.25;
 }
 
 .input::placeholder {
@@ -43,34 +47,39 @@
   outline-offset: 2px;
 }
 
-/* Its place in the form; its look is the call to action it is handed. */
+/* Its place in the form; its border, fill and states come from cta.module.css. */
 .button {
   grid-area: button;
-  justify-content: center;
-  border: 0;
-  border-radius: 4px;
-  cursor: pointer;
+  box-sizing: border-box;
+  min-height: 48px;
 }
 
-.primaryButton {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
-  box-shadow: 0 3px 0 var(--color-accent-shadow);
+@media (width < 30rem) {
+  .form {
+    gap: 0.45rem 0.5rem;
+  }
+
+  .input {
+    padding: 0.6rem 0.75rem;
+    font-size: var(--text-base);
+  }
+
+  .button {
+    padding-inline: 1.1rem;
+  }
 }
 
-.primaryButton:hover {
-  background: var(--color-accent-hover);
-}
-
-.primaryButton:active {
-  box-shadow:
-    0 1px 0 var(--color-accent-shadow),
-    inset 0 2px 5px color-mix(in srgb, var(--color-chrome-shadow) 45%, transparent);
+@media (prefers-reduced-motion: no-preference) {
+  .input {
+    transition:
+      border-color var(--duration-quick) var(--ease-out),
+      box-shadow var(--duration-quick) var(--ease-out);
+  }
 }
 
 @media (forced-colors: active) {
-  .button {
-    border: 1px solid ButtonText;
-    box-shadow: none;
+  .input {
+    background: Field;
+    border-color: ButtonText;
   }
 }

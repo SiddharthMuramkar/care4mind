@@ -1,12 +1,16 @@
 /*
- * The verse rail. On a phone: a compact run of locators above the text, scrolling away with it.
- * On a wide screen: contents set like a book's beside the text, staying in view, the verse being
- * read marked by a vermilion lozenge and its leader inked in from the centre.
+ * The verse rail. On a phone: a framed compact run of locators above the text, scrolling away
+ * with it. On a wide screen: contents set like a book's beside the text, staying in view, the
+ * verse being read marked by a lotus lozenge and its leader inked in from the centre.
  */
 .rail {
   display: grid;
   align-content: start;
-  gap: 0.65rem;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
 }
 
 .title {
@@ -15,6 +19,8 @@
   border-bottom: 3px double var(--color-surface-rule);
   font-family: var(--font-text);
   font-weight: 600;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.16em;
   font-size: var(--text-body);
   line-height: 1.3;
   color: var(--color-accent);
@@ -26,7 +32,7 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.375rem;
+  gap: 0.45rem;
   /* Each link here is a scroll marker; the one for the verse in view is :target-current. */
   scroll-target-group: auto;
 }
@@ -36,21 +42,27 @@
   display: inline-flex;
   align-items: center;
   min-width: 2.75rem;
-  min-height: 2.25rem;
-  padding: 0 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 0.65rem;
   justify-content: center;
   border: 1px solid var(--color-control-edge);
-  border-radius: 4px;
-  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
   color: var(--color-surface-ink);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 500;
   font-variant-numeric: lining-nums;
   line-height: 1.2;
   text-decoration: none;
 }
 
-.link:hover {
-  border-color: var(--color-accent);
-  background: var(--color-wash-water);
+@media (hover: hover) {
+  .link:hover {
+    border-color: var(--color-accent);
+    background: var(--color-wash-paddy);
+  }
 }
 
 .leader,
@@ -58,18 +70,18 @@
   display: none;
 }
 
-/* The marker: a vermilion lozenge in the margin, beside the verse being read (wide screens). */
-.link::before {
-  content: '';
+/* The active-verse marker: kept on a real element so [data-ink]::before remains free for the press ripple. */
+.dot {
   display: none;
   position: absolute;
-  inset-inline-start: -1rem;
+  inset-inline-start: -0.95rem;
   top: calc(50% - 0.2rem);
   width: 0.4rem;
   height: 0.4rem;
   background: var(--color-highlight);
   transform: rotate(45deg) scale(0);
   opacity: 0;
+  pointer-events: none;
 }
 
 /* The line for the verse in view (:target-current) is set in VerseRail.tsx. */
@@ -83,21 +95,18 @@
     overscroll-behavior: contain;
     padding: 1rem 1rem 1rem 1.35rem;
     margin-inline-start: 0;
-    border: 1px solid var(--color-rule-strong);
-    border-radius: 4px;
-    background: var(--color-surface);
   }
 
   .list {
     display: grid;
-    gap: 0;
+    gap: 0.1rem;
   }
 
   /* A little space, and a hairline, where a new part of the work begins. */
   .list > [data-part] {
     margin-top: 0.4rem;
     padding-top: 0.4rem;
-    border-top: 1px solid color-mix(in srgb, var(--color-surface-rule) 35%, transparent);
+    border-top: 1px solid var(--color-rule);
   }
 
   .link {
@@ -106,19 +115,16 @@
     align-items: baseline;
     column-gap: 0.4rem;
     min-width: 0;
-    min-height: 1.875rem;
-    padding: 0.2rem 0;
+    min-height: 2rem;
+    padding: 0.25rem 0.2rem;
     border: 0;
+    border-radius: var(--radius-sm);
     background: transparent;
     color: var(--color-surface-muted);
+    font-weight: 400;
   }
 
-  .link:hover {
-    background: transparent;
-    color: var(--color-surface-link);
-  }
-
-  .link::before {
+  .dot {
     display: block;
   }
 
@@ -128,7 +134,7 @@
     border-bottom: 2px dotted color-mix(in srgb, var(--color-surface-rule) 70%, transparent);
   }
 
-  /* The leader's ink: vermilion dots over the plain ones, uncovered from the centre outwards. */
+  /* The leader's ink: lotus dots over the plain ones, uncovered from the centre outwards. */
   .leader::after {
     content: '';
     position: absolute;
@@ -144,13 +150,27 @@
 
   .numeral {
     display: inline;
-    font-size: var(--text-body);
+    font-size: var(--text-base);
     line-height: 1;
   }
 }
 
+@media (width >= 64rem) and (hover: hover) {
+  .link:hover {
+    background: transparent;
+    color: var(--color-surface-link);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .link::before {
+  .link {
+    transition:
+      background-color var(--duration-quick) var(--ease-out),
+      border-color var(--duration-quick) var(--ease-out),
+      color var(--duration-quick) var(--ease-out);
+  }
+
+  .dot {
     transition:
       transform var(--duration-quick) var(--ease-out),
       opacity var(--duration-quick) var(--ease-out);
@@ -163,7 +183,7 @@
 
 /* Without scroll markers, each verse's view timeline lights its line while it is being read. */
 @supports (timeline-scope: none) and (not (scroll-target-group: auto)) {
-  .link::before {
+  .dot {
     animation: current linear;
     animation-timeline: var(--timeline);
     animation-range: cover;
@@ -179,18 +199,22 @@
 }
 
 @media (forced-colors: active) {
-  .rail,
+  .rail {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
   .link {
     background: Canvas;
     border-color: LinkText;
   }
+
+  .dot {
+    background: Highlight;
+  }
 }
 
 @media (forced-colors: active) and (width >= 64rem) {
-  .rail {
-    border-color: CanvasText;
-  }
-
   .link {
     border: 0;
   }

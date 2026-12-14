@@ -14,6 +14,7 @@ import {
 import cta from '@/components/Cta'
 import { safeReturnAddress } from '@/lib/auth/return-address'
 import { authAddress, LOGIN_INTENT_HEADER } from '@/lib/auth/shared'
+import { cx } from '@/lib/cx'
 
 import { useHydrated } from '../browser'
 import styles from './EmailCodeForm.module.css'
@@ -427,18 +428,25 @@ export function EmailCodeForm({ mode, siteKey, otherScreen }: Props) {
               <span>{TICK_BOX}</span>
             </label>
           ) : null}
-          <TurnstileWidget
-            ref={widget}
-            siteKey={siteKey}
-            onToken={onToken}
-            onFailure={onBotCheckFailure}
-          />
-          {botCheckHelp}
+          <div className={styles.botCheck}>
+            <TurnstileWidget
+              ref={widget}
+              siteKey={siteKey}
+              onToken={onToken}
+              onFailure={onBotCheckFailure}
+            />
+            {botCheckHelp}
+          </div>
           <div>
             <p className={styles.error} role="alert">
               {error || googleErrorFrom(query)}
             </p>
-            <button type="submit" className={cta.primary} disabled={busy || !hydrated}>
+            <button
+              type="submit"
+              className={cx(cta.primary, styles.submit)}
+              disabled={busy || !hydrated}
+              data-ink
+            >
               {copy.submit}
             </button>
           </div>
@@ -446,9 +454,10 @@ export function EmailCodeForm({ mode, siteKey, otherScreen }: Props) {
             <p className={styles.other}>Or, without an emailed code:</p>
             <button
               type="button"
-              className={`${cta.secondary} ${styles.googleButton}`}
+              className={cx(cta.secondary, styles.googleButton)}
               onClick={() => void continueWithGoogle()}
               disabled={busy || !hydrated}
+              data-ink
             >
               <span className={styles.googleMark}>
                 <GoogleMark />
@@ -469,7 +478,7 @@ export function EmailCodeForm({ mode, siteKey, otherScreen }: Props) {
           <p className={styles.sent}>{copy.sent(email)}</p>
           <button
             type="button"
-            className={`${cta.secondary} ${styles.changeEmail}`}
+            className={styles.changeEmail}
             onClick={changeEmail}
             disabled={busy}
           >
@@ -502,37 +511,47 @@ export function EmailCodeForm({ mode, siteKey, otherScreen }: Props) {
                   setCode(pasted)
                 }
               }}
-              className={styles.input}
+              className={cx(styles.input, styles.codeInput)}
             />
           </div>
           <div>
             <p className={styles.error} role="alert">
               {error}
             </p>
-            <button type="submit" className={cta.primary} disabled={busy}>
+            <button
+              type="submit"
+              className={cx(cta.primary, styles.submit)}
+              disabled={busy}
+              data-ink
+            >
               Confirm
             </button>
           </div>
           <div className={styles.resend}>
-            <TurnstileWidget
-              ref={widget}
-              siteKey={siteKey}
-              onToken={onToken}
-              onFailure={onBotCheckFailure}
-            />
-            {botCheckHelp}
-            <button
-              type="button"
-              className={cta.secondary}
-              onClick={() => void resend()}
-              disabled={busy || !token}
-            >
-              Send a new code
-            </button>
-            {/* Always in the page, empty until needed, so a screen reader announces each new code. */}
-            <p className={styles.sent} role="status">
-              {sentAgain ? 'A new code is on its way.' : ''}
-            </p>
+            <div className={styles.botCheck}>
+              <TurnstileWidget
+                ref={widget}
+                siteKey={siteKey}
+                onToken={onToken}
+                onFailure={onBotCheckFailure}
+              />
+              {botCheckHelp}
+            </div>
+            <div className={styles.resendAction}>
+              <button
+                type="button"
+                className={cx(cta.secondary, styles.submit)}
+                onClick={() => void resend()}
+                disabled={busy || !token}
+                data-ink
+              >
+                Send a new code
+              </button>
+              {/* Always in the page, empty until needed, so a screen reader announces each new code. */}
+              <p className={styles.resendStatus} role="status">
+                {sentAgain ? 'A new code is on its way.' : ''}
+              </p>
+            </div>
           </div>
         </form>
       )}

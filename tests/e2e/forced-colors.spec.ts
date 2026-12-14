@@ -193,7 +193,7 @@ test('the 404 page keeps its picture and its Fleuron', async ({ page }) => {
 test('the footer keeps its Emblem and motto', async ({ page }) => {
   await gotoReady(page, '/concepts/vikshepa/')
   const footer = page.getByRole('contentinfo')
-  const emblem = footer.locator('img')
+  const emblem = footer.locator('img[src*="emblem-ring"]')
   // It loads lazily, so it has to come near the screen.
   await emblem.scrollIntoViewIfNeeded()
   await expect(emblem).toBeVisible()
@@ -253,15 +253,13 @@ test('the hero Medallion ring draws in the text colour of the theme', async ({ p
   await expectRingInTextColour(page.locator('figure:has([data-hero-plate]) svg path'))
 })
 
-test("the Plate viewer's buttons keep their edges and their arrows", async ({ page }) => {
+test('the Plate viewer shows its painting without arrow or pause buttons', async ({ page }) => {
   await gotoReady(page, '/')
-  const group = page.getByRole('group', { name: 'Paintings' })
-  for (const name of ['Previous painting', 'Next painting']) {
-    const button = group.getByRole('button', { name, exact: true })
-    await expectVisibleEdge(button, name)
-    const stroke = await button.locator('svg').evaluate((glyph) => getComputedStyle(glyph).stroke)
-    expect(stroke, `${name}: arrow`).not.toMatch(/^none$|^transparent$|^rgba\(.*,\s*0\)$/)
-  }
+  const figure = page.locator('figure:has([data-hero-plate])')
+  await expect(
+    figure.getByRole('button', { name: /Previous painting|Next painting|Pause/i }),
+  ).toHaveCount(0)
+  await expect(figure.getByRole('button', { name: /^Open whole: / })).toBeVisible()
 })
 
 test('the lightbox keeps its edge, and its Close button its own', async ({ page }) => {

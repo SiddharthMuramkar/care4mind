@@ -1,16 +1,17 @@
-/* Forest ink on a subtle topic-tinted pastel pill, with a Madhubani bindu mark in the topic hue. */
+/* Forest ink on a subtle topic-tinted pastel pill, with a quiet bindu mark in the topic hue. */
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.45rem;
   width: fit-content;
   max-width: 100%;
-  padding: 0.22rem 0.85rem;
-  border: 1px solid var(--color-control-edge);
-  border-radius: 999px;
+  padding: 0.2rem 0.72rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-surface-ink);
-  font-size: var(--text-base);
+  font-size: var(--text-small);
+  font-weight: 500;
   line-height: 1.35;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -19,18 +20,17 @@
 }
 
 .chip[data-topic] {
-  border-color: color-mix(in srgb, var(--topic) 45%, var(--color-control-edge));
+  border-color: color-mix(in srgb, var(--topic) 35%, var(--color-rule-strong));
   background: var(--topic-chip);
 }
 
 .chip::before {
   content: '';
   flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.44rem;
+  height: 0.44rem;
   border-radius: 50%;
   background: var(--topic, var(--color-highlight));
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--topic, var(--color-highlight)) 18%, transparent);
 }
 
 @media (forced-colors: active) {
@@ -43,6 +43,5 @@
 
   .chip::before {
     background: CanvasText;
-    box-shadow: none;
   }
 }

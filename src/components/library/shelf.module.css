@@ -261,23 +261,40 @@
   }
 }
 
-/* The Library's sections: tall volumes, as thick as what they hold, on one long board. */
+/* The Library's sections: tall volumes, as thick as what they hold, each standing on its stretch of the board. */
 .volumes .row {
   width: fit-content;
+  max-width: 100%;
   margin-inline: auto;
-  padding-inline: 1.5rem;
-  border-bottom: 0.6rem double var(--color-surface-rule);
 }
 
 .volumes .slot {
-  border-bottom: 0;
+  border-bottom: 0.55rem double var(--color-surface-rule);
 }
 
+.volumes .slot:first-child {
+  padding-inline-start: 1.25rem;
+}
+
+.volumes .slot:last-child {
+  padding-inline-end: 1.25rem;
+}
+
+/* At 48rem (768px), keep the five volumes balanced on one unbroken shelf board. */
 .volumes .spine {
-  inline-size: calc(19rem + var(--height) * 3.5rem);
-  padding: 2.5rem calc(1rem + var(--thickness) * 1.9rem);
-  gap: 1.25rem;
-  font-size: 1.625rem;
+  inline-size: calc(17.5rem + var(--height) * 3rem);
+  padding: 2rem calc(0.75rem + var(--thickness) * 1.15rem);
+  gap: 1rem;
+  font-size: var(--text-title);
+}
+
+@media (width >= 64rem) {
+  .volumes .spine {
+    inline-size: calc(19rem + var(--height) * 3.5rem);
+    padding: 2.5rem calc(1rem + var(--thickness) * 1.9rem);
+    gap: 1.25rem;
+    font-size: 1.625rem;
+  }
 }
 
 .volumes .foot {
@@ -290,7 +307,7 @@
 /* What a volume holds, as a number on its spine; in words to a screen reader and on a phone. */
 .unit {
   font-family: var(--font-text);
-  font-size: var(--text-body);
+  font-size: var(--text-base);
 }
 
 /* On a wide screen the spine shows the number alone; the word stays for a screen reader. */
@@ -304,11 +321,9 @@
 @media (width < 48rem) {
   .volumes .row {
     display: grid;
-    row-gap: 0;
-  }
-
-  .volumes .row {
     width: auto;
+    max-width: none;
+    row-gap: 0;
     padding: 0;
     border: 0;
   }
@@ -316,20 +331,32 @@
   .volumes .slot {
     display: block;
     padding: 0;
+    border-bottom: 0;
+  }
+
+  .volumes .slot:first-child,
+  .volumes .slot:last-child {
+    padding: 0;
+  }
+
+  .volumes .slot + .slot {
+    border-top: 1px solid var(--color-rule);
   }
 
   .volumes .spine {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, auto) minmax(1.25rem, 1fr) auto;
+    align-items: last baseline;
+    column-gap: 0.5rem;
     writing-mode: horizontal-tb;
     inline-size: auto;
-    align-items: baseline;
-    gap: 0.75rem;
     min-height: 3rem;
-    padding: 0.6rem 0;
+    padding: 0.65rem 0;
     background: none;
     color: var(--color-surface-ink);
     box-shadow: none;
     outline: 0;
-    font-size: var(--text-title);
+    font-size: var(--text-large);
   }
 
   .volumes .spine:hover,
@@ -343,30 +370,45 @@
   }
 
   .volumes .head {
-    width: 1.5rem;
-    /* The darker vermilion: on the paper the bright one does not read at this size. */
+    grid-column: 1;
+    grid-row: 1;
+    width: auto;
+    /* The darker lotus ink: on the paper the brighter one does not read at this size. */
     color: var(--color-surface-link);
     font-size: var(--text-large);
+  }
+
+  .volumes .title {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    line-height: 1.3;
+    text-wrap: pretty;
   }
 
   .volumes .gilt[data-gilt='head'] {
     display: none;
   }
 
-  /* The foot's gilt rule becomes the leader. */
+  /* The foot's gilt rule becomes the dotted leader, kept at least 1.25rem wide on narrow screens. */
   .volumes .gilt[data-gilt='foot'] {
     position: static;
-    order: 2;
-    flex: 1;
+    grid-column: 3;
+    grid-row: 1;
+    align-self: end;
     height: 0;
+    margin-bottom: 0.35em;
     border: 0;
     border-bottom: 2px dotted var(--color-surface-rule);
     opacity: 1;
   }
 
   .volumes .foot {
-    order: 3;
-    font-size: var(--text-large);
+    grid-column: 4;
+    grid-row: 1;
+    white-space: nowrap;
+    font-size: var(--text-base);
+    color: var(--color-surface-muted);
   }
 }
 

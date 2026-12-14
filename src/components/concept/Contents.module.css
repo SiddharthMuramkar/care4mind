@@ -1,16 +1,15 @@
 /*
  * The contents, set like a book's: a running head over a double rule, Western numerals beside
- * the Devanagari, and
- * the terms of each section in italic beneath it. The section being read is marked with a
- * vermilion lozenge and set in ink.
+ * the Devanagari, and the terms of each section in italic beneath it. The section being read is
+ * marked with a lotus lozenge and set in ink.
  */
 .contents {
   display: grid;
   align-content: start;
   gap: 0.75rem;
-  padding: 0.9rem 1rem;
+  padding: 1rem 1rem 1rem 1.15rem;
   border: 1px solid var(--color-rule-strong);
-  border-radius: 4px;
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   font-size: var(--text-base);
   line-height: 1.4;
@@ -18,7 +17,7 @@
 
 .title {
   margin: 0;
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.45rem;
   border-bottom: 3px double var(--color-surface-rule);
   font-family: var(--font-text);
   font-weight: 600;
@@ -38,6 +37,8 @@
 
 .list {
   gap: 0.15rem;
+  /* Keeps room inside the box at every width so the active lozenge never touches the left border. */
+  padding-inline-start: 0.75rem;
   /* Each link here is a scroll marker; the one for the section in view is :target-current. */
   scroll-target-group: auto;
 }
@@ -48,20 +49,29 @@
   display: grid;
   min-height: 2rem;
   align-items: baseline;
-  border-radius: 3px;
+  padding-inline: 0.5rem;
+  border-radius: var(--radius-sm);
   color: var(--color-surface-muted);
   text-decoration: none;
 }
 
 .entry {
-  grid-template-columns: 3.25rem minmax(0, 1fr);
-  padding-block: 0.3rem;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  padding-block: 0.35rem;
 }
 
-.entry:hover,
-.term:hover {
-  background: var(--color-wash-water);
-  color: var(--color-surface-link);
+@media (hover: hover) {
+  .entry:hover,
+  .term:hover {
+    background: var(--color-wash-paddy);
+    color: var(--color-surface-link);
+  }
+}
+
+.entry:focus-visible,
+.term:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .numeral {
@@ -77,20 +87,20 @@
 /* Terms show beside the text on a wide screen; above it on a phone the sections are enough. */
 .terms {
   display: none;
-  padding-inline-start: 3.25rem;
+  padding-inline-start: 3.5rem;
 }
 
 .term {
-  padding-block: 0.15rem;
+  padding-block: 0.2rem;
   font-style: italic;
 }
 
-/* The marker: a vermilion lozenge in the margin, shown beside the section being read. */
+/* The marker: a lotus lozenge in the gutter, shown beside the section being read. */
 .entry::before,
 .term::before {
   content: '';
   position: absolute;
-  inset-inline-start: -1rem;
+  inset-inline-start: -0.65rem;
   top: 0.95em;
   width: 0.4rem;
   height: 0.4rem;
@@ -100,14 +110,22 @@
 }
 
 /*
- * Below 768px the paper's padding is only the phone's inset, so the lines move in to make the
- * marker room inside it. A finger needs a taller line: the marker comes down with the words, by
- * the padding added.
+ * Below 768px compact the contents box so the first prose section starts soon after the lead;
+ * when tallLines is set, entries expand to a 44 px finger target and the marker drops with them.
  */
 @media (width < 48rem) {
-  /* Room for the current section's lozenge, turned on its point. */
+  .contents {
+    gap: 0.5rem;
+    padding: 0.75rem 0.9rem 0.75rem 1rem;
+  }
+
   .list {
-    padding-inline-start: 1.125rem;
+    gap: 0;
+  }
+
+  .entry {
+    min-height: 1.75rem;
+    padding-block: 0.15rem;
   }
 
   .tallLines .entry {
@@ -116,13 +134,20 @@
   }
 
   .tallLines .entry::before {
-    top: calc(0.95em + 0.2rem);
+    top: calc(0.95em + 0.15rem);
   }
 }
 
 /* The line for the section in view (:target-current) is set in Contents.tsx. */
 
 @media (prefers-reduced-motion: no-preference) {
+  .entry,
+  .term {
+    transition:
+      background-color var(--duration-quick) var(--ease-out),
+      color var(--duration-quick) var(--ease-out);
+  }
+
   .entry::before,
   .term::before {
     transition:
@@ -156,7 +181,6 @@
     max-height: calc(100dvh - var(--sticky-top) - 1rem);
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 1rem 1rem 1rem 1.35rem;
     margin-inline-start: 0;
   }
 

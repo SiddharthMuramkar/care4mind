@@ -31,22 +31,17 @@
 }
 
 /*
- * On a card, the Sticker lifts at a corner with its card and presses with it. Only a direct child
- * of an `article` moves: a page's Folio is an `article` too, and its Stickers stay still. A mouse
- * press focuses the card's link as well, so only focus that shows its ring lifts the Sticker.
+ * On a card, the Sticker stays calm and grounded as the card itself lifts, settling gently only
+ * when the card is pressed. Only a direct child of an `article` answers a press: a page's Folio
+ * is an `article` too, and its Stickers stay still.
  */
 @media (prefers-reduced-motion: no-preference) {
   .sticker {
-    transition: transform var(--duration-quick) var(--ease-out);
-  }
-
-  article:is(:hover, :has(:focus-visible)) > .sticker {
-    transform: translateY(-3px) rotate(-3deg);
+    transition: transform var(--duration-instant) var(--ease-press);
   }
 
   article:active > .sticker {
     transform: scale(0.97);
-    transition-duration: var(--duration-instant);
   }
 }
 

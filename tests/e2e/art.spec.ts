@@ -433,7 +433,7 @@ test.describe('topic cards', () => {
     test(`${path}: a lifted card leaves the page with no sideways scroll`, async ({ page }) => {
       await gotoReady(page, path)
       await cardLink(page, 'self').hover()
-      await expect(topicCard(page, 'self')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -3)')
+      await expect(topicCard(page, 'self')).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -2)')
       expect(await scrollsSideways(page)).toEqual([])
     })
   }
@@ -456,36 +456,25 @@ test.describe('topic cards', () => {
     expect(hitBelow, 'the link stops at the card').toBe(false)
 
     await page.mouse.move(x, bottom - 1.5)
-    await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -3)')
+    await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -2)')
     // The same point again, now that the card is up: the browser tests what is under the pointer.
     await page.mouse.move(x, bottom - 1.5)
     expect(await card.evaluate((el) => el.matches(':hover')), 'the card keeps the pointer').toBe(
       true,
     )
-    await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -3)')
+    await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -2)')
   })
 
   test(
-    'hovering a card lifts its Sticker alone, and the page-head Sticker stays still',
+    'hovering or focusing a card keeps its Sticker calm and grounded',
     { tag: '@one-width' },
     async ({ page }) => {
       await gotoReady(page, '/concepts/')
       await cardLink(page, 'self').hover()
-      await expect(cardSticker(page, 'self')).not.toHaveCSS('transform', 'none')
-      await expect(cardSticker(page, 'mind')).toHaveCSS('transform', 'none')
-      await expect(headImage(page)).toHaveCSS('transform', 'none')
-    },
-  )
-
-  test(
-    'focusing a card lifts its Sticker alone, and the page-head Sticker stays still',
-    { tag: '@one-width' },
-    async ({ page }) => {
-      await gotoReady(page, '/concepts/')
-      await cardLink(page, 'mind').focus()
-      await expect(cardSticker(page, 'mind')).not.toHaveCSS('transform', 'none')
       await expect(cardSticker(page, 'self')).toHaveCSS('transform', 'none')
       await expect(headImage(page)).toHaveCSS('transform', 'none')
+      await cardLink(page, 'mind').focus()
+      await expect(cardSticker(page, 'mind')).toHaveCSS('transform', 'none')
     },
   )
 
@@ -858,13 +847,13 @@ test.describe('Concept cards', () => {
       const y = box.y + box.height - 1.5
 
       await page.mouse.move(x, y)
-      await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -3)')
+      await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -2)')
       // The same point again, now that the card is up: the browser tests what is under the pointer.
       await page.mouse.move(x, y)
       expect(await card.evaluate((el) => el.matches(':hover')), 'the card keeps the pointer').toBe(
         true,
       )
-      await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -3)')
+      await expect(card).toHaveCSS('transform', 'matrix(1, 0, 0, 1, 0, -2)')
       expect(await scrollsSideways(page)).toEqual([])
     })
   }
@@ -1170,7 +1159,7 @@ test.describe('the hero Plate', () => {
   const figure = (page: Page) => page.locator(`figure:has(${HERO})`)
 
   test(
-    'opens the homepage with the first Plate and says which of the seven it is',
+    'opens the homepage with the first Plate and its title',
     { tag: '@one-width' },
     async ({ page }) => {
       await gotoReady(page, '/')
@@ -1180,14 +1169,14 @@ test.describe('the hero Plate', () => {
         /^A woman tending green Varanasi paddy fields/,
       )
       await expect(figure(page).locator('> figcaption:last-child')).toHaveText(
-        'The paddy fields of Kashi · 1 of 7',
+        'The paddy fields of Kashi',
       )
     },
   )
 
   test('gives its ring nothing that would ink it in', { tag: '@one-width' }, async ({ page }) => {
     await gotoReady(page, '/')
-    const ring = figure(page).locator(`${HERO} ~ svg`)
+    const ring = figure(page).locator('svg')
     expect(await ring.evaluate((svg) => svg.getAnimations({ subtree: true }).length)).toBe(0)
   })
 
@@ -1310,161 +1299,109 @@ test.describe('the hero Plate', () => {
 
   const caption = (page: Page) => figure(page).locator('> figcaption')
 
-  /** The row the viewer's buttons stand in. */
-  const controlsRow = (page: Page) => figure(page).locator('[role="group"]')
-
-  test('keeps its button row at full height, with or without the script', async ({
-    page,
-    browser,
-    viewport,
-  }) => {
-    await gotoReady(page, '/')
-    const hydrated = await controlsRow(page).boundingBox()
-    expect(hydrated?.height, 'tall enough for a 44 px button').toBeGreaterThanOrEqual(44)
-    const captionBox = await caption(page).boundingBox()
-    expect(captionBox?.y, 'the caption stands above the row').toBeLessThan(hydrated?.y ?? 0)
-
-    const context = await browser.newContext({ javaScriptEnabled: false, viewport })
-    const bare = await context.newPage()
-    await bare.goto('/')
-    const firstPaint = await controlsRow(bare).boundingBox()
-    await context.close()
-    expect(firstPaint?.height).toBe(hydrated?.height)
-  })
-
-  const paintings = (page: Page) => page.getByRole('group', { name: 'Paintings' })
-  const previous = (page: Page) =>
-    paintings(page).getByRole('button', { name: 'Previous painting', exact: true })
-  const next = (page: Page) =>
-    paintings(page).getByRole('button', { name: 'Next painting', exact: true })
-
-  test('prints its Plate and caption without the buttons paper cannot press', async ({ page }) => {
-    await gotoReady(page, '/')
-    await expect(paintings(page)).toBeVisible()
-    await page.emulateMedia({ media: 'print' })
-    await expect(paintings(page)).toBeHidden()
-    await expect(caption(page)).toHaveText('The paddy fields of Kashi · 1 of 7')
-    await expect(page.locator(HERO)).toBeVisible()
-  })
-
   /** The file of the Plate on top, the one that keeps its alt text. */
   const shownFile = (page: Page) =>
     page.locator(`${HERO}:not([alt=""])`).evaluate((image: HTMLImageElement) => image.currentSrc)
 
-  test('moves through the seven Plates by keyboard alone, and wraps both ways', async ({
+  test('renders zero arrow or pause buttons and a quiet caption without aria-live', async ({
     page,
   }) => {
     await gotoReady(page, '/')
-    await previous(page).focus()
-    await page.keyboard.press('Tab')
-    await expect(next(page)).toBeFocused()
-
-    const order = [
-      'The farmers · 2 of 7',
-      'Inner blossoming · 3 of 7',
-      'The planter · 4 of 7',
-      'The bowl painter · 5 of 7',
-      'The sculptor · 6 of 7',
-      'The necklace maker · 7 of 7',
-      'The paddy fields of Kashi · 1 of 7',
-    ]
-    for (const [step, text] of order.entries()) {
-      await page.keyboard.press(step % 2 ? 'Space' : 'Enter')
-      await expect(caption(page)).toHaveText(text)
-      await expect(next(page), 'focus stays on the button').toBeFocused()
-    }
-
-    await page.keyboard.press('Shift+Tab')
-    await expect(previous(page)).toBeFocused()
-    await page.keyboard.press('Enter')
-    await expect(caption(page)).toHaveText('The necklace maker · 7 of 7')
-    await expect.poll(() => shownFile(page)).toContain('jeweller-woman')
+    await expect(figure(page).getByRole('group', { name: 'Paintings' })).toHaveCount(0)
+    await expect(
+      figure(page).getByRole('button', { name: /Previous painting|Next painting|Pause/i }),
+    ).toHaveCount(0)
+    await expect(caption(page)).toHaveText('The paddy fields of Kashi')
+    await expect(caption(page)).not.toHaveAttribute('aria-live')
   })
 
-  test('moves by mouse, and every Plate it has shown has loaded', async ({ page }) => {
+  test('prints its Plate and caption cleanly', async ({ page }) => {
     await gotoReady(page, '/')
-    await next(page).click()
-    await expect(caption(page)).toHaveText('The farmers · 2 of 7')
-    await expect.poll(() => shownFile(page)).toContain('farmers')
-    await previous(page).click()
-    await previous(page).click()
-    await expect(caption(page)).toHaveText('The necklace maker · 7 of 7')
-    await expect.poll(() => shownFile(page)).toContain('jeweller-woman')
-    const widths = await page
-      .locator(HERO)
-      .evaluateAll((images: HTMLImageElement[]) => images.map((image) => image.naturalWidth))
-    expect(widths.every((width) => width > 0)).toBe(true)
-  })
-
-  test('moves by touch', { tag: '@one-width' }, async ({ browser, viewport }) => {
-    const context = await browser.newContext({ hasTouch: true, viewport })
-    const touch = await context.newPage()
-    await gotoReady(touch, '/')
-    await next(touch).tap()
-    await expect(caption(touch)).toHaveText('The farmers · 2 of 7')
-    await context.close()
-  })
-
-  test('keeps no hover look after a tap', { tag: '@one-width' }, async ({ browser, viewport }) => {
-    const context = await browser.newContext({ hasTouch: true, isMobile: true, viewport })
-    const touch = await context.newPage()
-    await gotoReady(touch, '/')
-    const atRest = await next(touch).evaluate((button) => getComputedStyle(button).borderColor)
-    await next(touch).tap()
-    await expect(caption(touch)).toHaveText('The farmers · 2 of 7')
-    await expect(next(touch)).toHaveCSS('border-color', atRest)
-    await expect(next(touch).locator('svg')).toHaveCSS('transform', 'none')
-    await context.close()
+    await page.emulateMedia({ media: 'print' })
+    await expect(caption(page)).toHaveText('The paddy fields of Kashi')
+    await expect(page.locator(HERO)).toBeVisible()
+    await expect(figure(page).locator('button[aria-haspopup="dialog"]')).toBeHidden()
   })
 
   test(
-    'names the Plate still on screen when a file fails, and asks for it again next time',
+    'auto-slides smoothly across all seven Plates and wraps back to the first without shifting layout',
     { tag: '@one-width' },
     async ({ page }) => {
-      const farmers = /url=%2Fart%2Fplates%2Ffarmers\.jpg/
-      let fail: () => void = () => undefined
-      const failing = new Promise<void>((resolve) => {
-        fail = resolve
-      })
-      await page.route(farmers, async (route) => {
-        await failing
-        await route.abort()
-      })
+      await page.clock.install()
       await gotoReady(page, '/')
-      const before = await shownFile(page)
-      await next(page).click()
-      await expect(caption(page)).toHaveText('The farmers · 2 of 7')
-      fail()
-      await expect(caption(page)).toHaveText('The paddy fields of Kashi · 1 of 7')
-      expect(await shownFile(page)).toBe(before)
+      const where = async () => {
+        const [title, words] = await Promise.all([
+          page.getByRole('heading', { level: 1 }).boundingBox(),
+          caption(page).boundingBox(),
+        ])
+        return { titleY: title?.y, captionHeight: words?.height }
+      }
+      const before = await where()
 
-      await page.unroute(farmers)
-      await next(page).click()
-      await expect(caption(page)).toHaveText('The farmers · 2 of 7')
-      await expect.poll(() => shownFile(page)).toContain('farmers')
+      const order = [
+        'The farmers',
+        'Inner blossoming',
+        'The planter',
+        'The bowl painter',
+        'The sculptor',
+        'The necklace maker',
+        'The paddy fields of Kashi',
+      ]
+      for (const expected of order) {
+        await page.clock.runFor(3_100)
+        // Let the warming image finish loading over the real network before the advance tick fires.
+        await expect
+          .poll(() =>
+            page
+              .locator(HERO)
+              .evaluateAll((images: HTMLImageElement[]) =>
+                images.every((image) => image.complete && image.naturalWidth > 0),
+              ),
+          )
+          .toBe(true)
+        await page.clock.runFor(1_600)
+        await expect(caption(page)).toHaveText(expected)
+        expect(await where()).toEqual(before)
+      }
+      await expect.poll(() => shownFile(page)).toContain('plate-varanasi-paddy')
     },
   )
 
-  test('offers two buttons of at least 44 px in a labelled group, and a live caption', async ({
-    page,
-  }) => {
-    await gotoReady(page, '/')
-    for (const button of [previous(page), next(page)]) {
-      const box = await button.boundingBox()
-      expect(box?.width).toBeGreaterThanOrEqual(44)
-      expect(box?.height).toBeGreaterThanOrEqual(44)
-    }
-    await expect(caption(page)).toHaveAttribute('aria-live', 'polite')
-  })
+  test(
+    'pauses silently on mouse hover and focus, and resumes when left alone',
+    { tag: '@one-width' },
+    async ({ page }) => {
+      await page.clock.install()
+      await gotoReady(page, '/')
+      await figure(page).hover()
+      await page.clock.runFor(6_000)
+      await expect(caption(page)).toHaveText('The paddy fields of Kashi')
 
-  test('stays on its Plate when left alone for 10 s', { tag: '@one-width' }, async ({ page }) => {
-    await page.clock.install()
-    await gotoReady(page, '/')
-    const before = await shownFile(page)
-    await page.clock.runFor(10_000)
-    await expect(caption(page)).toHaveText('The paddy fields of Kashi · 1 of 7')
-    expect(await shownFile(page)).toBe(before)
-  })
+      await page.mouse.move(0, 0)
+      await figure(page)
+        .getByRole('button', { name: /^Open whole: / })
+        .focus()
+      await page.clock.runFor(6_000)
+      await expect(caption(page)).toHaveText('The paddy fields of Kashi')
+
+      await figure(page)
+        .getByRole('button', { name: /^Open whole: / })
+        .blur()
+      await page.clock.runFor(3_100)
+      await expect
+        .poll(() =>
+          page
+            .locator(HERO)
+            .evaluateAll((images: HTMLImageElement[]) =>
+              images.every((image) => image.complete && image.naturalWidth > 0),
+            ),
+        )
+        .toBe(true)
+      await page.clock.runFor(1_600)
+      await expect(caption(page)).toHaveText('The farmers')
+      await expect.poll(() => shownFile(page)).toContain('farmers')
+    },
+  )
 
   const OTHER_PLATES = new Set<string>(heroPlates.slice(1).map((id) => art(id).src))
 
@@ -1478,40 +1415,20 @@ test.describe('the hero Plate', () => {
     return seen
   }
 
-  /** Either side of the first Plate: the second and the last. */
-  const NEIGHBOURS = heroPlates
-    .filter((_, index) => index === 1 || index === heroPlates.length - 1)
-    .map((id) => art(id).src)
-    .sort()
-
-  /** Open the homepage, and check it has asked for no Plate but the first and preloaded only that. */
-  async function openUntouched(page: Page, requested: Set<string>) {
-    await gotoReady(page, '/')
-    await page.waitForLoadState('load')
-    expect([...requested], 'Plates asked for before any button was touched').toEqual([])
-    await expect(page.locator('head link[rel="preload"][as="image"]')).toHaveCount(1)
-  }
-
   test(
-    'asks for the neighbouring Plates when a button is hovered, not before',
+    'preloads only the first Plate on load and warms the second Plate just before sliding',
     { tag: '@one-width' },
     async ({ page }) => {
+      await page.clock.install()
       const requested = otherPlatesRequested(page)
-      await openUntouched(page, requested)
-      await next(page).hover()
-      await expect.poll(() => [...requested].sort()).toEqual(NEIGHBOURS)
+      await gotoReady(page, '/')
+      await page.waitForLoadState('load')
+      expect([...requested], 'Plates asked for on initial load').toEqual([])
       await expect(page.locator('head link[rel="preload"][as="image"]')).toHaveCount(1)
-    },
-  )
 
-  test(
-    'asks for the neighbouring Plates when a button takes focus, not before',
-    { tag: '@one-width' },
-    async ({ page }) => {
-      const requested = otherPlatesRequested(page)
-      await openUntouched(page, requested)
-      await next(page).focus()
-      await expect.poll(() => [...requested].sort()).toEqual(NEIGHBOURS)
+      await page.clock.runFor(3_100)
+      await expect.poll(() => [...requested]).toEqual([art('plate-farmers').src])
+      await expect(page.locator('head link[rel="preload"][as="image"]')).toHaveCount(1)
     },
   )
 
@@ -1523,103 +1440,40 @@ test.describe('the hero Plate', () => {
     const bare = await context.newPage()
     await bare.goto('/')
     await expect(bare.locator(HERO)).toBeVisible()
-    await expect(caption(bare)).toHaveText('The paddy fields of Kashi · 1 of 7')
-    const buttons = controlsRow(bare).locator('button')
-    await expect(buttons).toHaveCount(2)
-    await expect(buttons.first()).toBeHidden()
-    await expect(buttons.last()).toBeHidden()
-    // Nothing could open the Plate whole, so the Plate is a picture only.
+    await expect(caption(bare)).toHaveText('The paddy fields of Kashi')
     await expect(figure(bare).locator('button[aria-haspopup="dialog"]')).toBeHidden()
     await context.close()
   })
 
-  test('moves nothing around it across all seven Plates', async ({ page }) => {
-    await gotoReady(page, '/')
-    const where = async () => {
-      const [title, words] = await Promise.all([
-        page.getByRole('heading', { level: 1 }).boundingBox(),
-        caption(page).boundingBox(),
-      ])
-      return { titleY: title?.y, captionHeight: words?.height }
-    }
-    const before = await where()
-    for (let step = 0; step < 7; step++) {
-      await next(page).click()
-      expect(await where()).toEqual(before)
-    }
-  })
-
-  /** The Plates with a transition or animation still running for longer than the rule allows. */
-  const movingPlates = (page: Page) =>
-    page.locator(HERO).evaluateAll((images: HTMLImageElement[]) =>
-      images.flatMap((image) =>
-        image
-          .getAnimations()
-          .filter((animation) => {
-            const { duration, delay } = animation.effect?.getComputedTiming() ?? {}
-            return Number(duration) + Number(delay) > 1
-          })
-          .map((animation) => (animation as CSSTransition).transitionProperty),
-      ),
-    )
-
-  test('fades the new Plate in over the old one', async ({ page }) => {
-    await gotoReady(page, '/')
-    await figure(page).scrollIntoViewIfNeeded()
-    // Pressed and read in the page, because the fade is over before a second call could look.
-    const fadeStart = await figure(page).evaluate(
-      (element: HTMLElement) =>
-        new Promise<{ leaving: number; arriving: number; topFirst: string[] }>((resolve) => {
-          element.addEventListener('transitionrun', (event) => {
-            const arriving = event.target
-            if (!(arriving instanceof HTMLImageElement) || !arriving.alt) return
-            if (event.propertyName !== 'opacity') return
-            const leaving = element.querySelector('img[alt=""]')
-            if (!leaving) return
-            const { left, top, width, height } = arriving.getBoundingClientRect()
-            resolve({
-              leaving: Number(getComputedStyle(leaving).opacity),
-              arriving: Number(getComputedStyle(arriving).opacity),
-              topFirst: document
-                .elementsFromPoint(left + width / 2, top + height / 2)
-                .filter((found) => found === arriving || found === leaving)
-                .map((found) => (found === arriving ? 'arriving' : 'leaving')),
-            })
-          })
-          element.querySelector<HTMLElement>('[aria-label="Next painting"]')?.click()
-        }),
-    )
-    expect(fadeStart.leaving, 'the old Plate stays whole').toBe(1)
-    expect(fadeStart.arriving, 'the new Plate is still fading in').toBeLessThan(1)
-    expect(fadeStart.topFirst).toEqual(['arriving', 'leaving'])
-  })
-
   test(
-    'swaps at once under reduced motion, with nothing moving',
+    'stays completely still on the first Plate under reduced motion',
     { tag: '@one-width' },
     async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.clock.install()
       await gotoReady(page, '/')
-      await next(page).click()
-      await expect(caption(page)).toHaveText('The farmers · 2 of 7')
-      await expect.poll(() => shownFile(page)).toContain('farmers')
-      expect(await movingPlates(page)).toEqual([])
+      const before = await shownFile(page)
+      await page.clock.runFor(10_000)
+      await expect(caption(page)).toHaveText('The paddy fields of Kashi')
+      expect(await shownFile(page)).toBe(before)
     },
   )
 
-  test('passes axe after a press', async ({ page }) => {
+  test('passes axe after advancing to the next Plate', async ({ page }) => {
+    await page.clock.install()
     await gotoReady(page, '/')
-    await next(page).click()
-    await expect(caption(page)).toHaveText('The farmers · 2 of 7')
+    await page.clock.runFor(3_100)
     await expect
       .poll(() =>
-        figure(page).evaluate((element) =>
-          element
-            .getAnimations({ subtree: true })
-            .every((animation) => animation.playState !== 'running'),
-        ),
+        page
+          .locator(HERO)
+          .evaluateAll((images: HTMLImageElement[]) =>
+            images.every((image) => image.complete && image.naturalWidth > 0),
+          ),
       )
       .toBe(true)
+    await page.clock.runFor(2_400)
+    await expect(caption(page)).toHaveText('The farmers')
     await expectNoAxeViolations(page)
   })
 
@@ -1686,20 +1540,32 @@ test.describe('the hero Plate', () => {
   )
 
   test(
-    'opens whichever Plate is on screen, and Close gives focus back',
+    'opens whichever Plate is on screen, pauses while open, and Close gives focus back',
     { tag: '@one-width' },
     async ({ page }) => {
+      await page.clock.install()
       await gotoReady(page, '/')
-      await next(page).click()
+      await page.clock.runFor(3_100)
+      await expect
+        .poll(() =>
+          page
+            .locator(HERO)
+            .evaluateAll((images: HTMLImageElement[]) =>
+              images.every((image) => image.complete && image.naturalWidth > 0),
+            ),
+        )
+        .toBe(true)
+      await page.clock.runFor(1_600)
       await expect.poll(() => shownFile(page)).toContain('farmers')
       await expect(opener(page)).toHaveAccessibleName('Open whole: The farmers')
       await opener(page).click()
       const lightbox = page.getByRole('dialog', { name: 'The farmers', exact: true })
       await expectWhole(lightbox, art('plate-farmers'))
+      await page.clock.runFor(6_000)
       await lightbox.getByRole('button', { name: 'Close' }).click()
       await expect(lightbox).toBeHidden()
       await expect(opener(page)).toBeFocused()
-      await expect(caption(page)).toHaveText('The farmers · 2 of 7')
+      await expect(caption(page)).toHaveText('The farmers')
     },
   )
 
@@ -2386,9 +2252,9 @@ test.describe('the homepage, section and topic pages as a set', () => {
 
   for (const { name, path, controls, ready } of [
     {
-      name: 'the viewer’s buttons',
+      name: 'the viewer’s lightbox trigger',
       path: '/',
-      controls: (page: Page) => page.locator('[role="group"] button'),
+      controls: (page: Page) => page.locator(`figure:has(${HERO}) button[aria-haspopup="dialog"]`),
     },
     {
       name: 'the chips under What’s on your mind?',

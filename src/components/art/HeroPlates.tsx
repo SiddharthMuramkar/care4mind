@@ -13,13 +13,14 @@ import { useLightbox } from './use-lightbox'
 export function HeroPlates({
   plates,
   ...rest
-}: Omit<ComponentProps<typeof PlateViewer>, 'onOpen' | 'onApproach'>) {
-  const { warm, open, lightbox } = useLightbox()
+}: Omit<ComponentProps<typeof PlateViewer>, 'onOpen' | 'onApproach' | 'paused'>) {
+  const { warm, open, isOpen, lightbox } = useLightbox()
   return (
     <>
       <PlateViewer
         plates={plates}
         {...rest}
+        paused={isOpen}
         onOpen={(index, opener) => {
           const plate = plates[index]
           if (plate) open(plate, opener)

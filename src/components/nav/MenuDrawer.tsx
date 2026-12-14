@@ -187,7 +187,7 @@ function ConceptsList({ nav, pathname, mapNote }: ListProps & { mapNote?: ReactN
           className={styles.page}
           aria-current={currentFor(pathname, index.href)}
         >
-          {index.label}
+          <span className={styles.name}>{index.label}</span>
         </Link>
       </li>
       {map ? (
@@ -197,7 +197,7 @@ function ConceptsList({ nav, pathname, mapNote }: ListProps & { mapNote?: ReactN
             className={styles.page}
             aria-current={currentFor(pathname, map.href)}
           >
-            {map.label}
+            <span className={styles.name}>{map.label}</span>
           </Link>
           {mapNote}
         </li>

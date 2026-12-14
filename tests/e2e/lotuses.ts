@@ -45,10 +45,13 @@ export const runningOnTheClock = (page: Page) =>
   page.evaluate(() =>
     document
       .getAnimations()
-      .filter(
-        (animation) =>
-          animation.playState === 'running' && animation.timeline instanceof DocumentTimeline,
-      )
+      .filter((animation) => {
+        if (animation.playState !== 'running' || !(animation.timeline instanceof DocumentTimeline))
+          return false
+        const target = (animation.effect as KeyframeEffect | null)?.target
+        // The homepage's hero Plate auto-slides on its own cadence by design.
+        return !(target instanceof Element && target.hasAttribute('data-hero-plate'))
+      })
       .map((animation) => {
         const target = (animation.effect as KeyframeEffect | null)?.target
         const name =

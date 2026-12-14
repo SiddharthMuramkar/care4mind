@@ -93,7 +93,9 @@ export default async function StartHerePage() {
                     href={hrefFor({ kind: 'concept', id: concept.slug })}
                     transitionTypes={turnForward}
                   >
-                    Read about&nbsp;<span lang={concept.lang}>{concept.name}</span>
+                    <span>
+                      Read about&nbsp;<span lang={concept.lang}>{concept.name}</span>
+                    </span>
                   </Link>
                 }
               />

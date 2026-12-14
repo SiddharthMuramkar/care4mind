@@ -12,7 +12,9 @@ import styles from './TopicChip.module.css'
 export function TopicChip({ topic, className }: { topic: TopicRef; className?: string }) {
   return (
     <span className={cx(styles.chip, className)} data-topic={topic.slug}>
-      <Transliterated text={topic.name} />
+      <span>
+        <Transliterated text={topic.name} />
+      </span>
     </span>
   )
 }

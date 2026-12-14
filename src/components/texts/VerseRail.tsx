@@ -11,8 +11,8 @@ import styles from './VerseRail.module.css'
  * :target-current yet.
  */
 const CURRENT = `[data-verse-rail] a:target-current { color: var(--color-surface-ink) }
-[data-verse-rail] a:target-current::before { transform: rotate(45deg) scale(1); opacity: 1 }
-[data-verse-rail] a:target-current > span:nth-child(2)::after { clip-path: inset(0) }`
+[data-verse-rail] a:target-current [data-verse-marker] { transform: rotate(45deg) scale(1); opacity: 1 }
+[data-verse-rail] a:target-current [data-verse-leader]::after { clip-path: inset(0) }`
 
 /** The part of a work a locator falls in: `2` for `2.54`; a single number has none. */
 const partOf = (locator: string) =>
@@ -49,8 +49,9 @@ export function VerseRail({ passages }: { passages: readonly PassageView[] }) {
               data-ink
             >
               <span>{passage.locator}</span>
-              <span className={styles.leader} aria-hidden />
+              <span className={styles.leader} data-verse-leader aria-hidden />
               <Numeral value={passage.locator} className={styles.numeral} decorative />
+              <span className={styles.dot} data-verse-marker aria-hidden="true" />
             </a>
           </li>
         ))}

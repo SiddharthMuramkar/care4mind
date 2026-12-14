@@ -1,9 +1,11 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 import { siteNav } from '@/components/nav'
 import { ProposalNote } from '@/components/proposals'
 import { home } from '@/content'
+import { cx } from '@/lib/cx'
 
 import { Emblem } from '../Emblem'
 import { Fleuron } from '../Fleuron'
@@ -143,7 +145,7 @@ export async function SiteFooter() {
               </ul>
             </li>
             {nav.proposals ? (
-              <li className={styles.group}>
+              <li className={cx(styles.group, styles.proposalsGroup)}>
                 <Link href={nav.proposals.href} className={styles.head}>
                   {nav.proposals.label}
                 </Link>
@@ -154,7 +156,32 @@ export async function SiteFooter() {
       </div>
       <div className={styles.imprint}>
         <HelpLine className={styles.help} />
-        <p className={styles.credit}>Powered by IIT Bombay-SJMSOM &amp; HUA</p>
+        <div className={styles.creditBlock}>
+          <p className={styles.credit}>Powered by IIT Bombay-SJMSOM &amp; HUA</p>
+          <div className={styles.partners}>
+            <span className={styles.partnerPlaque}>
+              <Image
+                src="/partners/iitb-sjmsom.png"
+                alt=""
+                width={112}
+                height={48}
+                loading="lazy"
+                className={styles.partnerLogo}
+              />
+            </span>
+            <span className={styles.partnerPlaque}>
+              <Image
+                src="/partners/hua.svg"
+                alt=""
+                width={40}
+                height={40}
+                unoptimized
+                loading="lazy"
+                className={styles.partnerLogo}
+              />
+            </span>
+          </div>
+        </div>
         <p className={styles.preview}>
           A preview of the new site, not yet public. Content carried over from the current site has
           not been reviewed yet.

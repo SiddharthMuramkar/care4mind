@@ -69,9 +69,9 @@
 .term {
   display: grid;
   gap: 0.75rem;
-  padding: 0.9rem 1.15rem 0.9rem 1.25rem;
+  padding: 1rem 1.25rem;
   border-inline-start: 3px solid var(--color-highlight);
-  border-radius: 0 4px 4px 0;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
   background: var(--color-surface);
   scroll-margin-top: 1.5rem;
 }
@@ -109,16 +109,26 @@
   text-decoration: none;
 }
 
-.list {
+/* Restore list markers cleared by Tailwind Preflight on running-text bullet and numbered lists. */
+.list,
+ul.list {
   margin: 0;
   max-width: var(--measure-text);
-  padding-inline-start: 1.25rem;
-  display: grid;
-  gap: 0.6rem;
+  list-style-type: disc;
+  padding-inline-start: 1.5em;
+}
+
+ol.list {
+  list-style-type: decimal;
+  padding-inline-start: 1.75em;
+}
+
+.list li + li {
+  margin-top: 0.45em;
 }
 
 .list li::marker {
-  color: var(--color-highlight);
+  color: var(--color-ink-muted);
 }
 
 .figure {
@@ -150,8 +160,8 @@
   --shade: var(--color-scroll-shadow);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  border: 1px solid var(--color-surface-rule);
-  border-radius: 4px;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-sm);
   /*
    * Scroll shadows, in CSS alone: a shade fixed at each edge of the frame (the left one just
    * past the first column), as dark from top to bottom as at the middle, and paper that scrolls
@@ -195,7 +205,7 @@
   padding: 0.75rem clamp(0.75rem, 2.5vw, 1rem);
   text-align: start;
   vertical-align: top;
-  border-top: 1px solid var(--color-surface-rule);
+  border-top: 1px solid var(--color-rule);
   overflow-wrap: break-word;
 }
 
@@ -219,7 +229,7 @@
   min-width: var(--head);
   max-width: var(--head);
   background: var(--paper);
-  box-shadow: inset -1px 0 var(--color-surface-rule);
+  box-shadow: inset -1px 0 var(--color-rule-strong);
 }
 
 .table thead th:first-child {
@@ -246,7 +256,7 @@
 
   .caption {
     display: block;
-    padding-inline: 0;
+    padding: 0 0 0.75rem;
     background: none;
   }
 
@@ -257,14 +267,27 @@
 
   .table tr {
     display: grid;
-    padding-block: 0.35rem;
-    border: 1px solid var(--color-surface-rule);
-    border-radius: 4px;
-    background: var(--color-surface);
+    padding: 0;
+    border: 1px solid var(--color-rule-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
   }
 
   .table :is(th, td) {
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--color-rule);
+  }
+
+  .table tbody th {
+    padding: 0.8rem 1rem;
     border-top: 0;
+    background: var(--color-surface);
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--text-large);
+    line-height: 1.3;
   }
 
   .table :is(th, td):first-child {
@@ -272,8 +295,12 @@
     width: auto;
     min-width: 0;
     max-width: none;
-    background: none;
+    border-top: 0;
     box-shadow: none;
+  }
+
+  .table td:first-child {
+    background: none;
   }
 
   /* A block, not a grid: its words, links and Devanagari run on as one paragraph. */
@@ -284,7 +311,9 @@
   .table td::before {
     content: attr(data-label);
     display: block;
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.2rem;
+    font-family: var(--font-ui);
+    --font-iast: var(--font-text);
     font-size: var(--text-small);
     font-weight: 600;
     color: var(--color-surface-muted);
@@ -307,36 +336,38 @@
 }
 
 /*
- * A verse card: an illuminated Mahalaxmi marigold-ivory Madhubani manuscript card with a
- * delicate Mithila double inner border hairline, lotus-rose corner diamonds, source chip,
- * and "Copy verse" beneath.
+ * A verse card: a warm marigold-ivory manuscript card with a single delicate inner hairline,
+ * diamond corners, a unified source chip, and "Copy verse" beneath.
  */
 .verseCard {
   --verse-leaf: var(--color-verse-wash);
   position: relative;
   display: grid;
   justify-items: center;
-  gap: 0.95rem;
-  padding: clamp(1.5rem, 4vw, 2.25rem) clamp(1.25rem, 4vw, 2.25rem);
+  gap: 1.05rem;
+  padding: clamp(2rem, 4.5vw, 2.5rem) clamp(1.85rem, 4.5vw, 2.5rem);
   background: var(--verse-leaf);
-  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, var(--color-rule-strong));
+  border-radius: var(--radius-md);
   box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--color-highlight) 38%, transparent),
-    inset 0 0 0 10px var(--verse-leaf),
-    inset 0 0 0 11px color-mix(in srgb, var(--color-highlight) 52%, transparent),
-    inset 0 0 0 15px var(--verse-leaf),
-    inset 0 0 0 16px color-mix(in srgb, var(--color-chrome-accent) 62%, var(--color-surface-rule)),
-    0 12px 24px -16px var(--color-paper-shadow);
+    inset 0 0 0 9px var(--verse-leaf),
+    inset 0 0 0 10px color-mix(in srgb, var(--color-highlight) 32%, var(--color-rule-strong)),
+    var(--shadow-card);
 }
 
-/* On a phone the verse stands clear of the frame's outer rule, 10 px in, by more than 12 px. */
+/* On a phone the verse stands generously clear of the 10 px inner rule and corner diamonds. */
 @media (width < 48rem) {
   .verseCard {
-    padding-inline: 1.65rem;
+    padding: 2rem 1.85rem;
   }
 }
 
 @media (forced-colors: active) {
+  .table tr {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
   .verseCard {
     background: Canvas;
     border: 1px solid CanvasText;
@@ -360,20 +391,23 @@
   text-align: start;
 }
 
-/* The source chip: the work and locator on a crisp morning-ivory slip. */
+/* The source chip: unified pill styling shared with "Show original" and "Copy verse". */
 .verse figcaption a {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
-  min-height: 2rem;
-  padding: 0.1rem 0.85rem;
+  min-height: 44px;
+  padding: 0.25rem 1.05rem;
   border: 1px solid var(--color-control-edge);
-  border-radius: 1rem;
+  border-radius: var(--radius-pill);
   background: var(--color-surface-raised);
   color: var(--color-surface-ink);
   text-decoration: none;
   font-family: var(--font-ui);
   --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .verse figcaption a::before {
@@ -385,44 +419,53 @@
   transform: rotate(45deg);
 }
 
-.verse figcaption a:hover {
-  border-color: var(--color-surface-link);
-  background: var(--color-wash-lotus);
-  color: var(--color-surface-link);
+@media (hover: hover) {
+  .verse figcaption a:hover {
+    border-color: var(--color-accent);
+    background: var(--color-wash-paddy);
+    color: var(--color-surface-ink);
+  }
 }
 
-/* "Copy verse", pressed into the paper. */
+/* "Copy verse", sharing the same pill language and press physics as the card's other controls. */
 .copy {
   appearance: none;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 1.125rem;
+  padding: 0.25rem 1.05rem;
   border: 1px solid var(--color-control-edge);
-  border-radius: 4px;
+  border-radius: var(--radius-pill);
   background: var(--color-surface-raised);
   color: var(--color-surface-ink);
   font-family: var(--font-ui);
   --font-iast: var(--font-text);
-  font-size: var(--text-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.3;
   cursor: pointer;
 }
 
-.copy:hover {
-  border-color: var(--color-surface-ink);
-  background: var(--color-wash-paddy);
-}
-
-.copy:active {
-  transform: translateY(1px);
+@media (hover: hover) {
+  .copy:hover {
+    border-color: var(--color-accent);
+    background: var(--color-wash-paddy);
+    color: var(--color-surface-ink);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .verse figcaption a,
   .copy {
     transition:
       transform var(--duration-instant) var(--ease-press),
       background-color var(--duration-quick) var(--ease-out),
       border-color var(--duration-quick) var(--ease-out);
+  }
+
+  .verse figcaption a:active,
+  .copy:active {
+    transform: translateY(1px);
   }
 }
 
@@ -447,7 +490,7 @@
 .provenance {
   margin: 0;
   padding-top: 1.25rem;
-  border-top: 1px solid var(--color-surface-rule);
+  border-top: 1px solid var(--color-rule);
   color: var(--color-surface-muted);
   font-size: var(--text-small);
   line-height: 1.6;

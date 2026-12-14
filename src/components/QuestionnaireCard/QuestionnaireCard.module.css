@@ -1,12 +1,22 @@
-.card {
+/*
+ * Questionnaire cards share ConceptCard's calm editorial surface and press physics, with a
+ * three- or four-row grid that never collides with ConceptCard's gloss/meta tracks.
+ */
+.card.card {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
   grid-template-areas:
     'title deva'
     'summary summary'
     'action action';
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  border-radius: var(--radius-md);
 }
 
-/* A card with its own Plate: the Concept card's row above the title, with no gloss or meta rows. */
-.card.withArt {
+/* A card with its own Plate: the Medallion sits above the title, with the status badge to its right. */
+.card.card.withArt {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto 1fr auto;
   grid-template-areas:
     'art deva'
     'title title'
@@ -20,7 +30,9 @@
 }
 
 @media (width < 30rem) {
-  .card {
+  .card.card:not(.withArt) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
     grid-template-areas:
       'deva'
       'title'
@@ -28,7 +40,7 @@
       'action';
   }
 
-  .badge {
+  .card.card:not(.withArt) .badge {
     justify-self: start;
   }
 }

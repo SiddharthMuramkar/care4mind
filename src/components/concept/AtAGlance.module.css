@@ -1,4 +1,4 @@
-/* The Terms a Concept explains, each on a slip linking to its place below. */
+/* The Terms a Concept explains, each on a calm slip linking to its place below. */
 .glance {
   /* The slips fold to one column by the box's own width (17.5rem is a 320 px phone's). */
   container: at-a-glance / inline-size;
@@ -29,7 +29,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.4rem;
+  gap: 0.6rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
@@ -69,30 +69,39 @@
 .term {
   display: grid;
   align-content: start;
-  gap: 0.15rem;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--color-control-edge);
-  border-radius: 4px;
+  gap: 0.2rem;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
   background: var(--color-surface);
   color: var(--color-surface-ink);
+  box-shadow: var(--shadow-card);
   text-decoration: none;
 }
 
-.term:hover {
-  border-color: var(--color-accent);
-  background: var(--color-wash-water);
+@media (hover: hover) {
+  .term:hover {
+    border-color: var(--color-accent);
+    background: var(--color-wash-paddy);
+  }
+}
+
+.term:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .name {
   font-family: var(--font-display);
-  font-size: var(--text-base);
+  font-weight: 500;
+  font-size: var(--text-body);
   line-height: 1.25;
   color: var(--color-surface-link);
 }
 
 .gloss {
   font-size: var(--text-small);
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--color-surface-muted);
 }
 
@@ -100,6 +109,7 @@
   .term {
     background: Canvas;
     border-color: LinkText;
+    box-shadow: none;
   }
 
   .term:hover {
@@ -119,10 +129,14 @@
    text still starts a short scroll down the inset, narrower column. */
 @media (width < 48rem) {
   .glance {
-    gap: 0.75rem;
+    gap: 0.6rem;
+  }
+
+  .grid {
+    gap: 0.45rem;
   }
 
   .term {
-    padding-block: 0.35rem;
+    padding: 0.4rem 0.65rem;
   }
 }

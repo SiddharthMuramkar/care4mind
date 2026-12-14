@@ -1,16 +1,17 @@
 /* The plate stands to the left of the cards, and stays in view while they pass. */
 .spread {
   display: grid;
-  gap: 2rem;
+  gap: 2.25rem;
 }
 
 .plate {
   align-self: start;
+  min-width: 0;
 }
 
 .cards {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
   min-width: 0;
 }
 
@@ -19,7 +20,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
 .cardList > li {
@@ -32,20 +33,28 @@
 }
 
 .also {
-  margin: 1rem 0 0;
-  font-size: var(--text-large);
-  font-weight: 400;
+  margin: 1.25rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-subsection);
+  line-height: 1.25;
   color: var(--color-surface-muted);
 }
 
 @media (width >= 64rem) {
   .spread {
-    grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr);
-    gap: 3rem;
+    grid-template-columns: minmax(18.5rem, 22rem) minmax(0, 1fr);
+    gap: 2.5rem;
   }
 
   .plate {
     position: sticky;
     top: var(--sticky-top);
+  }
+}
+
+@media (width >= 80rem) {
+  .spread {
+    gap: 3rem;
   }
 }
