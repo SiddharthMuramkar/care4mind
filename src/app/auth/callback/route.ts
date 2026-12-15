@@ -4,7 +4,7 @@ import { type NextRequest, NextResponse } from 'next/server'
 
 import { readFeatures } from '@/config/features'
 import { originUrlsFromHeaders, sessionHintCookieOptions } from '@/lib/auth/server'
-import { SESSION_HINT_COOKIE } from '@/lib/auth/shared'
+import { AUTH_ERROR_PATH, SESSION_HINT_COOKIE } from '@/lib/auth/shared'
 
 const authCallback = handleAuth({
   returnPathname: '/',
@@ -15,7 +15,7 @@ const authCallback = handleAuth({
   },
   onError({ error, request }) {
     console.error('[WorkOS auth callback]', error)
-    return NextResponse.redirect(new URL('/?auth=error', request.url), {
+    return NextResponse.redirect(new URL(AUTH_ERROR_PATH, request.url), {
       headers: { 'Cache-Control': 'no-store' },
     })
   },

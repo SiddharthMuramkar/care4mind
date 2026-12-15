@@ -8,6 +8,7 @@ import cta from '@/components/Cta'
 import { Emblem } from '@/components/Emblem'
 import { Fleuron } from '@/components/Fleuron'
 import { Folio } from '@/components/Folio'
+import { AuthErrorNotice } from '@/components/login'
 import { OrnamentRule } from '@/components/OrnamentRule'
 import { PageTurn, turnForward } from '@/components/PageTurn'
 import { PartnerLogos } from '@/components/PartnerLogos'
@@ -27,6 +28,7 @@ export function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const [page, topicCards, routes] = await Promise.all([home.get(), topics.list(), site.routes()])
   const startHereListed = routes.some((route) => route.kind === 'start')
+  const loginListed = routes.some((route) => route.kind === 'privacy')
   const closingLink = heroLinks(page.hero, startHereListed)[0]
   const plates = heroPlates.map((id) => {
     const { src, width, height, alt, caption } = art(id)
@@ -36,6 +38,7 @@ export default async function HomePage() {
   return (
     <PageTurn>
       <main id="main" className={styles.main}>
+        {loginListed ? <AuthErrorNotice /> : null}
         <section className={styles.hero} aria-labelledby="home-title">
           <Folio className={styles.heroFolio}>
             <div className={styles.heroMedia}>

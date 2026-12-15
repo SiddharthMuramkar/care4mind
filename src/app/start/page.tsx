@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Route } from 'next'
 import Link from 'next/link'
 
 import { SectionSticker } from '@/components/art'
@@ -16,11 +16,20 @@ import styles from './page.module.css'
 
 const PATH = hrefFor({ page: 'start' })
 
-const ORGANISED_LINKS = [
-  { href: hrefFor({ page: 'concepts' }), label: 'Explore Concepts' },
-  { href: hrefFor({ page: 'texts' }), label: 'Explore Traditional texts' },
-  { href: hrefFor({ page: 'library' }), label: 'Explore the Library' },
-] as const
+const ORGANISED_LINKS: Readonly<Record<string, { href: Route; label: string }>> = {
+  'Topics hold Concepts': {
+    href: `${hrefFor({ page: 'concepts' })}#topics-title` as Route,
+    label: 'Browse by topic',
+  },
+  'Concepts explain Terms': {
+    href: `${hrefFor({ page: 'concepts' })}#az-title` as Route,
+    label: 'Explore Concepts A–Z',
+  },
+  'Texts and the Library beside them': {
+    href: hrefFor({ page: 'texts' }),
+    label: 'Explore Traditional texts',
+  },
+}
 
 export function generateMetadata(): Promise<Metadata> {
   return metadataFor(PATH)
@@ -63,8 +72,8 @@ export default async function StartHerePage() {
           How the site is organised
         </h2>
         <ul className={styles.cards}>
-          {startHere.organised.map((card, index) => {
-            const link = ORGANISED_LINKS[index]
+          {startHere.organised.map((card) => {
+            const link = ORGANISED_LINKS[card.title]
             return (
               <li key={card.title} className={styles.card}>
                 <h3 className={styles.cardTitle}>{card.title}</h3>
