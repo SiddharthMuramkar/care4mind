@@ -1,7 +1,13 @@
 import type { Page } from '@playwright/test'
 
 import { hrefFor } from '@/content'
-import { SESSION_API_PATH, SIGN_IN_PATH, SIGN_UP_PATH } from '@/lib/auth/shared'
+import {
+  AUTH_ERROR_PATH,
+  CALLBACK_PATH,
+  SESSION_API_PATH,
+  SIGN_IN_PATH,
+  SIGN_UP_PATH,
+} from '@/lib/auth/shared'
 
 import { expect, gotoReady, scrollsSideways, test } from './fixtures'
 import { freshEmail, LOGGED_IN, signInInBrowser, workosStandInState } from './login'
@@ -211,5 +217,26 @@ test.describe('the auth routes and static prerendering', { tag: '@one-width' }, 
       const response = await request.get(path)
       expect(response.headers()['x-nextjs-prerender'], path).toMatch(/^1\b/)
     }
+  })
+
+  test('shows a dismissible retry alert on the homepage when the auth callback fails', async ({
+    page,
+  }) => {
+    await page.goto(`${CALLBACK_PATH}?error=access_denied`)
+    await expect(page).toHaveURL(AUTH_ERROR_PATH)
+    const alert = page.getByRole('main').getByRole('alert')
+    await expect(alert).toBeVisible()
+    await expect(alert).toContainText('Sign-in couldn’t be completed. Please try again.')
+    await expect(alert.getByRole('link', { name: 'Try signing in again' })).toHaveAttribute(
+      'href',
+      SIGN_IN_PATH,
+    )
+    await expect(header(page).getByRole('link', { name: 'Log in' })).toHaveAttribute(
+      'href',
+      `${SIGN_IN_PATH}?next=%2F`,
+    )
+    await alert.getByRole('button', { name: 'Dismiss' }).click()
+    await expect(alert).toHaveCount(0)
+    await expect(page).toHaveURL('/')
   })
 })

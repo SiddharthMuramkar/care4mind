@@ -142,12 +142,6 @@
   font-size: 1.1875rem;
 }
 
-@media (width >= 48rem) {
-  .heading {
-    padding-inline-end: 0;
-  }
-}
-
 /* A section's name heads its pages; on hover and focus a line draws in under it. */
 .head {
   position: relative;
@@ -258,6 +252,10 @@
  */
 @supports selector(::details-content) {
   @media (width >= 48rem) {
+    .heading {
+      padding-inline-end: 0;
+    }
+
     .fold::details-content {
       content-visibility: visible;
     }
@@ -311,40 +309,7 @@
   text-align: center;
 }
 
-.creditBlock {
-  display: grid;
-  justify-items: center;
-  gap: 0.75rem;
-}
-
-.partners {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-}
-
-.partnerPlaque {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.45rem 0.75rem;
-  border: 1px solid var(--color-rule-strong);
-  border-radius: var(--radius-md);
-  background: var(--color-partner-plaque);
-  forced-color-adjust: none;
-}
-
-.partnerLogo {
-  display: block;
-  height: 36px;
-  width: auto;
-  max-width: 100%;
-}
-
 .help,
-.credit,
 .preview {
   margin: 0;
   max-width: 52ch;
@@ -357,13 +322,6 @@
 .help {
   color: var(--color-ink);
   font-size: var(--text-base);
-}
-
-.credit {
-  font-family: var(--font-ui);
-  --font-iast: var(--font-text);
-  font-size: var(--text-small);
-  font-weight: 500;
 }
 
 @media (forced-colors: active) {
@@ -382,10 +340,6 @@
   .topic::before {
     forced-color-adjust: none;
     background: CanvasText;
-  }
-
-  .partnerPlaque {
-    border: 1px solid CanvasText;
   }
 }
 

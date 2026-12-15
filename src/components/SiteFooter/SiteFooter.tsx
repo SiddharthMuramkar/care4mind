@@ -1,41 +1,26 @@
-import Image from 'next/image'
 import Link from 'next/link'
-import type { ReactNode } from 'react'
 
 import { siteNav } from '@/components/nav'
 import { ProposalNote } from '@/components/proposals'
+import { siteConfig } from '@/config/site'
 import { home } from '@/content'
 import { cx } from '@/lib/cx'
 
 import { Emblem } from '../Emblem'
 import { Fleuron } from '../Fleuron'
-import { ChevronGlyph } from '../glyphs'
 import { HelpLine } from '../HelpLine'
 import { Logo } from '../Logo'
+import { PartnerLogos } from '../PartnerLogos'
+import { FooterFold } from './FooterFold'
 import styles from './SiteFooter.module.css'
-
-/**
- * A long list under its column's heading. On a phone it folds shut, opened by the chevron at the
- * end of the heading's line, with or without JavaScript; from 48rem it stands open, unfolded.
- */
-function Fold({ section, children }: { section: string; children: ReactNode }) {
-  return (
-    <details className={styles.fold}>
-      <summary className={styles.toggle}>
-        <ChevronGlyph className={styles.chevron} />
-        <span className="sr-only">{`More in ${section}`}</span>
-      </summary>
-      {children}
-    </details>
-  )
-}
 
 /**
  * The colophon every page ends with: the Emblem beside the wordmark with the motto under them,
  * the tagline, the full navigation in three headed columns (Concepts with the topics, Library
  * with its pages, and More: Traditional texts, Questionnaires, Search, Privacy while it exists,
  * the Picture credits), the proposals while one is on, the help line, always open, the credit and
- * the preview notice. Without JavaScript, the header's Menu leads here.
+ * the preview notice while the site is not yet public. Without JavaScript, the header's Menu leads
+ * here.
  */
 export async function SiteFooter() {
   const [nav, { tagline, shloka }] = await Promise.all([siteNav(), home.get()])
@@ -69,7 +54,7 @@ export async function SiteFooter() {
                     {concepts.label}
                   </Link>
                 </h2>
-                <Fold section={concepts.label}>
+                <FooterFold section={concepts.label}>
                   <ul className={styles.pages}>
                     {nav.concepts.topics.map((topic) => (
                       <li key={topic.slug} className={styles.topic} data-topic={topic.slug}>
@@ -87,7 +72,7 @@ export async function SiteFooter() {
                       </li>
                     ) : null}
                   </ul>
-                </Fold>
+                </FooterFold>
               </li>
             ) : null}
             {library ? (
@@ -97,7 +82,7 @@ export async function SiteFooter() {
                     {library.label}
                   </Link>
                 </h2>
-                <Fold section={library.label}>
+                <FooterFold section={library.label}>
                   <ul className={styles.pages}>
                     {nav.library.pages.map((page) => (
                       <li key={page.slug}>
@@ -107,7 +92,7 @@ export async function SiteFooter() {
                       </li>
                     ))}
                   </ul>
-                </Fold>
+                </FooterFold>
               </li>
             ) : null}
             <li className={styles.group}>
@@ -156,36 +141,13 @@ export async function SiteFooter() {
       </div>
       <div className={styles.imprint}>
         <HelpLine className={styles.help} />
-        <div className={styles.creditBlock}>
-          <p className={styles.credit}>Powered by IIT Bombay-SJMSOM &amp; HUA</p>
-          <div className={styles.partners}>
-            <span className={styles.partnerPlaque}>
-              <Image
-                src="/partners/iitb-sjmsom.png"
-                alt=""
-                width={112}
-                height={48}
-                loading="lazy"
-                className={styles.partnerLogo}
-              />
-            </span>
-            <span className={styles.partnerPlaque}>
-              <Image
-                src="/partners/hua.svg"
-                alt=""
-                width={40}
-                height={40}
-                unoptimized
-                loading="lazy"
-                className={styles.partnerLogo}
-              />
-            </span>
-          </div>
-        </div>
-        <p className={styles.preview}>
-          A preview of the new site, not yet public. Content carried over from the current site has
-          not been reviewed yet.
-        </p>
+        <PartnerLogos variant="footer" />
+        {siteConfig.indexable ? null : (
+          <p className={styles.preview}>
+            A preview of the new site, not yet public. Content carried over from the current site
+            has not been reviewed yet.
+          </p>
+        )}
       </div>
     </footer>
   )

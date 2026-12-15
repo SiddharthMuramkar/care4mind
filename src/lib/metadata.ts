@@ -12,8 +12,11 @@ import { site, type PageDescription } from '@/content'
 /** The homepage keeps the site's own title. */
 const HOME_TITLE = `${config.name}: Indian psychology`
 
-/** The 404 page's metadata: a title, and no canonical address, as it is no page of the site. */
-export const notFoundMetadata: Metadata = { title: { absolute: `Page not found · ${config.name}` } }
+/** The 404 page's metadata: a title, noindex unconditionally, and no canonical address, as it is no page of the site. */
+export const notFoundMetadata: Metadata = {
+  title: { absolute: `Page not found · ${config.name}` },
+  robots: { index: false, follow: false },
+}
 
 /** A path on the production site, as an absolute URL: canonical addresses and the sitemap. */
 export function absoluteUrl(path: string): string {
@@ -42,7 +45,14 @@ export async function metadataFor(path: string): Promise<Metadata> {
     title: { absolute: title },
     description,
     alternates: { canonical },
-    openGraph: { type: 'website', siteName: config.name, title, description, url: canonical },
+    openGraph: {
+      type: 'website',
+      locale: 'en_IN',
+      siteName: config.name,
+      title,
+      description,
+      url: canonical,
+    },
     twitter: { card: 'summary_large_image', title, description },
   }
 }

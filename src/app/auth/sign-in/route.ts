@@ -4,7 +4,7 @@ import { type NextRequest, NextResponse } from 'next/server'
 import { readFeatures } from '@/config/features'
 import { safeReturnAddress } from '@/lib/auth/return-address'
 import { canonicalAuthStartUrl, requestOrigin, resolveRedirectUri } from '@/lib/auth/server'
-import { SIGN_IN_PATH } from '@/lib/auth/shared'
+import { AUTH_ERROR_PATH, SIGN_IN_PATH } from '@/lib/auth/shared'
 
 /**
  * Initiate login URI (`/auth/sign-in/`): starts a WorkOS AuthKit PKCE sign-in flow and redirects
@@ -32,11 +32,18 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const loginHint = params.get('login_hint')?.trim()
   const organizationId = params.get('organization_id')?.trim()
 
-  const url = await getSignInUrl({
-    returnTo,
-    ...(loginHint && loginHint.length <= 320 ? { loginHint } : {}),
-    ...(organizationId && organizationId.length <= 128 ? { organizationId } : {}),
-    ...(redirectUri ? { redirectUri } : {}),
-  })
-  return NextResponse.redirect(url, { headers: { 'Cache-Control': 'no-store' } })
+  try {
+    const url = await getSignInUrl({
+      returnTo,
+      ...(loginHint && loginHint.length <= 320 ? { loginHint } : {}),
+      ...(organizationId && organizationId.length <= 128 ? { organizationId } : {}),
+      ...(redirectUri ? { redirectUri } : {}),
+    })
+    return NextResponse.redirect(url, { headers: { 'Cache-Control': 'no-store' } })
+  } catch (error) {
+    console.error('[WorkOS sign-in]', error)
+    return NextResponse.redirect(new URL(AUTH_ERROR_PATH, request.url), {
+      headers: { 'Cache-Control': 'no-store' },
+    })
+  }
 }

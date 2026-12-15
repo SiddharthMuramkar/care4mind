@@ -8,8 +8,10 @@ import cta from '@/components/Cta'
 import { Emblem } from '@/components/Emblem'
 import { Fleuron } from '@/components/Fleuron'
 import { Folio } from '@/components/Folio'
+import { AuthErrorNotice } from '@/components/login'
 import { OrnamentRule } from '@/components/OrnamentRule'
 import { PageTurn, turnForward } from '@/components/PageTurn'
+import { PartnerLogos } from '@/components/PartnerLogos'
 import { Text } from '@/components/prose'
 import { TopicCard } from '@/components/topics'
 import { home, hrefFor, site, topics } from '@/content'
@@ -26,6 +28,7 @@ export function generateMetadata(): Promise<Metadata> {
 export default async function HomePage() {
   const [page, topicCards, routes] = await Promise.all([home.get(), topics.list(), site.routes()])
   const startHereListed = routes.some((route) => route.kind === 'start')
+  const loginListed = routes.some((route) => route.kind === 'privacy')
   const closingLink = heroLinks(page.hero, startHereListed)[0]
   const plates = heroPlates.map((id) => {
     const { src, width, height, alt, caption } = art(id)
@@ -35,6 +38,7 @@ export default async function HomePage() {
   return (
     <PageTurn>
       <main id="main" className={styles.main}>
+        {loginListed ? <AuthErrorNotice /> : null}
         <section className={styles.hero} aria-labelledby="home-title">
           <Folio className={styles.heroFolio}>
             <div className={styles.heroMedia}>
@@ -156,54 +160,130 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <OrnamentRule className={styles.rule} />
-
-        <section
-          id="how-it-works"
-          className={cx(styles.section, styles.howItWorksBand)}
-          aria-labelledby="how-it-works-title"
-        >
-          <h2 id="how-it-works-title" className={styles.sectionTitle}>
-            How it works
-          </h2>
-          <p className={styles.sectionIntro}>
-            <Text text={page.howItWorks} />
+          <p className={styles.featuredMore}>
+            <Link
+              href={hrefFor({ page: 'concepts' })}
+              transitionTypes={turnForward}
+              className={styles.textLink}
+            >
+              Browse all concepts
+            </Link>
           </p>
         </section>
 
         <OrnamentRule className={styles.rule} />
 
-        <section
-          id="who-behind"
-          className={cx(styles.section, styles.whoBehind, styles.whoBehindBand)}
-          aria-labelledby="who-behind-title"
-        >
-          <div className={styles.emblem}>
-            <Emblem variant="ring" size={120} decorative={false} className={styles.emblemImg} />
-          </div>
-          <h2 id="who-behind-title" className={styles.sectionTitle}>
-            Who’s behind this
-          </h2>
-          <p className={styles.sectionIntro}>
-            <Text text={page.whoBehind} />
-          </p>
-        </section>
+        <div className={styles.lowerSpectrum}>
+          <section
+            id="how-it-works"
+            className={cx(styles.section, styles.howItWorksBand)}
+            aria-labelledby="how-it-works-title"
+          >
+            <h2 id="how-it-works-title" className={styles.sectionTitle}>
+              How it works
+            </h2>
+            <p className={styles.sectionIntro}>
+              <Text text={page.howItWorks} />
+            </p>
+            <ol className={styles.steps}>
+              <li className={styles.step}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  01
+                </span>
+                <h3 className={styles.stepTitle}>Pick a topic</h3>
+                <p className={styles.stepBody}>
+                  Start with one of the five themes or an everyday question that brings you here.
+                </p>
+                <a href="#topics" className={styles.stepLink}>
+                  Browse the five topics
+                </a>
+              </li>
+              <li className={styles.step}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  02
+                </span>
+                <h3 className={styles.stepTitle}>Read the plain summary</h3>
+                <p className={styles.stepBody}>
+                  Each concept opens in everyday English with its Sanskrit name and meaning glossed.
+                </p>
+                <Link
+                  href={hrefFor({ page: 'concepts' })}
+                  transitionTypes={turnForward}
+                  className={styles.stepLink}
+                >
+                  See all concepts
+                </Link>
+              </li>
+              <li className={styles.step}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  03
+                </span>
+                <h3 className={styles.stepTitle}>Go deeper</h3>
+                <p className={styles.stepBody}>
+                  Follow every idea back to original Sanskrit verses, translations, and scholarly
+                  citations.
+                </p>
+                <Link
+                  href={hrefFor({ page: 'texts' })}
+                  transitionTypes={turnForward}
+                  className={styles.stepLink}
+                >
+                  Read traditional texts
+                </Link>
+              </li>
+            </ol>
+          </section>
 
-        <section className={styles.closingSection} aria-label="Closing">
-          <FolkBorder variant="dot-line" />
-          <p className={styles.closing}>
-            <Text text={page.closing} />
-          </p>
-          {closingLink ? (
-            <p className={styles.closingCta}>
-              <Link href={closingLink.href} className={cta.primary} data-ink>
-                {closingLink.label}
+          <OrnamentRule className={styles.spectrumRule} />
+
+          <section
+            id="who-behind"
+            className={cx(styles.section, styles.whoBehind, styles.whoBehindBand)}
+            aria-labelledby="who-behind-title"
+          >
+            <div className={styles.emblem}>
+              <Emblem variant="ring" size={120} decorative={false} className={styles.emblemImg} />
+            </div>
+            <h2 id="who-behind-title" className={styles.sectionTitle}>
+              Who’s behind this
+            </h2>
+            <p className={styles.sectionIntro}>
+              <Text text={page.whoBehind} />
+            </p>
+            <PartnerLogos variant="section" className={styles.whoPartners} />
+            <p className={styles.whoLinks}>
+              <Link
+                href={hrefFor({ page: 'references' })}
+                transitionTypes={turnForward}
+                className={styles.whoLink}
+              >
+                References
+              </Link>
+              <span aria-hidden="true">·</span>
+              <Link
+                href={hrefFor({ page: 'credits' })}
+                transitionTypes={turnForward}
+                className={styles.whoLink}
+              >
+                Picture credits
               </Link>
             </p>
-          ) : null}
-        </section>
+          </section>
+
+          <section className={styles.closingSection} aria-label="Closing">
+            <FolkBorder variant="dot-line" className={styles.closingBorder} />
+            <p className={styles.closing}>
+              <Text text={page.closing} />
+            </p>
+            {closingLink ? (
+              <p className={styles.closingCta}>
+                <Link href={closingLink.href} className={cta.primary} data-ink>
+                  {closingLink.label}
+                </Link>
+              </p>
+            ) : null}
+          </section>
+        </div>
       </main>
     </PageTurn>
   )

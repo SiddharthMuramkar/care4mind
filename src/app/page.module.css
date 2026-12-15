@@ -8,7 +8,7 @@
   overflow-x: clip;
 }
 
-/* The closing marigold band meets the dark-canopy footer flush, closing the raw green gap. */
+/* The lower dawn spectrum ends on marigold wash and meets the dark-canopy footer flush. */
 .main ~ footer {
   margin-top: 0;
 }
@@ -91,9 +91,9 @@
 .heroTitle {
   order: 3;
   margin: 0;
-  font-family: var(--font-text);
-  font-weight: 400;
-  font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.125rem, 1.45rem + 2.5vw, 3.5rem);
   line-height: 1.12;
   letter-spacing: -0.015em;
 }
@@ -249,7 +249,7 @@
   align-items: center;
   min-height: 2.75rem;
   padding: 0.55rem 1.15rem;
-  border: 1px solid var(--color-rule-strong);
+  border: 1px solid var(--color-control-edge);
   border-radius: var(--radius-pill);
   background: var(--color-surface-raised);
   color: var(--color-ink);
@@ -313,47 +313,28 @@
   scroll-margin-top: 1.5rem;
 }
 
-/* Full-bleed pastel band backdrops painted behind 60rem/72rem content sections without altering box width. */
-.topicsBand,
-.howItWorksBand,
-.whoBehindBand {
+/* Full-bleed feathered paddy wash behind Explore by topic without altering its box width. */
+.topicsBand {
   position: relative;
   isolation: isolate;
   padding-block: clamp(1.75rem, 4vw, 2.75rem);
 }
 
-.topicsBand::before,
-.howItWorksBand::before,
-.whoBehindBand::before,
-.closingSection::before {
+.topicsBand::before {
   content: '';
   position: absolute;
   inset-block: 0;
-  left: 50%;
+  left: calc(50% - 50vw);
   width: 100vw;
-  transform: translateX(-50%);
   z-index: -1;
   pointer-events: none;
-}
-
-.topicsBand::before {
-  background: var(--color-band-paddy-base);
-  border-block: 1px solid var(--color-rule);
-}
-
-.howItWorksBand {
-  justify-items: center;
-  text-align: center;
-}
-
-.howItWorksBand::before {
-  background: var(--color-wash-water);
-  border-block: 1px solid var(--color-rule);
-}
-
-.whoBehindBand::before {
-  background: var(--color-wash-paddy);
-  border-block: 1px solid var(--color-rule);
+  background: linear-gradient(
+    180deg,
+    var(--color-ground) 0%,
+    var(--color-band-paddy-base) 14%,
+    var(--color-band-paddy-base) 86%,
+    var(--color-ground) 100%
+  );
 }
 
 .sectionTitle {
@@ -406,7 +387,7 @@
 
 @media (width >= 48rem) {
   .topics {
-    grid-template-columns: repeat(auto-fill, minmax(11.25rem, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
   }
 }
@@ -436,6 +417,143 @@
   min-width: 0;
 }
 
+.featuredMore {
+  margin: 0;
+  justify-self: start;
+}
+
+/* Luminous Kashi Dawn Spectrum: one continuous angled rainbow wash across the lower homepage bands. */
+.lowerSpectrum {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  background-color: var(--color-ground);
+  background-image:
+    radial-gradient(ellipse 92% 48% at 84% 26%, var(--color-spectrum-veil) 0%, transparent 72%),
+    linear-gradient(
+      174deg,
+      var(--color-ground) 0%,
+      var(--color-spectrum-mint) 14%,
+      var(--color-wash-water) 30%,
+      var(--color-spectrum-lavender) 48%,
+      var(--color-wash-lotus) 66%,
+      var(--color-spectrum-apricot) 83%,
+      var(--color-wash-marigold) 100%
+    );
+}
+
+.howItWorksBand {
+  padding-block: clamp(2.5rem, 5vw, 3.75rem) clamp(1.75rem, 3.5vw, 2.5rem);
+  justify-items: center;
+  text-align: center;
+}
+
+.steps {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  width: 100%;
+  display: grid;
+  gap: 1rem;
+  text-align: start;
+}
+
+@media (width >= 48rem) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.step {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.stepNum {
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--color-surface-link);
+  line-height: 1.2;
+}
+
+.stepTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-reading);
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.stepBody {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-base);
+  line-height: 1.55;
+}
+
+.stepLink {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 2.25rem;
+  margin-top: 0.35rem;
+  color: var(--color-link);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.4;
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.06em;
+}
+
+@media (width < 48rem) {
+  .stepLink {
+    min-height: 44px;
+  }
+}
+
+@media (hover: hover) {
+  .stepLink:hover {
+    color: var(--color-link-hover);
+    text-decoration-thickness: 2px;
+  }
+}
+
+.stepLink:focus-visible {
+  color: var(--color-link-hover);
+  text-decoration-thickness: 2px;
+}
+
+.stepLink:active {
+  text-decoration-thickness: 3px;
+}
+
+.spectrumRule {
+  width: min(24rem, calc(100% - 2rem));
+  margin-inline: auto;
+  margin-block: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.whoBehindBand {
+  padding-block: clamp(1.75rem, 3.5vw, 2.5rem) clamp(2rem, 4vw, 3rem);
+}
+
 /* The Emblem sits cleanly without multi-ring halos: above words on phone, beside from 48rem. */
 .emblem {
   display: inline-grid;
@@ -452,47 +570,107 @@
   box-shadow: var(--shadow-card);
 }
 
-@media (width >= 48rem) {
-  .whoBehind {
-    grid-template-columns: auto minmax(0, 38rem);
-    justify-content: center;
-    column-gap: clamp(1.75rem, 3.5vw, 2.75rem);
-    row-gap: 0.65rem;
-    align-items: center;
-  }
+.whoPartners {
+  margin-top: 0.25rem;
+}
 
-  .emblem {
-    grid-row: 1 / span 2;
-    align-self: center;
-  }
+.whoLinks {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.65rem;
+  color: var(--color-ink-muted);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
 
-  .whoBehind .sectionTitle {
-    align-self: end;
-  }
+.whoLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  color: var(--color-link);
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.06em;
+}
 
-  .whoBehind .sectionIntro {
-    align-self: start;
-    max-width: none;
+@media (width < 48rem) {
+  .whoLink {
+    min-height: 44px;
   }
 }
 
-/* The folk border sits flush at the top edge of the marigold closing band, equidistant from Who's behind this and the closing line. */
+@media (hover: hover) {
+  .whoLink:hover {
+    color: var(--color-link-hover);
+    text-decoration-thickness: 2px;
+  }
+}
+
+.whoLink:focus-visible {
+  color: var(--color-link-hover);
+  text-decoration-thickness: 2px;
+}
+
+.whoLink:active {
+  text-decoration-thickness: 3px;
+}
+
+@media (width >= 48rem) {
+  .whoBehind {
+    grid-template-columns: auto minmax(0, 38rem);
+    grid-template-rows: repeat(4, auto);
+    justify-content: center;
+    column-gap: clamp(1.75rem, 3.5vw, 2.75rem);
+    row-gap: 0.65rem;
+    align-items: start;
+  }
+
+  .emblem {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    align-self: start;
+    margin-top: 0.25rem;
+  }
+
+  .whoBehind .sectionTitle,
+  .whoBehind .sectionIntro,
+  .whoPartners,
+  .whoLinks {
+    grid-column: 2;
+  }
+
+  .whoBehind .sectionIntro {
+    max-width: none;
+  }
+
+  .whoPartners {
+    margin-top: 0.75rem;
+  }
+
+  .whoLinks {
+    margin-top: 0.25rem;
+  }
+}
+
+/* The folk border sits equidistant between Who's behind this and the closing line inside the dawn spectrum. */
 .closingSection {
-  position: relative;
-  isolation: isolate;
   display: grid;
   justify-items: center;
   width: 100%;
   max-width: 60rem;
   margin-inline: auto;
   padding-inline: clamp(1rem, 4vw, 3rem);
+  padding-top: var(--section-gap);
   padding-bottom: clamp(3rem, 6vw, 4.5rem);
   text-align: center;
 }
 
-.closingSection::before {
-  inset-block: 0;
-  background: var(--color-wash-marigold);
+.closingBorder {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 .closing {
@@ -510,9 +688,9 @@
 }
 
 /*
- * From 64rem the sections widen with the hero's Folio, and the cards take explicit columns: at
- * these widths `auto-fill` leaves the five topics at four and one, and the three featured at two.
- * Last, so it overrides the rules above at equal specificity.
+ * From 64rem the sections widen with the hero's Folio, and the cards take explicit columns: the
+ * five topics sit in a single row of five, and the three featured cards sit three across instead
+ * of two. Last, so it overrides the rules above at equal specificity.
  */
 @media (width >= 64rem) {
   .section,
@@ -541,9 +719,10 @@
   }
 }
 
-/* Forced colors: drop decorative radial washes and box-shadow accents; keep explicit borders. */
+/* Forced colors: drop decorative washes, edge masks, and box-shadow accents; keep explicit borders. */
 @media (forced-colors: active) {
-  .hero {
+  .hero,
+  .lowerSpectrum {
     background-image: none;
   }
 
@@ -552,11 +731,17 @@
     box-shadow: none;
   }
 
-  .topicsBand::before,
-  .howItWorksBand::before,
-  .whoBehindBand::before,
-  .closingSection::before {
+  .topicsBand::before {
     display: none;
+  }
+
+  .step {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  .closingBorder {
+    mask-image: none;
   }
 
   .emblemImg {

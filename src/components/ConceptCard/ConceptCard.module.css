@@ -4,6 +4,7 @@
  */
 .card {
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-rows: auto auto auto 1fr auto;
@@ -160,7 +161,13 @@
   margin-top: 0.5rem;
 }
 
+/*
+ * Static positioning lets both the stretched card link (`::after`) and any data-ink ripple
+ * (`::before`) anchor to `.card` with matching rounded corners.
+ */
 .action :is(a, button) {
+  position: static;
+  isolation: auto;
   display: inline-flex;
   align-items: center;
   min-height: 48px;
@@ -169,6 +176,10 @@
   font-weight: 600;
   text-decoration-line: underline;
   text-underline-offset: 0.18em;
+}
+
+.action :is(a, button)[data-ink]::before {
+  border-radius: var(--radius-md);
 }
 
 @media (hover: hover) {
@@ -182,15 +193,10 @@
   content: '';
   position: absolute;
   inset: -1px;
-  border-radius: inherit;
+  border-radius: var(--radius-md);
 }
 
-/* A data-ink action is itself positioned; keeping inset: 0 matches its own box cleanly. */
-.action :is(a, button)[data-ink]::after {
-  inset: 0;
-}
-
-.featured .action :is(a, button):not([data-ink])::after {
+.featured .action :is(a, button)::after {
   inset: -2px -1px -1px;
 }
 

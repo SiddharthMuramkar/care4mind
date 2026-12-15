@@ -23,3 +23,8 @@ export const CONFIRM_DELETE_PARAM = 'confirm-delete'
 
 /** Query parameter set on the Privacy page once an account has been deleted. */
 export const ACCOUNT_DELETED_PARAM = 'account-deleted'
+
+/** Query parameter and value set on the homepage when an auth redirect fails. */
+export const AUTH_ERROR_PARAM = 'auth'
+export const AUTH_ERROR_VALUE = 'error'
+export const AUTH_ERROR_PATH = `/?${AUTH_ERROR_PARAM}=${AUTH_ERROR_VALUE}`

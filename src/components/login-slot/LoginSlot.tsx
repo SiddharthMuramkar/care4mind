@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { Suspense, useEffect, useState, useSyncExternalStore } from 'react'
 
 import { signOutAction } from '@/lib/auth/actions'
+import { AUTH_ERROR_PARAM } from '@/lib/auth/shared'
 
 import { useHydrated } from '../browser'
 import { hasSessionHint, isLoggedIn } from './user-session'
@@ -23,7 +24,10 @@ interface LinkProps {
 function LogInLink({ href, className }: LinkProps) {
   const hydrated = useHydrated()
   const pathname = usePathname()
-  const query = useSearchParams().toString()
+  const searchParams = useSearchParams()
+  const nextParams = new URLSearchParams(searchParams.toString())
+  nextParams.delete(AUTH_ERROR_PARAM)
+  const query = nextParams.toString()
   // Only once the page is interactive: a static page was built without a real address to return to.
   const here =
     hydrated && !AUTH_ROUTES.test(pathname)

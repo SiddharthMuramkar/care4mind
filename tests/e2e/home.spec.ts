@@ -495,3 +495,41 @@ test("a featured Concept card's focus ring contrasts with the colour behind it",
   const concept = page.getByRole('link', { name: 'Read about Vikṣepa' })
   expect(await focusRingContrast(page, concept)).toBeGreaterThanOrEqual(3)
 })
+
+test('How it works lays out the three steps and Who’s behind this shows the institutional plaques', async ({
+  page,
+}) => {
+  await gotoReady(page, '/')
+
+  const how = section(page, 'How it works')
+  await expect(how.getByRole('listitem')).toHaveCount(3)
+  await expect(how.getByRole('heading', { level: 3 })).toHaveText([
+    'Pick a topic',
+    'Read the plain summary',
+    'Go deeper',
+  ])
+
+  const who = section(page, 'Who’s behind this')
+  await expect(who).toContainText('Powered by IIT Bombay-SJMSOM & HUA')
+  const iitb = who.locator('img[src*="iitb-sjmsom"]')
+  const hua = who.locator('img[src*="hua.svg"]')
+  await expect(iitb).toHaveCount(1)
+  await expect(hua).toHaveCount(1)
+  await iitb.scrollIntoViewIfNeeded()
+  for (const logo of [iitb, hua]) {
+    await expect(logo).toBeVisible()
+    await expect(logo).toHaveAttribute('alt', '')
+    await expect(logo).not.toHaveAttribute('sizes')
+    await expect
+      .poll(() => logo.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBeGreaterThan(0)
+  }
+  await expect(who.getByRole('link', { name: 'References' })).toHaveAttribute(
+    'href',
+    '/library/references/',
+  )
+  await expect(who.getByRole('link', { name: 'Picture credits' })).toHaveAttribute(
+    'href',
+    '/credits/',
+  )
+})

@@ -30,7 +30,7 @@
   content: '';
   position: absolute;
   inset-inline: 1.45rem;
-  top: calc(50% + 0.68em);
+  bottom: 0.45rem;
   height: 1px;
   background: currentColor;
   opacity: 0.72;

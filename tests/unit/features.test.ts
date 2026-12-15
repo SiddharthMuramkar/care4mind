@@ -10,6 +10,7 @@ const FLAGS = [
   { flag: 'conceptMap', variable: 'FEATURE_CONCEPT_MAP' },
   { flag: 'startHere', variable: 'FEATURE_START_HERE' },
   { flag: 'whatsOnYourMind', variable: 'FEATURE_WHATS_ON_YOUR_MIND' },
+  { flag: 'proposals', variable: 'FEATURE_PROPOSALS' },
   { flag: 'login', variable: 'FEATURE_LOGIN' },
   { flag: 'draftArt', variable: 'FEATURE_DRAFT_ART' },
 ] as const satisfies readonly { flag: keyof Features; variable: string }[]
@@ -77,6 +78,7 @@ describe('feature flags', () => {
       conceptMap: true,
       startHere: true,
       whatsOnYourMind: true,
+      proposals: true,
       login: true,
       draftArt: true,
     })
@@ -88,19 +90,24 @@ describe('feature flags', () => {
       conceptMap: false,
       startHere: false,
       whatsOnYourMind: false,
+      proposals: false,
       login: false,
       draftArt: false,
     })
   })
 
-  it('shows the proposals page while any proposal is on, and the other flags have no say', () => {
+  it('shows the proposals page only when proposals and at least one proposal feature are on', () => {
     const off = flagsOff()
     expect(proposalsPageOn(off)).toBe(false)
-    expect(proposalsPageOn({ ...off, questionnairePreview: true })).toBe(false)
-    expect(proposalsPageOn({ ...off, draftArt: true })).toBe(false)
-    expect(proposalsPageOn({ ...off, conceptMap: true })).toBe(true)
-    expect(proposalsPageOn({ ...off, startHere: true })).toBe(true)
-    expect(proposalsPageOn({ ...off, whatsOnYourMind: true })).toBe(true)
+    expect(proposalsPageOn({ ...off, proposals: true })).toBe(false)
+    expect(proposalsPageOn({ ...off, proposals: true, questionnairePreview: true })).toBe(false)
+    expect(proposalsPageOn({ ...off, proposals: true, draftArt: true })).toBe(false)
+    expect(proposalsPageOn({ ...off, conceptMap: true })).toBe(false)
+    expect(proposalsPageOn({ ...off, startHere: true })).toBe(false)
+    expect(proposalsPageOn({ ...off, whatsOnYourMind: true })).toBe(false)
+    expect(proposalsPageOn({ ...off, proposals: true, conceptMap: true })).toBe(true)
+    expect(proposalsPageOn({ ...off, proposals: true, startHere: true })).toBe(true)
+    expect(proposalsPageOn({ ...off, proposals: true, whatsOnYourMind: true })).toBe(true)
     expect(proposalsPageOn(flagsOn())).toBe(true)
   })
 

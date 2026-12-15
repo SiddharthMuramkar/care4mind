@@ -4,11 +4,11 @@
  * and copies it.
  */
 
-/* A letter's section: its capital, then its entries. A link to it lands clear of the header and the rail's one row. */
+/* A letter's section: its capital, then its entries. Added on top of html's scroll-padding-top (--sticky-top), so jumps land cleanly below the sticky rail. */
 .letter {
   display: grid;
   gap: 0.5rem;
-  scroll-margin-top: calc(var(--sticky-top) + 3.5rem);
+  scroll-margin-top: 4.25rem;
 }
 
 .letter > * {
@@ -68,7 +68,7 @@
   display: grid;
   gap: 0.45rem;
   padding: 0.85rem 0 0.95rem;
-  scroll-margin-top: calc(var(--sticky-top) + 3.75rem);
+  scroll-margin-top: 4.25rem;
   overflow-wrap: anywhere;
   /* Drawn in full, unlike the A-Z's: entries run from two lines to a screenful of chips, so a guessed height would put a citation's entry far from where its link leads. */
 }

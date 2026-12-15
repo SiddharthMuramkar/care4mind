@@ -28,7 +28,28 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
 }
 
+.reads > li {
+  display: grid;
+}
+
+/* Balanced three-column rows from 64rem for the site overview and the three first reads. */
+@media (width >= 64rem) {
+  .cards,
+  .reads {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+}
+
 .card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.5rem;
   padding: 1.25rem 1.4rem;
   background: var(--color-start-wash);
   border: 1px solid var(--color-rule-strong);
@@ -38,21 +59,101 @@
 }
 
 .cardTitle {
-  margin: 0 0 0.5rem;
+  margin: 0;
   font-family: var(--font-display);
   font-weight: 500;
   font-size: var(--text-large);
   line-height: 1.25;
 }
 
-.card p {
+.cardText {
   margin: 0;
   color: var(--color-surface-muted);
+}
+
+.cardAction {
+  margin: 0.35rem 0 0;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-link);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* The link stretches across the whole card, aligned to its outer border edge (WCAG 2.5.8). */
+.cardLink::after {
+  content: '';
+  position: absolute;
+  inset: -3px -1px -1px;
+  border-radius: var(--radius-md);
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.cardLink:focus-visible::after {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .card:has(.cardLink:hover) {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .cardLink:hover {
+    color: var(--color-link-hover);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      transform var(--duration-instant) var(--ease-press),
+      box-shadow var(--duration-quick) var(--ease-out),
+      border-color var(--duration-quick) var(--ease-out);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:has(.cardLink:hover) {
+    transform: translateY(-2px);
+  }
+
+  .cardLink:hover::after {
+    inset: -6px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:has(.cardLink:active) {
+    transform: translateY(1px);
+  }
+}
+
+.browse {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-large);
+}
+
+.prose {
+  max-width: var(--measure-text);
 }
 
 .sounds {
   display: grid;
   gap: 0.25rem;
+  max-width: var(--measure-text);
   margin: 0;
 }
 

@@ -2,11 +2,16 @@
 
 import { useEffect } from 'react'
 
-/** Where a press landed: the pointer's spot in the control, or its centre for a press from the keyboard. */
-function pressPoint(event: MouseEvent, control: Element): [string, string] {
+/** Where a press landed: the pointer's spot in the ink surface, or its centre for a press from the keyboard. */
+function pressPoint(event: MouseEvent, control: HTMLElement): [string, string] {
   // A keyboard press (Enter, or Space on a button) clicks without a pointer.
   if (event.detail === 0) return ['50%', '50%']
-  const box = control.getBoundingClientRect()
+  // A statically positioned stretched link anchors its ::before ink layer to its offset parent (the card or row).
+  const surface =
+    getComputedStyle(control).position === 'static' && control.offsetParent instanceof HTMLElement
+      ? control.offsetParent
+      : control
+  const box = surface.getBoundingClientRect()
   return [`${event.clientX - box.left}px`, `${event.clientY - box.top}px`]
 }
 

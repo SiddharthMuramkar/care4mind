@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 
+import { proposalsPageOn } from '@/config/features'
 import { hrefFor } from '@/content'
 import { cx } from '@/lib/cx'
 
@@ -16,10 +17,12 @@ export interface ProposalNoteProps {
 
 /**
  * The label on every Proposal surface, in the editor's blue pencil: "Proposal", linking to
- * the proposals page, which exists whenever a Proposal does. Beside a page's heading it carries a
- * sentence saying the proposal awaits the Project owner's decision.
+ * the proposals page while proposals are switched on. Beside a page's heading it carries a
+ * sentence saying the proposal awaits the Project owner's decision. When the proposals page is
+ * switched off, non-`here` labels render nothing so approved features carry no proposal badge.
  */
 export function ProposalNote({ children, className, here = false }: ProposalNoteProps) {
+  if (!here && !proposalsPageOn()) return null
   return (
     <span className={cx(styles.note, Boolean(children) && styles.callout, className)}>
       {here ? (

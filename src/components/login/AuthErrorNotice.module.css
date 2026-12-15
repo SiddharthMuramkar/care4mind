@@ -1,0 +1,82 @@
+/* Generic sign-in failure notice shown on the homepage when redirected with ?auth=error. */
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin: 1rem auto 0;
+  padding-inline: var(--inset-phone);
+}
+
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--color-surface);
+  color: var(--color-surface-ink);
+  border: 1px solid var(--color-rule-strong);
+  border-inline-start: 4px solid var(--color-highlight);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+}
+
+.message {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.retry,
+.dismiss {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-surface-link);
+}
+
+.retry {
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+}
+
+.dismiss {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  color: var(--color-surface-muted);
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+}
+
+.retry:focus-visible,
+.dismiss:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+@media (forced-colors: active) {
+  .notice {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  .retry,
+  .dismiss {
+    color: LinkText;
+  }
+}

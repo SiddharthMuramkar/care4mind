@@ -2,7 +2,7 @@
  * A public page's name and description: its summary where it has one, otherwise one plain
  * sentence about what the page holds. Page metadata and share cards read only this.
  */
-import type { Features } from '@/config/features'
+import { proposalsPageOn, type Features } from '@/config/features'
 import { count, wordList } from '@/lib/text'
 
 import type { ContentGraph } from '../graph'
@@ -29,7 +29,19 @@ const ABOUT: Partial<Record<RouteEntry['kind'], string>> = {
   'credits-sources': 'Where each picture on Care4Mind came from, and its licence.',
 }
 
-function described(graph: ContentGraph, route: RouteEntry): { name: string; description: string } {
+const PROPOSAL_PREFIX = 'A proposal: '
+
+function withoutProposalPrefix(description: string): string {
+  if (!description.startsWith(PROPOSAL_PREFIX)) return description
+  const body = description.slice(PROPOSAL_PREFIX.length)
+  return body.charAt(0).toUpperCase() + body.slice(1)
+}
+
+function described(
+  graph: ContentGraph,
+  flags: Features,
+  route: RouteEntry,
+): { name: string; description: string } {
   const name = route.title
   // A route that shows a record was built from it, so the graph holds it.
   const shownId = () => {
@@ -85,8 +97,13 @@ function described(graph: ContentGraph, route: RouteEntry): { name: string; desc
         description: `${count(entries, 'entry', 'entries')} on the ${name} list in the Care4Mind Library.`,
       }
     }
-    default:
-      return { name, description: ABOUT[route.kind] ?? '' }
+    default: {
+      const description = ABOUT[route.kind] ?? ''
+      return {
+        name,
+        description: proposalsPageOn(flags) ? description : withoutProposalPrefix(description),
+      }
+    }
   }
 }
 
@@ -98,5 +115,5 @@ export function describe(
 ): PageDescription | null {
   const route = routes(graph, flags).find((entry) => entry.path === normalisePath(path))
   if (!route) return null
-  return { path: route.path, kind: route.kind, ...described(graph, route) }
+  return { path: route.path, kind: route.kind, ...described(graph, flags, route) }
 }

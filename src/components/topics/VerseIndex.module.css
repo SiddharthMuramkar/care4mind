@@ -68,15 +68,32 @@
   text-underline-offset: 0.2em;
 }
 
-.verse:hover .opening,
 .verse:focus-visible .opening {
   color: var(--color-link);
 }
 
-.verse:hover .locator,
 .verse:focus-visible .locator {
   color: var(--color-link-hover);
   text-decoration-thickness: 2px;
+}
+
+@media (hover: hover) {
+  .verse:hover .opening {
+    color: var(--color-link);
+  }
+
+  .verse:hover .locator {
+    color: var(--color-link-hover);
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (width < 48rem) {
+  .verse {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding-block: 0.5rem;
+  }
 }
 
 .quotedIn {

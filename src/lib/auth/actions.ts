@@ -31,6 +31,7 @@ export type DeleteAccountResult =
 
 /** End the current WorkOS user-session (always invoked via POST Server Action, never GET). */
 export async function signOutAction(): Promise<void> {
+  if (!readFeatures(process.env).login) return
   const originUrls = await originUrlsFromHeaders()
   const store = await cookies()
   store.set(SESSION_HINT_COOKIE, '', sessionHintCookieOptions(originUrls, { expired: true }))

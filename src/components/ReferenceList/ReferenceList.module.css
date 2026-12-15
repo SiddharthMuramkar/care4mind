@@ -152,8 +152,10 @@ ol.list,
 
 /* On paper the References are always open, with the plus that opens them left off. */
 @media print {
-  .root::details-content {
-    content-visibility: visible;
+  @supports selector(::details-content) {
+    .root::details-content {
+      content-visibility: visible;
+    }
   }
 
   .root .list {

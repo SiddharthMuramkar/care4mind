@@ -145,10 +145,23 @@
     var(--color-wash-paddy) 58%,
     var(--color-surface-raised)
   );
-  --color-band-paddy-glow: color-mix(in srgb, var(--color-wash-marigold) 52%, transparent);
-  --color-band-water-glow: color-mix(in srgb, var(--color-surface-raised) 55%, transparent);
-  --color-band-who-glow: color-mix(in srgb, var(--color-wash-marigold) 58%, transparent);
-  --color-band-closing-glow: color-mix(in srgb, var(--color-wash-lotus) 78%, transparent);
+  /* Luminous Kashi Dawn Spectrum: continuous pastel rainbow stops and sunlit silk sheen for the lower homepage canvas. */
+  --color-spectrum-mint: color-mix(
+    in srgb,
+    var(--color-wash-mint) 30%,
+    var(--color-surface-raised)
+  );
+  --color-spectrum-lavender: color-mix(
+    in srgb,
+    var(--color-wash-lavender) 42%,
+    var(--color-surface-raised)
+  );
+  --color-spectrum-apricot: color-mix(
+    in srgb,
+    var(--color-wash-lotus) 48%,
+    var(--color-wash-marigold)
+  );
+  --color-spectrum-veil: color-mix(in srgb, var(--color-surface-raised) 45%, transparent);
   --color-topic-card-default: color-mix(
     in srgb,
     var(--color-highlight) 9%,
@@ -442,12 +455,21 @@
   body {
     /* Containing block for an absolute backdrop, so a scrolled page still dims under the toolbars. */
     position: relative;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
     background: var(--color-ground);
     color: var(--color-ink);
     font-family: var(--font-text);
     font-optical-sizing: auto;
     font-kerning: normal;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /* Short pages anchor the footer to the bottom of the viewport while keeping grid content top-packed. */
+  main {
+    flex: 1 0 auto;
+    align-content: start;
   }
 
   /* Language of Parts (WCAG 3.1.2): Devanagari always gets its own face and a line height that won't jump when the web font swaps in. */

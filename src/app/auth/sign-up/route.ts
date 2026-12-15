@@ -4,7 +4,7 @@ import { type NextRequest, NextResponse } from 'next/server'
 import { readFeatures } from '@/config/features'
 import { safeReturnAddress } from '@/lib/auth/return-address'
 import { canonicalAuthStartUrl, requestOrigin, resolveRedirectUri } from '@/lib/auth/server'
-import { SIGN_UP_PATH } from '@/lib/auth/shared'
+import { AUTH_ERROR_PATH, SIGN_UP_PATH } from '@/lib/auth/shared'
 
 /** Starts a WorkOS AuthKit PKCE sign-up flow directly (`/auth/sign-up/`). */
 export async function GET(request: NextRequest): Promise<NextResponse> {
@@ -25,9 +25,16 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   }
 
   const returnTo = safeReturnAddress(request.nextUrl.searchParams.get('next'))
-  const url = await getSignUpUrl({
-    returnTo,
-    ...(redirectUri ? { redirectUri } : {}),
-  })
-  return NextResponse.redirect(url, { headers: { 'Cache-Control': 'no-store' } })
+  try {
+    const url = await getSignUpUrl({
+      returnTo,
+      ...(redirectUri ? { redirectUri } : {}),
+    })
+    return NextResponse.redirect(url, { headers: { 'Cache-Control': 'no-store' } })
+  } catch (error) {
+    console.error('[WorkOS sign-up]', error)
+    return NextResponse.redirect(new URL(AUTH_ERROR_PATH, request.url), {
+      headers: { 'Cache-Control': 'no-store' },
+    })
+  }
 }

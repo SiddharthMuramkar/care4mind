@@ -72,16 +72,31 @@
   position: absolute;
   inset: 5%;
   z-index: 3;
+  box-sizing: border-box;
   padding: 0;
-  border: 0;
+  border: 2px solid transparent;
   border-radius: 50%;
   background: transparent;
   cursor: zoom-in;
 }
 
+@media (hover: hover) {
+  .open:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 72%, transparent);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
 .open:focus-visible {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .open:hover {
+    border-color: Highlight;
+    box-shadow: none;
+  }
 }
 
 .caption {
@@ -124,6 +139,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .open {
+    transition:
+      border-color var(--duration-quick) var(--ease-out),
+      box-shadow var(--duration-quick) var(--ease-out);
+  }
+
   .entering {
     animation: plate-enter 600ms var(--ease-out) both;
   }

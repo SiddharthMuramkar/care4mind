@@ -6,7 +6,7 @@
 .group {
   display: grid;
   gap: 2rem;
-  scroll-margin-top: calc(var(--sticky-top) + 1rem);
+  scroll-margin-top: 1.5rem;
 }
 
 .group > * {
@@ -46,7 +46,7 @@
   border: 1px solid var(--color-rule-strong);
   border-radius: 4px;
   background: var(--color-surface);
-  scroll-margin-top: calc(var(--sticky-top) + 1.5rem);
+  scroll-margin-top: 1.5rem;
   overflow-wrap: anywhere;
 }
 

@@ -1,4 +1,21 @@
 /* The starting points as calm tonal pills centred beneath the search box. */
+.group {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.label {
+  margin: 0;
+  color: var(--color-surface-muted);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+}
+
 .chips {
   list-style: none;
   margin: 0;
