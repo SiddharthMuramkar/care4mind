@@ -32,11 +32,18 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const loginHint = params.get('login_hint')?.trim()
   const organizationId = params.get('organization_id')?.trim()
 
-  const url = await getSignInUrl({
-    returnTo,
-    ...(loginHint && loginHint.length <= 320 ? { loginHint } : {}),
-    ...(organizationId && organizationId.length <= 128 ? { organizationId } : {}),
-    ...(redirectUri ? { redirectUri } : {}),
-  })
-  return NextResponse.redirect(url, { headers: { 'Cache-Control': 'no-store' } })
+  try {
+    const url = await getSignInUrl({
+      returnTo,
+      ...(loginHint && loginHint.length <= 320 ? { loginHint } : {}),
+      ...(organizationId && organizationId.length <= 128 ? { organizationId } : {}),
+      ...(redirectUri ? { redirectUri } : {}),
+    })
+    return NextResponse.redirect(url, { headers: { 'Cache-Control': 'no-store' } })
+  } catch (error) {
+    console.error('[WorkOS sign-in]', error)
+    return NextResponse.redirect(new URL('/?auth=error', request.url), {
+      headers: { 'Cache-Control': 'no-store' },
+    })
+  }
 }

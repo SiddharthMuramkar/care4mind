@@ -8,6 +8,7 @@ import { ReadingPage } from '@/components/ReadingPage'
 import { SearchForm, StartingPoints } from '@/components/search'
 import { TopicChip } from '@/components/TopicChip'
 import { concepts, hrefFor } from '@/content'
+import { cx } from '@/lib/cx'
 import { metadataFor } from '@/lib/metadata'
 import { count, readingTimeWords } from '@/lib/text'
 import { isSearchGroupKind, resultGroups } from '@/lib/search/search'
@@ -52,13 +53,13 @@ export default async function SearchPage({ searchParams }: PageProps<'/search'>)
       afterTitle={<SearchForm query={query} />}
     >
       {query === '' ? (
-        <StartingPoints />
+        <StartingPoints label="Or start with a question" />
       ) : found.length === 0 ? (
-        <section className={reading.section} aria-labelledby="results-title">
+        <section className={cx(reading.section, styles.empty)} aria-labelledby="results-title">
           <h2 id="results-title" className={reading.sectionTitle}>
             No results for “{query}”
           </h2>
-          <StartingPoints />
+          <StartingPoints label="Or start with a question" />
           <p className={styles.browse}>
             <Link href={hrefFor({ page: 'concepts' })} transitionTypes={turnForward}>
               Browse all concepts

@@ -117,4 +117,19 @@ describe('WorkOS server helpers', () => {
     expect(signUpRes.headers.get('cache-control')).toBe('no-store')
     expect(signUpRes.headers.get('set-cookie')).toBeNull()
   })
+
+  it('redirects cleanly to /?auth=error when the callback fails without a valid code', async () => {
+    vi.stubEnv('FEATURE_LOGIN', '1')
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    try {
+      const response = await callbackGet(
+        new NextRequest('http://localhost:3000/auth/callback/?error=access_denied'),
+      )
+      expect(response.status).toBe(307)
+      expect(response.headers.get('location')).toBe('http://localhost:3000/?auth=error')
+      expect(response.headers.get('cache-control')).toContain('no-store')
+    } finally {
+      errorSpy.mockRestore()
+    }
+  })
 })

@@ -1981,9 +1981,14 @@ describe('the feature flags, from the environment to the interface', () => {
     expect(await offered({ ...production, FEATURE_CONCEPT_MAP: '1' })).toEqual({
       ...nothing,
       map: true,
-      proposals: true,
     })
     expect(await offered({ ...production, FEATURE_START_HERE: '1' })).toEqual({
+      ...nothing,
+      start: true,
+    })
+    expect(
+      await offered({ ...production, FEATURE_START_HERE: '1', FEATURE_PROPOSALS: '1' }),
+    ).toEqual({
       ...nothing,
       proposals: true,
       start: true,
@@ -1995,8 +2000,11 @@ describe('the feature flags, from the environment to the interface', () => {
     })
     expect(await offered({ ...production, FEATURE_WHATS_ON_YOUR_MIND: '1' })).toEqual({
       ...nothing,
-      proposals: true,
       mind: true,
+    })
+    expect(await offered({ FEATURE_PROPOSALS: '0' })).toEqual({
+      ...everything,
+      proposals: false,
     })
     expect(await offered({ FEATURE_CONCEPT_MAP: '0' })).toEqual({
       ...everything,

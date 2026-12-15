@@ -342,18 +342,46 @@ export const CONTRAST_PAIRS = [
         { foreground: 'surface-focus', background: bg, minimum: 3 },
       ] as const,
   ),
-  ...(
-    ['ink', 'ink-muted', 'link', 'surface-ink', 'surface-muted', 'surface-link'] as const
-  ).flatMap(
-    (fg) =>
-      [
-        { foreground: fg, background: 'band-paddy-base', minimum: 4.5 },
-        { foreground: fg, background: 'band-paddy-glow', over: 'band-paddy-base', minimum: 4.5 },
-        { foreground: fg, background: 'band-water-glow', over: 'wash-water', minimum: 4.5 },
-        { foreground: fg, background: 'band-who-glow', over: 'wash-paddy', minimum: 4.5 },
-        { foreground: fg, background: 'band-closing-glow', over: 'wash-marigold', minimum: 4.5 },
-      ] as const,
+  ...(['ink', 'ink-muted', 'link', 'surface-ink', 'surface-muted', 'surface-link'] as const).map(
+    (fg) => ({ foreground: fg, background: 'band-paddy-base', minimum: 4.5 }) as const,
   ),
+  // Luminous Kashi Dawn Spectrum: every stop and its sunlit silk veil pass WCAG AA for text and controls.
+  ...(
+    [
+      'ground',
+      'spectrum-mint',
+      'wash-water',
+      'spectrum-lavender',
+      'wash-lotus',
+      'spectrum-apricot',
+      'wash-marigold',
+    ] as const
+  ).flatMap((stop) => [
+    ...(
+      [
+        'ink',
+        'ink-muted',
+        'ink-subtle',
+        'link',
+        'surface-ink',
+        'surface-muted',
+        'surface-link',
+      ] as const
+    ).flatMap(
+      (fg) =>
+        [
+          { foreground: fg, background: stop, minimum: 4.5 },
+          { foreground: fg, background: 'spectrum-veil', over: stop, minimum: 4.5 },
+        ] as const,
+    ),
+    ...(['focus', 'accent', 'highlight', 'control-edge'] as const).flatMap(
+      (fg) =>
+        [
+          { foreground: fg, background: stop, minimum: 3 },
+          { foreground: fg, background: 'spectrum-veil', over: stop, minimum: 3 },
+        ] as const,
+    ),
+  ]),
   ...(['surface-ink', 'surface-muted', 'surface-link'] as const).map(
     (fg) => ({ foreground: fg, background: 'topic-card-default', minimum: 4.5 }) as const,
   ),

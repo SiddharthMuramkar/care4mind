@@ -358,7 +358,7 @@
   align-content: start;
   gap: 1.75rem;
   min-width: 0;
-  scroll-margin-top: var(--sticky-top);
+  scroll-margin-top: 1.5rem;
 }
 
 .listTitle {

@@ -1,0 +1,81 @@
+/* Institutional partner attribution lockup shared by Who's behind this and SiteFooter. */
+.block {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.section {
+  justify-items: start;
+  text-align: start;
+}
+
+.footer {
+  justify-items: center;
+  text-align: center;
+}
+
+.credit {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.section .credit {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+.partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section .partners {
+  justify-content: flex-start;
+  gap: 0.85rem;
+}
+
+.footer .partners {
+  justify-content: center;
+}
+
+.plaque {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-partner-plaque);
+  forced-color-adjust: none;
+}
+
+.section .plaque {
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.logo {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 100%;
+}
+
+.section .logo {
+  height: 40px;
+}
+
+@media (forced-colors: active) {
+  .plaque {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+}

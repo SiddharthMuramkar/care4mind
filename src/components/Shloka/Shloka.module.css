@@ -111,18 +111,24 @@
   margin-top: 0.85rem;
 }
 
-/* On a wide screen the original stands open and its control is left off. */
-@media (width >= 64rem) {
-  .original::details-content {
-    content-visibility: visible;
-  }
+/*
+ * On a wide screen the original stands open and its control is left off; only where the browser
+ * can open a fold from its stylesheet, so a browser without ::details-content keeps the control
+ * that opens it.
+ */
+@supports selector(::details-content) {
+  @media (width >= 64rem) {
+    .original::details-content {
+      content-visibility: visible;
+    }
 
-  .showOriginal {
-    display: none;
-  }
+    .showOriginal {
+      display: none;
+    }
 
-  .original .verse {
-    margin-top: 0;
+    .original .verse {
+      margin-top: 0;
+    }
   }
 }
 
@@ -138,10 +144,12 @@
   }
 }
 
-/* On paper the original always prints, with the control that opens it left off. */
+/* On paper the original prints open where supported, with the control that opens it left off. */
 @media print {
-  .original::details-content {
-    content-visibility: visible;
+  @supports selector(::details-content) {
+    .original::details-content {
+      content-visibility: visible;
+    }
   }
 
   .showOriginal {

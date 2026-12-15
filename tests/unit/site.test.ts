@@ -10,7 +10,7 @@ import { redirects } from '@/config/redirects'
 import { siteConfig as config } from '@/config/site'
 import { site, topics } from '@/content'
 import { customProperties, resolveColour } from '@/styles/contrast'
-import { metadataFor, shareCardText } from '@/lib/metadata'
+import { metadataFor, notFoundMetadata, shareCardText } from '@/lib/metadata'
 import { CARD_COLOURS } from '@/lib/share-card'
 
 import nextConfig from '../../next.config'
@@ -35,7 +35,13 @@ function withShareTags(meta: {
   const share = { title: meta.title.absolute, description: meta.description }
   return {
     ...meta,
-    openGraph: { type: 'website', siteName: config.name, url: meta.alternates.canonical, ...share },
+    openGraph: {
+      type: 'website',
+      locale: 'en_IN',
+      siteName: config.name,
+      url: meta.alternates.canonical,
+      ...share,
+    },
     twitter: { card: 'summary_large_image', ...share },
   }
 }
@@ -128,6 +134,10 @@ describe('a page’s metadata', () => {
       title: { absolute: 'Take the KarmaYoga Scale · Care4Mind' },
       alternates: { canonical: `${ORIGIN}/questionnaires/karmayoga-scale/take/` },
     })
+  })
+
+  it('always keeps the 404 metadata non-indexable', () => {
+    expect(notFoundMetadata.robots).toEqual({ index: false, follow: false })
   })
 
   it('gives every page in the registry a title, a description and its own canonical address', async () => {

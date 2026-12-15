@@ -18,6 +18,17 @@
   color: var(--color-surface-muted);
 }
 
+/* Calm framed spacing around the zero-results heading, starting points, and onward paths. */
+.empty {
+  justify-items: center;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem) clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
 /* The way back into the Concepts when nothing matched. */
 .browse {
   margin: 0;
@@ -41,18 +52,31 @@
 .entry {
   display: grid;
   gap: 0.35rem;
-  padding-block: 0.9rem;
+  padding: 0.9rem 0.65rem;
+  border-radius: var(--radius-sm);
   scroll-margin-top: 1.5rem;
   /* A long Devanagari compound or link still fits a 320 px screen. */
   overflow-wrap: anywhere;
 }
 
 .entry:first-child {
-  padding-block-start: 0.25rem;
+  padding-block-start: 0.65rem;
 }
 
 .entry + .entry {
   border-top: 1px solid var(--color-rule);
+}
+
+@media (hover: hover) {
+  .entry:hover {
+    background: var(--color-highlight-wash-8);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entry {
+    transition: background-color var(--duration-quick) var(--ease-out);
+  }
 }
 
 .entries > *,
@@ -68,6 +92,16 @@
 }
 
 @media (forced-colors: active) {
+  .empty {
+    background: Canvas;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  .entry:hover {
+    background: none;
+  }
+
   .entry:target {
     background: none;
     box-shadow: none;

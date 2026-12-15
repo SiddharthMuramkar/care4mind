@@ -8,6 +8,7 @@ import { Fleuron } from '@/components/Fleuron'
 import { Folio } from '@/components/Folio'
 import { PageTurn, turnForward } from '@/components/PageTurn'
 import { SearchForm, StartingPoints } from '@/components/search'
+import { siteConfig } from '@/config/site'
 import { concepts, hrefFor } from '@/content'
 import { cx } from '@/lib/cx'
 import { notFoundMetadata } from '@/lib/metadata'
@@ -36,12 +37,13 @@ export default async function NotFound() {
           <h1 className={cx(page.title, styles.title)}>This page isn’t in the book</h1>
           <Fleuron className={styles.fleuron} />
           <p className={page.text}>
-            The address may be mistyped, or the page may not have moved across yet: the new site is
-            still being built from the current one.
+            {siteConfig.indexable
+              ? 'The address may be mistyped, or the page may have moved. Try searching below or start from one of these topics.'
+              : 'The address may be mistyped, or the page may not have moved across yet: the new site is still being built from the current one.'}
           </p>
           <div className={styles.search}>
             <SearchForm variant="secondary" id="not-found-search-query" />
-            <StartingPoints />
+            <StartingPoints label="Or start with a question" />
           </div>
           <ul className={styles.links}>
             <li>

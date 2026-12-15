@@ -34,6 +34,7 @@ export default async function ConceptsPage() {
   ])
   const az = azModel({ letters, topics: topicCards, works: workCards, concepts: conceptCards })
   const { counts } = az
+  const proposalsListed = routes.some((route) => route.kind === 'proposals')
 
   return (
     <ReadingPage
@@ -77,8 +78,8 @@ export default async function ConceptsPage() {
               Or see how the Concepts connect on the{' '}
               <Link href={hrefFor({ page: 'concept-map' })} transitionTypes={turnForward}>
                 Concept map
-              </Link>{' '}
-              (a proposal).
+              </Link>
+              {proposalsListed ? ' (a proposal)' : null}.
             </>
           ) : null}
         </p>

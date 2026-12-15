@@ -9,14 +9,14 @@
  */
 import 'server-only'
 
-import { readFeatures, type Features } from './read-features'
+import { proposalsPageOn as proposalsOn, readFeatures, type Features } from './read-features'
 
 export { readFeatures, type Features }
 
 /** This build's flags. */
 export const features: Features = readFeatures(process.env)
 
-/** The proposals page is on while any built proposal is: it has no flag of its own. */
+/** The proposals page and proposal labels show while `FEATURE_PROPOSALS` and any built proposal are on. */
 export function proposalsPageOn(flags: Features = features): boolean {
-  return flags.conceptMap || flags.startHere || flags.whatsOnYourMind
+  return proposalsOn(flags)
 }

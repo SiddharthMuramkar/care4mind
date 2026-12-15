@@ -341,6 +341,7 @@ ol.list {
  */
 .verseCard {
   --verse-leaf: var(--color-verse-wash);
+  --corner-fill: var(--verse-leaf);
   position: relative;
   display: grid;
   justify-items: center;

@@ -278,13 +278,18 @@ test('the credits gallery keeps its pictures and its link', async ({ page }) => 
   await expect(main.getByRole('link').last()).toBeVisible()
 })
 
-test('the homepage keeps its folk border and its Emblem', async ({ page }) => {
+test('the homepage keeps its folk border, its Emblem and its partner plaques', async ({ page }) => {
   await gotoReady(page, '/')
   const main = page.getByRole('main')
-  const emblem = main.getByRole('region', { name: 'Who’s behind this', exact: true }).locator('img')
+  const who = main.getByRole('region', { name: 'Who’s behind this', exact: true })
+  const emblem = who.locator('img[src*="emblem-ring"]')
   await emblem.scrollIntoViewIfNeeded()
   await expect(emblem).toBeVisible()
   await expectLoaded(emblem)
+  for (const logo of [who.locator('img[src*="iitb-sjmsom"]'), who.locator('img[src*="hua.svg"]')]) {
+    await expect(logo).toBeVisible()
+    await expectLoaded(logo)
+  }
 
   const border = main.getByRole('region', { name: 'Closing', exact: true }).locator('svg')
   await border.scrollIntoViewIfNeeded()

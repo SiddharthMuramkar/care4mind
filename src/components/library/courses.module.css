@@ -6,7 +6,7 @@
 .group {
   display: grid;
   gap: 1.5rem;
-  scroll-margin-top: calc(var(--sticky-top) + 1rem);
+  scroll-margin-top: 1.5rem;
 }
 
 .group > * {

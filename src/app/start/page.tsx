@@ -16,6 +16,12 @@ import styles from './page.module.css'
 
 const PATH = hrefFor({ page: 'start' })
 
+const ORGANISED_LINKS = [
+  { href: hrefFor({ page: 'concepts' }), label: 'Explore Concepts' },
+  { href: hrefFor({ page: 'texts' }), label: 'Explore Traditional texts' },
+  { href: hrefFor({ page: 'library' }), label: 'Explore the Library' },
+] as const
+
 export function generateMetadata(): Promise<Metadata> {
   return metadataFor(PATH)
 }
@@ -36,6 +42,7 @@ export default async function StartHerePage() {
     <ReadingPage
       path={PATH}
       titleId="start-title"
+      width="shelf"
       beforeTitle={
         <>
           <SectionSticker section="start" />
@@ -48,7 +55,7 @@ export default async function StartHerePage() {
         <h2 id="about-title" className={reading.sectionTitle}>
           What Indian psychology is
         </h2>
-        <p>{startHere.about.join(' ')}</p>
+        <p className={styles.prose}>{startHere.about.join(' ')}</p>
       </section>
 
       <section className={reading.section} aria-labelledby="organised-title">
@@ -56,12 +63,26 @@ export default async function StartHerePage() {
           How the site is organised
         </h2>
         <ul className={styles.cards}>
-          {startHere.organised.map((card) => (
-            <li key={card.title} className={styles.card}>
-              <h3 className={styles.cardTitle}>{card.title}</h3>
-              <p>{card.text}</p>
-            </li>
-          ))}
+          {startHere.organised.map((card, index) => {
+            const link = ORGANISED_LINKS[index]
+            return (
+              <li key={card.title} className={styles.card}>
+                <h3 className={styles.cardTitle}>{card.title}</h3>
+                <p className={styles.cardText}>{card.text}</p>
+                {link ? (
+                  <p className={styles.cardAction}>
+                    <Link
+                      href={link.href}
+                      className={styles.cardLink}
+                      transitionTypes={turnForward}
+                    >
+                      {link.label}
+                    </Link>
+                  </p>
+                ) : null}
+              </li>
+            )
+          })}
         </ul>
       </section>
 
@@ -102,6 +123,11 @@ export default async function StartHerePage() {
             </li>
           ))}
         </ul>
+        <p className={styles.browse}>
+          <Link href={hrefFor({ page: 'concepts' })} transitionTypes={turnForward}>
+            Browse all concepts
+          </Link>
+        </p>
       </section>
 
       <section className={reading.section} aria-labelledby="help-title">

@@ -25,9 +25,16 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   }
 
   const returnTo = safeReturnAddress(request.nextUrl.searchParams.get('next'))
-  const url = await getSignUpUrl({
-    returnTo,
-    ...(redirectUri ? { redirectUri } : {}),
-  })
-  return NextResponse.redirect(url, { headers: { 'Cache-Control': 'no-store' } })
+  try {
+    const url = await getSignUpUrl({
+      returnTo,
+      ...(redirectUri ? { redirectUri } : {}),
+    })
+    return NextResponse.redirect(url, { headers: { 'Cache-Control': 'no-store' } })
+  } catch (error) {
+    console.error('[WorkOS sign-up]', error)
+    return NextResponse.redirect(new URL('/?auth=error', request.url), {
+      headers: { 'Cache-Control': 'no-store' },
+    })
+  }
 }

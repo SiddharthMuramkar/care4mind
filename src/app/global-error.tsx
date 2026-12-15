@@ -23,8 +23,8 @@ export default function GlobalError({
     <html lang="en" className={playfairText.variable}>
       <head>
         <title>{`Page not shown · ${siteConfig.name}`}</title>
-        {/* The root layout's robots meta fails with it. */}
-        {siteConfig.indexable ? null : <meta name="robots" content="noindex, nofollow" />}
+        {/* Error pages are never indexed, even after launch. */}
+        <meta name="robots" content="noindex, nofollow" />
         {/* Zero-specificity Kashi daylight fallback when root stylesheets fail to load. */}
         <style>{`
           :where(body) { margin: 0; background: #eef7e6; color: #15361e; font-family: Georgia, serif; }
@@ -50,7 +50,10 @@ export default function GlobalError({
               <button
                 type="submit"
                 className={cx(cta.primary, styles.action)}
-                onClick={() => retry()}
+                onClick={(event) => {
+                  event?.preventDefault()
+                  retry()
+                }}
               >
                 Reload the page
               </button>

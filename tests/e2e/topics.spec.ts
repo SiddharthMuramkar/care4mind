@@ -88,6 +88,25 @@ test('every Concept card shows its topic chip and reading time', async ({ page }
   }
 })
 
+test('clicking the summary body of a Concept card navigates to its Concept page', async ({
+  page,
+}) => {
+  await gotoReady(page, hrefFor({ kind: 'topic', id: 'mind' }))
+  const [first] = conceptsOf(mind)
+  if (!first) throw new Error('the mind topic has a Concept')
+  const article = page
+    .getByRole('region', { name: 'Its Concepts' })
+    .getByRole('listitem')
+    .filter({ has: card(page, first.name) })
+  const summary = article.locator('p').last()
+  await summary.scrollIntoViewIfNeeded()
+  const box = await summary.boundingBox()
+  if (!box) throw new Error('the Concept card summary has a bounding box')
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+  await expect(page).toHaveURL(first.href)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText(first.name)
+})
+
 test('says how many Concepts it has, how many verses they quote and from which works', async ({
   page,
 }) => {

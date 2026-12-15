@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next'
 
-import { readFeatures } from './src/config/read-features'
+import { proposalsPageOn, readFeatures } from './src/config/read-features'
 import { redirects } from './src/config/redirects'
 import { siteConfig } from './src/config/site'
 
@@ -11,6 +11,10 @@ const securityHeaders = [
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   // No site can frame these pages to trick a reader into clicking something.
   { key: 'X-Frame-Options', value: 'DENY' },
+  // Browsers keep coming back over HTTPS for two years across subdomains.
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
+  // No page asks for a camera, microphone or location.
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
 ]
 
 const nextConfig: NextConfig = {
@@ -48,20 +52,24 @@ const nextConfig: NextConfig = {
       },
     ]
   },
-  // Login off: the auth routes and privacy page all reach an address that doesn't exist. The
+  // Switched-off features: their pages and API routes reach an address that doesn't exist. A
   // route's own 404 can't cover OPTIONS or PUT, which Next.js answers itself, and a page's
   // notFound() leaves a statically rendered 404 with an empty body for a reader without
   // JavaScript. Only this gives the real 404 page, for every method. Each page's flight files
   // go too: Vercel serves those from the build, and they hold the page's body.
   async rewrites() {
-    if (readFeatures(process.env).login) return []
-    const nowhere = '/api/login-is-off/'
+    const flags = readFeatures(process.env)
+    const nowhere = '/api/feature-is-off/'
+    const pageFiles = (page: string) => [page, `${page}.rsc`, `${page}.segments/:path*`]
+    const disabled = [
+      ...(flags.login ? [] : ['/auth/:path*', '/api/auth/:path*', ...pageFiles('/privacy')]),
+      ...(proposalsPageOn(flags) ? [] : pageFiles('/proposals')),
+      ...(flags.startHere ? [] : pageFiles('/start')),
+      ...(flags.conceptMap ? [] : pageFiles('/concepts/map')),
+    ]
+    if (disabled.length === 0) return []
     return {
-      beforeFiles: [
-        '/auth/:path*',
-        '/api/auth/:path*',
-        ...['/privacy'].flatMap((page) => [page, `${page}.rsc`, `${page}.segments/:path*`]),
-      ].map((source) => ({ source, destination: nowhere })),
+      beforeFiles: disabled.map((source) => ({ source, destination: nowhere })),
       afterFiles: [],
       fallback: [],
     }

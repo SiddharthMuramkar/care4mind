@@ -52,15 +52,31 @@
   }
 }
 
-/* Shows only its focus ring and a magnifier pointer: the picture itself is what a visitor presses. */
+/* Shows its focus ring, a quiet hover frame, and a magnifier pointer over the picture. */
 .open {
   position: absolute;
   inset: 0;
+  box-sizing: border-box;
   padding: 0;
-  border: 0;
+  border: 2px solid transparent;
   border-radius: 2px;
   background: transparent;
   cursor: zoom-in;
+}
+
+@media (hover: hover) {
+  .open:hover {
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .open {
+    transition:
+      border-color var(--duration-quick) var(--ease-out),
+      box-shadow var(--duration-quick) var(--ease-out);
+  }
 }
 
 .open:focus-visible {
@@ -82,6 +98,11 @@
 @media (forced-colors: active) {
   .picture,
   .circle {
+    box-shadow: none;
+  }
+
+  .open:hover {
+    border-color: Highlight;
     box-shadow: none;
   }
 }

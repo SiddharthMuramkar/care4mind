@@ -13,6 +13,12 @@ const authCallback = handleAuth({
     const store = await cookies()
     store.set(SESSION_HINT_COOKIE, '1', sessionHintCookieOptions(originUrls))
   },
+  onError({ error, request }) {
+    console.error('[WorkOS auth callback]', error)
+    return NextResponse.redirect(new URL('/?auth=error', request.url), {
+      headers: { 'Cache-Control': 'no-store' },
+    })
+  },
 })
 
 /** WorkOS AuthKit OAuth/PKCE callback endpoint (`/auth/callback/`). */
