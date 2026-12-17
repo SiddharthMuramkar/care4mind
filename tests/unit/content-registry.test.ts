@@ -174,8 +174,10 @@ describe('record schema', () => {
     defineConcept({ ...concept, colour: 'saffron' })
     // @ts-expect-error a review status is one of three
     defineConcept({ ...concept, reviewStatus: 'approved' })
-    // @ts-expect-error scoring stays pending until a confirmed key and bands exist
+    // @ts-expect-error scoring is either pending (with a reason) or documented (with a source)
     defineQuestionnaire({ ...questionnaire, scoring: { status: 'scored', reason: '' } })
+    // @ts-expect-error documented scoring names its published source, not a pending reason
+    defineQuestionnaire({ ...questionnaire, scoring: { status: 'documented', reason: '' } })
     // @ts-expect-error a Questionnaire lists what it held back, even when nothing was
     defineQuestionnaire(without(questionnaire, 'heldBack'))
     // @ts-expect-error a Reference needs a title (FR-03)

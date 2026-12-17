@@ -193,6 +193,11 @@ export const CONTRAST_PAIRS = [
   { foreground: 'status-later-ink', background: 'status-later', minimum: 4.5 },
   { foreground: 'proposal-ink', background: 'proposal', minimum: 4.5 },
 
+  // Scored result scale bars: status fills drawn directly on the surface track (WCAG 1.4.11).
+  { foreground: 'status-live', background: 'surface', minimum: 3 },
+  { foreground: 'status-preview', background: 'surface', minimum: 3 },
+  { foreground: 'status-soon', background: 'surface', minimum: 3 },
+
   // The paper surfaces that rise over the page: text, links and focus rings on each.
   ...(['panel', 'drawer', 'preview'] as const).flatMap(
     (surface) =>

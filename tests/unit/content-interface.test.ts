@@ -1420,6 +1420,7 @@ describe('questionnaires', () => {
     slug: 'live-one',
     title: 'Live One',
     status: 'live',
+    scoring: { status: 'documented', source: 'rao-2001' },
     form,
   })
   const soon = defineQuestionnaire({
@@ -1437,7 +1438,7 @@ describe('questionnaires', () => {
   ]
   const content = (flags: Features) => createContent(memorySource(...records), flags)
 
-  it('gives a Questionnaire’s page, with nothing held back and no scoring', async () => {
+  it('gives a Questionnaire’s page, with nothing held back and no scoring details', async () => {
     expect(await content(ON).questionnaires.get('nothing-here')).toBeNull()
     const view = await content(ON).questionnaires.get('work-scale')
     expect(view).toEqual({
@@ -1446,6 +1447,7 @@ describe('questionnaires', () => {
       sourceTitle: 'Work Scale Page',
       status: 'preview',
       shownStatus: 'preview',
+      scored: false,
       takeHref: '/questionnaires/work-scale/take/',
       summary: 'A made-up summary.',
       anchor: 'work-scale',
@@ -1460,7 +1462,32 @@ describe('questionnaires', () => {
       provenance: { ...shownProvenance, drafted: ['summary'] },
       reviewStatus: 'drafted-not-reviewed',
     })
-    expect(JSON.stringify(view)).not.toMatch(/held|scor|band|rights/i)
+    const { scored, ...rest } = view ?? {}
+    expect(scored).toBe(false)
+    expect(JSON.stringify(rest)).not.toMatch(/held|scor|band|rights/i)
+  })
+
+  it('keeps a live documented Questionnaire scored and takeable with questionnairePreview off, while a preview becomes coming-soon', async () => {
+    const liveOff = await content(OFF).questionnaires.get('live-one')
+    expect(liveOff).toMatchObject({
+      slug: 'live-one',
+      status: 'live',
+      shownStatus: 'live',
+      scored: true,
+      takeHref: '/questionnaires/live-one/take/',
+    })
+    const { scored, ...rest } = liveOff ?? {}
+    expect(scored).toBe(true)
+    expect(JSON.stringify(rest)).not.toMatch(/held|scor|band|rights/i)
+
+    const previewOff = await content(OFF).questionnaires.get('work-scale')
+    expect(previewOff).toMatchObject({
+      slug: 'work-scale',
+      status: 'preview',
+      shownStatus: 'coming-soon',
+      scored: false,
+    })
+    expect(previewOff).not.toHaveProperty('takeHref')
   })
 
   it('lists every Questionnaire, those that can be taken first', async () => {

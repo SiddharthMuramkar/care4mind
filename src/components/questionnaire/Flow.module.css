@@ -143,6 +143,77 @@
   color: var(--color-highlight);
 }
 
+/* Optional basic details summary shown at the top of Review when collected. */
+.detailsReview {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-surface-ink);
+}
+
+.detailsReviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  min-width: 0;
+}
+
+.detailsChange a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.35rem;
+}
+
+.detailsList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  min-width: 0;
+}
+
+@media (width >= 48rem) {
+  .detailsList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.detailsItem {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.detailsTerm {
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-surface-muted);
+}
+
+.detailsValue {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.45;
+  color: var(--color-surface-ink);
+  overflow-wrap: anywhere;
+}
+
+.detailsEmpty {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.45;
+  color: var(--color-surface-muted);
+}
+
 /* Answers, set like a book's contents. */
 .answersPart {
   display: grid;
@@ -288,10 +359,12 @@
 @media (forced-colors: active) {
   .instructions,
   .summary,
+  .detailsReview,
   .plate {
     background: Canvas;
   }
 
+  .detailsReview,
   .plate {
     border: 1px solid CanvasText;
     box-shadow: none;
@@ -318,7 +391,8 @@
  */
 @media print {
   .controls,
-  .change {
+  .change,
+  .detailsChange {
     display: none;
   }
 
@@ -347,6 +421,7 @@
     margin-top: 0.35rem;
   }
 
+  .detailsReview,
   .plate,
   .row {
     break-inside: avoid;

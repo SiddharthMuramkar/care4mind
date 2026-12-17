@@ -5,7 +5,7 @@ export default defineQuestionnaire({
   slug: 'karmayoga-scale',
   title: 'KarmaYoga Scale',
   sourceTitle: 'KarmaYoga Scale',
-  status: 'preview',
+  status: 'live',
   summary:
     'Statements about your everyday experience and your experience at work, rated by how often they apply and how far you agree.',
   purpose: [
@@ -25,7 +25,7 @@ export default defineQuestionnaire({
     items: [
       'This is a reflection exercise, not a clinical test. It does not diagnose anything and is not medical or psychological advice.',
       'Care4Mind makes no claim that this Questionnaire is valid for any purpose.',
-      'Its scoring rules are still being confirmed. The Questionnaire opens here once they are, and its result will come only from those documented rules.',
+      'Its five-dimension scoring follows the published Navare and Pandey (2017, 2022) Karma Yoga framework; scores are calculated in your browser and never saved or sent anywhere.',
       'If you are struggling, please talk to a qualified professional.',
     ],
     status: 'draft-pending-psychology-expert',
@@ -286,11 +286,7 @@ export default defineQuestionnaire({
       },
     ],
   },
-  scoring: {
-    status: 'pending',
-    reason:
-      'The current quiz scored each answer by per-option points held only in the current site’s database (planning ticket 09), so there is no documented rule to carry over. Planning tickets 26 and 28 decide the rules, and the Psychology expert approves them (FR-05).',
-  },
+  scoring: { status: 'documented', source: 'navare-pandey-2022' },
   heldBack: [
     {
       what: 'The answer key: one option of each statement marked as the correct answer',
@@ -328,6 +324,7 @@ export default defineQuestionnaire({
       'Left out: the quiz’s own title on its start page, “Karma Yoga Scale”; the record keeps the post’s title.',
       'Left out: the quiz’s description line on its start page, “Answer the following from your Everyday experience”. No field of the record fits it, and the intro fields stay as the front-end foundation wrote them.',
       'The rights come from the planning map’s Published scales research (ticket 11), not from the current page.',
+      'Promoted status to live with documented Navare and Pandey (2022) scoring and updated the drafted scoring limitation note.',
     ],
     flags: [
       {

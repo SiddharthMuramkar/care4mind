@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 
 import { useHydrated } from '../browser'
-import { isLoggedIn } from '../login-slot'
+import { getSessionUser, LoginSessionContext, type SessionUser } from '../login-slot'
 import styles from './LoginGate.module.css'
 
 /**
@@ -13,18 +13,23 @@ import styles from './LoginGate.module.css'
  */
 export function LoginGate({ logIn, children }: { logIn: string; children: ReactNode }) {
   const hydrated = useHydrated()
-  const [loggedIn, setLoggedIn] = useState(false)
+  const [user, setUser] = useState<SessionUser | null>(null)
 
   useEffect(() => {
-    void isLoggedIn().then((answer) => {
-      if (answer) setLoggedIn(true)
+    let cancelled = false
+    void getSessionUser().then((sessionUser) => {
+      if (cancelled) return
+      if (sessionUser) setUser(sessionUser)
       else {
         window.location.replace(`${logIn}?next=${encodeURIComponent(window.location.pathname)}`)
       }
     })
+    return () => {
+      cancelled = true
+    }
   }, [logIn])
 
-  if (loggedIn) return children
+  if (user) return <LoginSessionContext value={user}>{children}</LoginSessionContext>
   // Before hydration there is nothing to say: this page already explains that it needs JavaScript.
   if (!hydrated) return null
   return (

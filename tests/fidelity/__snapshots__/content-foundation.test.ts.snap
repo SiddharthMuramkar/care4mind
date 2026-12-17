@@ -53,7 +53,7 @@ exports[`the foundation’s content, through the v1 interface > returns the Karm
     "items": [
       "This is a reflection exercise, not a clinical test. It does not diagnose anything and is not medical or psychological advice.",
       "Care4Mind makes no claim that this Questionnaire is valid for any purpose.",
-      "Its scoring rules are still being confirmed. The Questionnaire opens here once they are, and its result will come only from those documented rules.",
+      "Its five-dimension scoring follows the published Navare and Pandey (2017, 2022) Karma Yoga framework; scores are calculated in your browser and never saved or sent anywhere.",
       "If you are struggling, please talk to a qualified professional.",
     ],
     "status": "draft-pending-psychology-expert",
@@ -81,7 +81,7 @@ exports[`the foundation’s content, through the v1 interface > returns the Karm
     "title": "Karma Yoga: Scale development and studies of the impact on positive psychological outcomes at the workplace",
     "year": "2022",
   },
-  "status": "preview",
+  "status": "live",
   "summary": "Statements about your everyday experience and your experience at work, rated by how often they apply and how far you agree.",
   "title": "KarmaYoga Scale",
 }

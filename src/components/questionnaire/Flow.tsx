@@ -21,9 +21,12 @@ import {
 
 import cta from '@/components/Cta'
 import { Fleuron } from '@/components/Fleuron'
+import { useLoginSession } from '@/components/login-slot'
 import { turnBack, type Turn } from '@/components/PageTurn'
 import type { QuestionnaireFormView } from '@/content'
+import { emptyBasicDetails, type BasicDetails } from '@/lib/questionnaires/karmayoga-scale'
 
+import { BasicDetailsStep } from './BasicDetailsStep'
 import {
   addressOf,
   entryAt,
@@ -31,6 +34,7 @@ import {
   partOf,
   placeOf,
   startFlow,
+  startStepOf,
   stepFromAddress,
   unsaved,
   type FlowAction,
@@ -39,6 +43,7 @@ import {
 } from './flow-state'
 import styles from './Flow.module.css'
 import { FlowProgress } from './FlowProgress'
+import { KarmaYogaResults, type KarmaYogaLimitationsText } from './KarmaYogaResults'
 import { Statement, statementId } from './Statement'
 
 const loadRetakeDialog = () => import('./RetakeDialog')
@@ -68,6 +73,50 @@ interface Props {
   limits: ReactNode
   /** ... and, after the answers, its source and related Concepts. */
   sources: ReactNode
+  /** Whether confirmed published scoring rules exist for this Questionnaire. */
+  scored?: boolean
+  /** Limitations wording passed to the downloadable PDF report. */
+  limitationsText?: KarmaYogaLimitationsText
+  /** Plain-text source citation passed to the downloadable PDF report. */
+  sourceCitation?: string
+}
+
+interface DetailEntry {
+  label: string
+  value: string
+}
+
+const NUMERIC_PATTERN = /^\d+(?:\.\d+)?$/
+
+function formatWithUnit(value: string, singular: string, plural: string): string {
+  const trimmed = value.trim()
+  if (!NUMERIC_PATTERN.test(trimmed)) return trimmed
+  const parsed = Number(trimmed)
+  return `${trimmed} ${parsed === 1 ? singular : plural}`
+}
+
+function collectDetailEntries(details: BasicDetails): DetailEntry[] {
+  const entries: readonly DetailEntry[] = [
+    { label: 'Name', value: details.name.trim() },
+    { label: 'Email', value: details.email.trim() },
+    { label: 'Age', value: formatWithUnit(details.age, 'year', 'years') },
+    { label: 'Gender', value: details.gender.trim() },
+    { label: 'Current Organization', value: details.organization.trim() },
+    {
+      label: 'Total Work Experience',
+      value: formatWithUnit(details.experienceYears, 'year', 'years'),
+    },
+    { label: 'Date', value: details.date.trim() },
+  ]
+  return entries.filter((entry) => entry.value.length > 0)
+}
+
+function todayLocalDate(): string {
+  const now = new Date()
+  const year = String(now.getFullYear())
+  const month = String(now.getMonth() + 1).padStart(2, '0')
+  const day = String(now.getDate()).padStart(2, '0')
+  return `${year}-${month}-${day}`
 }
 
 /** Bring a statement into view and focus its chosen option, or its first. */
@@ -94,18 +143,42 @@ const plainPress = (
 ) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
 
 /**
- * Taking a Questionnaire, one part per screen, then a review and the end screen. Every
- * answer lives in this component's reducer and nowhere else: not in storage, cookies,
- * the address or any request. The address names only the step, so browser Back and Forward move
- * between parts; a reload starts again at part 1.
+ * Taking a Questionnaire: optional basic details (when scored), one part per screen, then a review
+ * and the end screen. Every answer lives in this component's reducer and nowhere else: not in
+ * storage, cookies, the address or any request. The address names only the step, so browser Back
+ * and Forward move between screens; a reload starts again at the first step.
  */
-export function Flow({ form, instructions, intro, limits, sources }: Props) {
-  const [state, dispatch] = useReducer(flowReducer, form, startFlow)
+export function Flow({
+  form,
+  instructions,
+  intro,
+  limits,
+  sources,
+  scored,
+  limitationsText,
+  sourceCitation,
+}: Props) {
+  const includeDetails = Boolean(scored)
+  const sessionUser = useLoginSession()
+  const accountName = sessionUser
+    ? [sessionUser.firstName, sessionUser.lastName].filter(Boolean).join(' ')
+    : ''
+  const accountEmail = sessionUser?.email ?? ''
+  const prefilledFromAccount = Boolean(accountName || accountEmail)
+  const [state, dispatch] = useReducer(
+    flowReducer,
+    { form, includeDetails },
+    ({ form: f, includeDetails: inc }) => startFlow(f, { includeDetails: inc }),
+  )
   const [retaking, setRetaking] = useState(false)
   const [retakeAsked, setRetakeAsked] = useState(false)
+  const userEditedDetailsRef = useRef(false)
+  const prefillDefaultsRef = useRef<BasicDetails>(emptyBasicDetails())
   const focus = useRef<Focus | null>(null)
   /** This entry's place among the flow's history entries, so a traversal tells Back from Forward. */
   const place = useRef(0)
+  /** The earliest flow history place belonging to this in-memory attempt (raised on reload or Retake). */
+  const floor = useRef(0)
 
   /** Run a press: note the new step in history, and turn the page if the step changes. */
   function press(action: FlowAction, then: Focus | null, turn?: Turn) {
@@ -116,6 +189,7 @@ export function Flow({ form, instructions, intro, limits, sources }: Props) {
       place.current += 1
       window.history.pushState(entryAt(place.current), '', addressOf(next.step))
     }
+    if (action.type === 'retake') floor.current = place.current
     if (moves && turn) {
       startTransition(() => {
         addTransitionType(turn)
@@ -130,6 +204,26 @@ export function Flow({ form, instructions, intro, limits, sources }: Props) {
     (item: string, option: string) => dispatch({ type: 'answer', item, option }),
     [],
   )
+
+  const updateDetails = useCallback((details: BasicDetails) => {
+    userEditedDetailsRef.current = true
+    dispatch({ type: 'set-details', details })
+  }, [])
+
+  // Pre-fill today's local date and, when signed in behind LoginGate, account name and email after hydration.
+  useEffect(() => {
+    if (!includeDetails) return
+    const defaults: BasicDetails = {
+      ...emptyBasicDetails(),
+      date: todayLocalDate(),
+      name: accountName,
+      email: accountEmail,
+    }
+    prefillDefaultsRef.current = defaults
+    if (!userEditedDetailsRef.current) {
+      dispatch({ type: 'set-details', details: defaults })
+    }
+  }, [includeDetails, accountName, accountEmail])
 
   // After a press, focus the new step's heading, the error summary or a statement.
   useLayoutEffect(() => {
@@ -150,10 +244,10 @@ export function Flow({ form, instructions, intro, limits, sources }: Props) {
     if (entry === null) return
     const back = entry < place.current
     place.current = entry
-    const wanted = stepFromAddress(window.location.search)
+    const wanted = stepFromAddress(window.location.search, includeDetails)
     const next = flowReducer(state, { type: 'go', step: wanted })
-    // A Retake empties the steps it leaves; Back passes over them rather than doing nothing.
-    if (back && next.step === state.step) return window.history.back()
+    // A reload or Retake empties earlier flow entries; Back passes over them rather than stepping back into them.
+    if (back && (entry < floor.current || next.step === state.step)) return window.history.back()
     if (next.step !== wanted) {
       window.history.replaceState(entryAt(entry), '', addressOf(next.step))
     }
@@ -162,21 +256,23 @@ export function Flow({ form, instructions, intro, limits, sources }: Props) {
   })
 
   useEffect(() => {
+    const startStep = startStepOf({ includeDetails })
     const listener = () => onPopState()
     window.addEventListener('popstate', listener)
-    // Nothing is in memory on arrival, so an address naming a later step starts at part 1.
-    const later = stepFromAddress(window.location.search) !== 'part-1'
+    // Nothing is in memory on arrival, so an address naming a later step starts at the first step.
+    const later = stepFromAddress(window.location.search, includeDetails) !== startStep
     place.current = placeOf(window.history.state) ?? 0
+    floor.current = place.current
     // Next patches history only after this effect, so its own state is kept by hand.
     const entry = { ...window.history.state, ...entryAt(place.current) }
-    window.history.replaceState(entry, '', later ? addressOf('part-1') : undefined)
-    // Back onto an entry a reload left behind shows part 1 again, as the page it left did.
+    window.history.replaceState(entry, '', later ? addressOf(startStep) : undefined)
+    // Back onto an entry a reload left behind shows the first step again, as the page it left did.
     if (place.current > 0 && arrivedByBack()) window.history.back()
     return () => window.removeEventListener('popstate', listener)
-  }, [])
+  }, [includeDetails])
 
   // Leaving with answers given and the end screen not reached asks first: on unload, and on a
-  // plain press of a link to another page here. Browser Back from part 1 is a client-side
+  // plain press of a link to another page here. Browser Back from the first step is a client-side
   // traversal that can't be cancelled, so it leaves without asking.
   const dirty = unsaved(state)
   useEffect(() => {
@@ -208,7 +304,16 @@ export function Flow({ form, instructions, intro, limits, sources }: Props) {
   const step = (
     <ViewTransition key={state.step} enter={TURN} exit={TURN} default="none">
       <div className={styles.step}>
-        {part !== null ? (
+        {state.step === 'details' ? (
+          <BasicDetailsStep
+            titleId={STEP_TITLE}
+            details={state.details}
+            intro={intro}
+            prefilledFromAccount={prefilledFromAccount}
+            onChange={updateDetails}
+            onContinue={() => press({ type: 'next' }, { to: 'step' }, 'turn-forward')}
+          />
+        ) : part !== null ? (
           <PartStep
             form={form}
             index={part}
@@ -226,6 +331,9 @@ export function Flow({ form, instructions, intro, limits, sources }: Props) {
             onChange={(step, item) =>
               press({ type: 'go', step }, { to: 'statement', item }, 'turn-back')
             }
+            onChangeDetails={() =>
+              press({ type: 'go', step: 'details' }, { to: 'step' }, 'turn-back')
+            }
             onBack={() => press({ type: 'back' }, { to: 'step' }, 'turn-back')}
             onFinish={() => press({ type: 'next' }, { to: 'step' })}
           />
@@ -233,6 +341,9 @@ export function Flow({ form, instructions, intro, limits, sources }: Props) {
           <EndStep
             form={form}
             state={state}
+            scored={Boolean(scored)}
+            limitationsText={limitationsText}
+            sourceCitation={sourceCitation}
             limits={limits}
             sources={sources}
             onRetake={() => {
@@ -254,8 +365,12 @@ export function Flow({ form, instructions, intro, limits, sources }: Props) {
           <RetakeDialog
             open={retaking}
             onOpenChange={setRetaking}
-            // The dialog gives focus to part 1's heading as it closes.
-            onConfirm={() => press({ type: 'retake' }, null)}
+            includeDetails={includeDetails}
+            // The dialog gives focus to the first step's heading as it closes.
+            onConfirm={() => {
+              userEditedDetailsRef.current = false
+              press({ type: 'retake', details: prefillDefaultsRef.current }, null)
+            }}
             afterConfirm={() => document.getElementById(STEP_TITLE)}
           />
         </Suspense>
@@ -312,7 +427,7 @@ function PartStep({
         ))}
       </div>
       <div className={styles.controls}>
-        {index === 1 ? (
+        {index === 1 && !state.includeDetails ? (
           <Link href={intro} className={cta.secondary} transitionTypes={turnBack} data-ink>
             Back to its purpose and limits
           </Link>
@@ -366,12 +481,14 @@ interface ReviewProps {
   form: Form
   state: FlowState
   onChange: (step: StepId, item: string) => void
+  onChangeDetails: () => void
   onBack: () => void
   onFinish: () => void
 }
 
 /** Every statement with its answer, by part, each with a way back to change it. */
-function ReviewStep({ form, state, onChange, onBack, onFinish }: ReviewProps) {
+function ReviewStep({ form, state, onChange, onChangeDetails, onBack, onFinish }: ReviewProps) {
+  const detailEntries = state.includeDetails ? collectDetailEntries(state.details) : []
   return (
     <section className={styles.review} aria-labelledby={STEP_TITLE}>
       <header className={styles.stepHead}>
@@ -381,6 +498,40 @@ function ReviewStep({ form, state, onChange, onBack, onFinish }: ReviewProps) {
         </h2>
         <p>Change takes you back to a statement’s part, with every other answer kept.</p>
       </header>
+      {state.includeDetails ? (
+        <section className={styles.detailsReview} aria-labelledby="review-details">
+          <div className={styles.detailsReviewHead}>
+            <h3 id="review-details" className={styles.answersTitle}>
+              Basic details (optional)
+            </h3>
+            <span className={styles.detailsChange}>
+              <a
+                href={addressOf('details')}
+                onClick={(event) => {
+                  if (!plainPress(event)) return
+                  event.preventDefault()
+                  onChangeDetails()
+                }}
+              >
+                Change
+                <span className="sr-only"> your basic details</span>
+              </a>
+            </span>
+          </div>
+          {detailEntries.length > 0 ? (
+            <dl className={styles.detailsList}>
+              {detailEntries.map((entry) => (
+                <div key={entry.label} className={styles.detailsItem}>
+                  <dt className={styles.detailsTerm}>{entry.label}</dt>
+                  <dd className={styles.detailsValue}>{entry.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className={styles.detailsEmpty}>None entered (optional)</p>
+          )}
+        </section>
+      ) : null}
       <Answers form={form} answers={state.answers} level={3} onChange={onChange} />
       <div className={styles.controls}>
         <button type="button" className={cta.secondary} onClick={onBack} data-ink>
@@ -445,19 +596,58 @@ function Answers({ form, answers, level, onChange }: AnswersProps) {
 interface EndProps {
   form: Form
   state: FlowState
+  scored: boolean
+  limitationsText?: KarmaYogaLimitationsText
+  sourceCitation?: string
   limits: ReactNode
   sources: ReactNode
   onRetake: () => void
 }
 
 /**
- * The end screen: a placeholder where the result will be, set as a plate still to be printed.
- * No number, percentage or band: the scoring rules aren't confirmed. Its lotus rests.
+ * The end screen: scored results for Questionnaires with confirmed scoring rules, or a placeholder
+ * plate when scoring rules are still pending.
  */
-function EndStep({ form, state, limits, sources, onRetake }: EndProps) {
+function EndStep({
+  form,
+  state,
+  scored,
+  limitationsText,
+  sourceCitation,
+  limits,
+  sources,
+  onRetake,
+}: EndProps) {
   useEffect(() => {
     void loadRetakeDialog()
   }, [])
+
+  const answersSection = (
+    <section className={styles.yourAnswers} aria-labelledby="your-answers">
+      <h3 id="your-answers" className={styles.sectionTitle}>
+        Your answers
+      </h3>
+      <Answers form={form} answers={state.answers} level={4} />
+    </section>
+  )
+
+  if (scored) {
+    return (
+      <KarmaYogaResults
+        titleId={STEP_TITLE}
+        form={form}
+        answers={state.answers}
+        details={state.details}
+        limitationsText={limitationsText}
+        sourceCitation={sourceCitation}
+        limits={limits}
+        sources={sources}
+        answersSlot={answersSection}
+        onRetake={onRetake}
+      />
+    )
+  }
+
   return (
     <section className={styles.end} aria-labelledby={STEP_TITLE}>
       <header className={styles.stepHead}>
@@ -475,12 +665,7 @@ function EndStep({ form, state, limits, sources, onRetake }: EndProps) {
         </p>
       </figure>
       {limits}
-      <section className={styles.yourAnswers} aria-labelledby="your-answers">
-        <h3 id="your-answers" className={styles.sectionTitle}>
-          Your answers
-        </h3>
-        <Answers form={form} answers={state.answers} level={4} />
-      </section>
+      {answersSection}
       <div className={styles.controls}>
         <button type="button" className={cta.secondary} onClick={() => window.print()}>
           Print your answers

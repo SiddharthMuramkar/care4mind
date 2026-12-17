@@ -699,7 +699,7 @@ test.describe('Questionnaire pages and cards', () => {
     const [box, title, badge] = await Promise.all([
       medallion.boundingBox(),
       card.getByRole('heading', { level: 3 }).boundingBox(),
-      card.getByText('Preview', { exact: true }).boundingBox(),
+      card.getByText('Open', { exact: true }).boundingBox(),
     ])
     if (!box || !title || !badge) throw new Error('The card has its parts.')
     expect(box.width).toBe(64)

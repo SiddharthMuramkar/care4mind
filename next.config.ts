@@ -32,6 +32,14 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     '/**/opengraph-image*': ['./src/fonts/**/*.woff', './art/cards/**'],
   },
+  // PDF export fetches the self-hosted Playfair WOFF fonts as static assets.
+  turbopack: {
+    rules: {
+      '*.woff': {
+        type: 'asset',
+      },
+    },
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     // Files under /art/ never change in place, so a long cache is safe. Next.js 16's default is 4 hours.

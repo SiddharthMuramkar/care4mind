@@ -10,7 +10,7 @@ import styles from './FlowProgress.module.css'
 interface TallyProps {
   parts: FlowState['parts']
   answers: FlowState['answers']
-  /** The part on screen, from 1, or null on the review. */
+  /** The part on screen, from 1, or null on basic details and review. */
   current: number | null
 }
 
@@ -46,9 +46,10 @@ const Tally = memo(function Tally({ parts, answers, current }: TallyProps) {
 })
 
 /**
- * How far the visitor has come: "Part 2 of 4 · 14 of 45 answered" inside a progress bar, which
- * gives the same words as its value text. Not a live region: the words change with each answer
- * but are read only when the visitor comes to them.
+ * How far the visitor has come: "Basic details (optional) · 0 of 45 answered",
+ * "Part 2 of 4 · 14 of 45 answered", or "Review · 45 of 45 answered" inside a progress bar,
+ * which gives the same words as its value text. Not a live region: the words change with each
+ * answer but are read only when the visitor comes to them.
  */
 export function FlowProgress({ state }: { state: FlowState }) {
   const progress = progressOf(state)
@@ -56,6 +57,7 @@ export function FlowProgress({ state }: { state: FlowState }) {
   return (
     <Progress.Root
       className={styles.progress}
+      aria-label="Your progress"
       value={progress.answered}
       max={progress.total}
       getAriaValueText={() => text}

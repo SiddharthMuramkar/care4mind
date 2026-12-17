@@ -539,9 +539,13 @@ describe('held back (FR-05)', () => {
     expect(offenders).toEqual([])
   })
 
-  it('keeps every Questionnaire’s scoring pending, with a reason', () => {
+  it('keeps every Questionnaire’s scoring pending with a reason, or documented with a source', () => {
     const problems = ofKind('questionnaire')
-      .filter(({ scoring }) => scoring.status !== 'pending' || scoring.reason.trim() === '')
+      .filter(({ scoring }) => {
+        if (scoring.status === 'pending') return scoring.reason.trim() === ''
+        if (scoring.status === 'documented') return scoring.source.trim() === ''
+        return true
+      })
       .map(({ slug }) => slug)
     expect(problems).toEqual([])
   })

@@ -69,6 +69,7 @@ const optionOf = (radio: Locator) => radio.locator('xpath=ancestor::label[1]')
 
 test('a chosen answer stands apart from the others', async ({ page }) => {
   await gotoReady(page, FLOW)
+  await page.getByRole('button', { name: 'Continue to Part 1' }).click()
   const radios = page.getByRole('radiogroup').first().getByRole('radio')
   await radios.nth(1).check()
   // Without focus, so its ring can't stand in for the chosen state.
@@ -313,8 +314,9 @@ const PARTS = [
   'Experience Related to Work - 2',
 ]
 
-/** Answer every part with each statement's first option, then finish. */
+/** Continue past optional basic details, answer every part's first option, then finish. */
 async function answerEverything(page: Page) {
+  await page.getByRole('button', { name: 'Continue to Part 1' }).click()
   for (const title of PARTS) {
     await expect(page.getByRole('heading', { level: 2, name: title })).toBeVisible()
     const groups = page.getByRole('radiogroup')
@@ -326,5 +328,7 @@ async function answerEverything(page: Page) {
   }
   await expect(page.getByRole('heading', { level: 2, name: 'Review your answers' })).toBeVisible()
   await page.getByRole('button', { name: 'Finish' }).click()
-  await expect(page.getByRole('heading', { level: 2, name: 'Your result' })).toBeVisible()
+  await expect(
+    page.getByRole('heading', { level: 2, name: 'Your KarmaYoga Scale result' }),
+  ).toBeVisible()
 }

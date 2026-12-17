@@ -6,7 +6,7 @@ import { type QuestionnaireRecord, localSource, createContent } from '@/content/
 import { flagsOn } from '../flags'
 
 // The two instruments on the current site with real questions. The
-// KarmaYoga Scale's 45 statements in the four parts its quiz settings give, ready for the preview
+// KarmaYoga Scale's 45 statements in the four parts its quiz settings give, ready for its live
 // flow, and the Dosha Survey's 12 questions, stored but never offered as a form.
 //
 // Two seams, both over the site's own records: the content source (what a record stores) and
@@ -106,10 +106,11 @@ describe('the KarmaYoga Scale’s form', () => {
     for (const id of ids(43, 57)) expect(optionsOf(id)).toEqual(AGREEMENT)
   })
 
-  it('is offered with all 45 statements while the preview flag is on, and not at all while it is off', async () => {
-    const form = await offered('karmayoga-scale', ON)
-    expect(form?.parts.flatMap(({ items }) => items)).toHaveLength(45)
-    expect(await offered('karmayoga-scale', OFF)).toBeNull()
+  it('is offered with all 45 statements whether the preview flag is on or off', async () => {
+    const on = await offered('karmayoga-scale', ON)
+    const off = await offered('karmayoga-scale', OFF)
+    expect(on?.parts.flatMap(({ items }) => items)).toHaveLength(45)
+    expect(off?.parts.flatMap(({ items }) => items)).toHaveLength(45)
   })
 })
 
@@ -132,12 +133,22 @@ describe('the KarmaYoga Scale’s rights, scoring and held-back sections', () =>
     expect(heldBack.filter(({ where }) => where.trim() === '')).toEqual([])
   })
 
-  it('leaves scoring pending: the points were only in the current site’s database, and the scoring rules are still to be decided', async () => {
+  it('documents its published scoring source, while every other Questionnaire stays pending', async () => {
     const { scoring } = await stored('karmayoga-scale')
-    expect(scoring.status).toBe('pending')
-    expect(scoring.reason).toMatch(/database/i)
-    expect(scoring.reason).toMatch(/planning ticket 09\b/i)
-    expect(scoring.reason).toMatch(/planning tickets 26 and 28\b/i)
+    expect(scoring.status).toBe('documented')
+    if (scoring.status === 'documented') {
+      expect(scoring.source.trim()).not.toBe('')
+      expect(scoring.source).toBe('navare-pandey-2022')
+    }
+    const others = (await localSource.records('questionnaire')).filter(
+      ({ slug }) => slug !== 'karmayoga-scale',
+    )
+    expect(others.length).toBeGreaterThan(0)
+    expect(
+      others
+        .filter(({ scoring: otherScoring }) => otherScoring.status !== 'pending')
+        .map(({ slug }) => slug),
+    ).toEqual([])
   })
 })
 
@@ -186,6 +197,7 @@ describe('the Dosha Survey', () => {
   it('leaves scoring pending: no rule exists on the current site or in any archive', async () => {
     const { scoring } = await stored('dosha-survey')
     expect(scoring.status).toBe('pending')
+    if (scoring.status !== 'pending') return
     expect(scoring.reason).toMatch(/planning tickets 09 and 10\b/i)
   })
 })

@@ -45,12 +45,7 @@ const CONCEPTS = [
 ]
 
 /** The pages that only exist while their feature flag is on. */
-const FLAGGED_PAGES = [
-  '/questionnaires/karmayoga-scale/take/',
-  '/concepts/map/',
-  '/proposals/',
-  '/start/',
-]
+const FLAGGED_PAGES = ['/concepts/map/', '/proposals/', '/start/', '/privacy/']
 
 /** Every public page, with the slugs the migration carried over. */
 const PAGES = [
@@ -79,6 +74,7 @@ const PAGES = [
   '/proposals/',
   '/credits/',
   '/credits/sources/',
+  '/privacy/',
 ]
 
 /** The 16 old pages that each describe a Concept and a Questionnaire. */
@@ -124,10 +120,11 @@ describe('the records the migration carried over', () => {
     ).toEqual(CONCEPTS.toSorted())
   })
 
-  it('are 18 Questionnaires: 1 preview and 17 coming later', () => {
+  it('are 18 Questionnaires: 1 live and 17 coming later', () => {
     const questionnaires = ofKind('questionnaire')
     expect(questionnaires).toHaveLength(18)
-    expect(questionnaires.filter(({ status }) => status === 'preview')).toHaveLength(1)
+    expect(questionnaires.filter(({ status }) => status === 'live')).toHaveLength(1)
+    expect(questionnaires.filter(({ status }) => status === 'preview')).toHaveLength(0)
     expect(questionnaires.filter(({ status }) => status === 'coming-later')).toHaveLength(17)
   })
 
@@ -206,14 +203,15 @@ describe('the links the migration made', () => {
 })
 
 describe('what the site derives from them', () => {
-  it('is 48 pages, every flag on', async () => {
+  it('is 49 pages, every flag on', async () => {
     const paths = (await site.site.routes()).map(({ path }) => path)
-    expect(paths).toHaveLength(48)
+    expect(paths).toHaveLength(49)
     expect(paths.toSorted()).toEqual(PAGES.toSorted())
   })
 
-  it('is 44 pages with the flags off', async () => {
+  it('is 45 pages with the flags off', async () => {
     const paths = (await createContent(localSource, OFF).site.routes()).map(({ path }) => path)
+    expect(paths).toHaveLength(45)
     expect(paths.toSorted()).toEqual(
       PAGES.filter((page) => !FLAGGED_PAGES.includes(page)).toSorted(),
     )
