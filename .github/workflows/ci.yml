@@ -150,7 +150,9 @@ jobs:
         with:
           name: build
           path: .
-      - run: pnpm check:e2e --project=firefox-360 --project=webkit-360
+      - run: >-
+          pnpm check:e2e --project=firefox-360 --project=webkit-360
+          --project=webkit-iphone-15 --project=webkit-iphone-15-landscape
         env:
           E2E_SCOPE: full
           E2E_WORKERS: 50%
