@@ -1,0 +1,634 @@
+/*
+ * Scored KarmaYoga Scale results on the morning-ivory folio: calm, static editorial
+ * hierarchy with zero motion, clear visual scale bars, and clean print layout.
+ */
+.results {
+  display: grid;
+  gap: 2.25rem;
+  min-width: 0;
+}
+
+.stepHead {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+
+.stepTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-section);
+  line-height: 1.3;
+  text-wrap: balance;
+  scroll-margin-top: 2rem;
+}
+
+.stepTitle:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.actionsWrap {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-rule-strong);
+}
+
+@media (width < 30rem) {
+  .actions > * {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+.statusRegion {
+  min-width: 0;
+}
+
+.statusMessage,
+.statusError {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.statusMessage {
+  border-inline-start: 3px solid var(--color-accent);
+  background: var(--color-wash-paddy);
+}
+
+.statusError {
+  border-inline-start: 3px solid var(--color-highlight);
+  background: var(--color-wash-lotus);
+}
+
+/* Optional respondent details strip shown only when at least one field was filled. */
+.detailsStrip {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-surface-ink);
+}
+
+.detailsTitle {
+  margin: 0;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-surface-muted);
+}
+
+.detailsList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+  min-width: 0;
+}
+
+@media (width >= 48rem) {
+  .detailsList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.detailsItem {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.detailsTerm {
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-surface-muted);
+}
+
+.detailsValue {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.45;
+  color: var(--color-surface-ink);
+  overflow-wrap: anywhere;
+}
+
+/* Shared section heading for Overall score and Five dimensions. */
+.sectionTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-subsection);
+  line-height: 1.2;
+  color: var(--color-surface-ink);
+}
+
+/* Overall Karma Yoga score card. */
+.overallCard {
+  display: grid;
+  gap: 1.35rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--color-rule-strong);
+  border-top: 3px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-surface-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.overallScoreRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  min-width: 0;
+}
+
+.overallScore {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.overallScoreValue {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-page-title);
+  line-height: 1.05;
+  color: var(--color-surface-ink);
+}
+
+.overallScoreMax {
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-base);
+  color: var(--color-surface-muted);
+}
+
+/* Band pills: contrast-verified status tokens with words always visible. */
+.band {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 0.25rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--band-bg);
+  color: var(--band-ink);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.bandCompact {
+  padding: 0.12rem 0.65rem;
+}
+
+.band[data-band='high'],
+.barFill[data-band='high'] {
+  --band-bg: var(--color-status-live);
+  --band-ink: var(--color-status-live-ink);
+}
+
+.band[data-band='moderate'],
+.barFill[data-band='moderate'] {
+  --band-bg: var(--color-status-preview);
+  --band-ink: var(--color-status-preview-ink);
+}
+
+.band[data-band='low'],
+.barFill[data-band='low'] {
+  --band-bg: var(--color-status-soon);
+  --band-ink: var(--color-status-soon-ink);
+}
+
+/* Static horizontal visual scale bar from 1.00 to 5.00. */
+.scaleBlock {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.barTrack {
+  position: relative;
+  height: 0.7rem;
+  overflow: hidden;
+  border: 1px solid var(--color-control-edge);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+}
+
+.barFill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--band-bg);
+}
+
+.barEndpoints {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-surface-muted);
+}
+
+.bandGuide {
+  margin: 0;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  line-height: 1.45;
+  color: var(--color-surface-muted);
+}
+
+.proseBlock {
+  display: grid;
+  gap: 0.85rem;
+  max-width: var(--measure-text);
+  min-width: 0;
+  font-size: var(--text-body);
+  line-height: 1.65;
+  color: var(--color-surface-ink);
+}
+
+.proseBlock p {
+  margin: 0;
+}
+
+.overviewBox {
+  display: grid;
+  gap: 0.7rem;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.35rem);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-surface-ink);
+}
+
+.overviewTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-large);
+  line-height: 1.3;
+  color: var(--color-surface-ink);
+}
+
+/* Five dimensions overview list and full dimension breakdown cards. */
+.dimensionsSection {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.summaryList {
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 1.35rem);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-surface-ink);
+  min-width: 0;
+}
+
+.summaryItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  min-width: 0;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.summaryItem:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.summaryHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+  font-size: var(--text-large);
+  font-weight: 500;
+  color: var(--color-surface-ink);
+  overflow-wrap: anywhere;
+}
+
+.summaryGloss {
+  font-size: var(--text-small);
+  font-weight: 400;
+  color: var(--color-surface-muted);
+}
+
+.summaryMetrics {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  flex: none;
+}
+
+.scoreNumeric {
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-base);
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--color-surface-ink);
+  white-space: nowrap;
+}
+
+.dimensionCards {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.dimensionCard {
+  display: grid;
+  gap: 1.15rem;
+  min-width: 0;
+  padding: clamp(1.15rem, 3.5vw, 1.75rem);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-surface-ink);
+  box-shadow: var(--shadow-card);
+}
+
+.dimensionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  min-width: 0;
+}
+
+.dimensionTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-reading);
+  line-height: 1.3;
+  color: var(--color-surface-ink);
+  overflow-wrap: anywhere;
+}
+
+.dimensionGloss {
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--color-surface-muted);
+}
+
+.dimensionMetrics {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+}
+
+.interpretationBox {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.95rem 1.15rem;
+  border-block: 1px solid var(--color-rule-strong);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-surface);
+  color: var(--color-surface-ink);
+}
+
+.subLabel {
+  margin: 0;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-surface-muted);
+}
+
+.subFactorsBlock {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-rule-strong);
+}
+
+.subFactorList {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.subFactorItem {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-surface-ink);
+}
+
+.subFactorHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.85rem;
+  min-width: 0;
+}
+
+.subFactorName {
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-surface-ink);
+  overflow-wrap: anywhere;
+}
+
+.subFactorMetrics {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  flex: none;
+}
+
+.subFactorDescription {
+  margin: 0;
+  max-width: var(--measure-text);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--color-surface-muted);
+}
+
+@media (forced-colors: active) {
+  .detailsStrip,
+  .overallCard,
+  .overviewBox,
+  .summaryList,
+  .dimensionCard,
+  .interpretationBox,
+  .subFactorItem,
+  .statusMessage,
+  .statusError {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  .band {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+  }
+
+  .barTrack {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .barFill {
+    background: Highlight;
+  }
+}
+
+@media print {
+  .actionsWrap {
+    display: none;
+  }
+
+  .results,
+  .overallCard,
+  .proseBlock,
+  .dimensionsSection,
+  .dimensionCards,
+  .dimensionCard,
+  .subFactorsBlock,
+  .subFactorList {
+    display: block;
+  }
+
+  .results > * + * {
+    margin-top: 2rem;
+  }
+
+  .overallCard > * + * {
+    margin-top: 1.35rem;
+  }
+
+  .dimensionsSection > * + *,
+  .dimensionCards > * + * {
+    margin-top: 1.25rem;
+  }
+
+  .dimensionCard > * + * {
+    margin-top: 1.15rem;
+  }
+
+  .proseBlock > * + * {
+    margin-top: 0.85rem;
+  }
+
+  .subFactorsBlock > * + *,
+  .subFactorList > * + * {
+    margin-top: 0.75rem;
+  }
+
+  .overallCard,
+  .dimensionCard {
+    box-shadow: none;
+  }
+
+  .detailsStrip,
+  .summaryList,
+  .dimensionHeader,
+  .overviewBox,
+  .interpretationBox,
+  .subFactorItem {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+
+  .sectionTitle,
+  .overviewTitle,
+  .dimensionTitle,
+  .subLabel {
+    break-after: avoid;
+  }
+
+  .band,
+  .barFill {
+    print-color-adjust: exact;
+  }
+}

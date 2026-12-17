@@ -1,0 +1,194 @@
+/*
+ * Optional respondent details laid out on the morning-ivory folio before Part 1:
+ * a calm two-column slip that collapses cleanly to one column on phones.
+ */
+.section {
+  display: grid;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.head {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-section);
+  line-height: 1.3;
+  text-wrap: balance;
+  /* Keeps the kicker clear of the sticky progress strip when the step takes focus. */
+  scroll-margin-top: 2rem;
+}
+
+.title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.lead {
+  max-width: var(--measure-text);
+  margin: 0;
+  color: var(--color-surface-ink);
+  font-size: var(--text-body);
+  line-height: 1.65;
+}
+
+.prefillNote {
+  max-width: var(--measure-text);
+  margin: 0.25rem 0 0;
+  padding: 0.7rem 1rem;
+  border-block: 1px solid var(--color-rule-strong);
+  border-inline-start: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-surface);
+  color: var(--color-surface-muted);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.form {
+  display: grid;
+  gap: 2.25rem;
+  min-width: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem 1.5rem;
+  min-width: 0;
+  padding: clamp(1rem, 3.5vw, 1.75rem);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.field,
+.fieldWide {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+@media (width >= 48rem) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fieldWide {
+    grid-column: 1 / -1;
+  }
+}
+
+.label {
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-surface-ink);
+}
+
+.input,
+.select {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0.65rem 0.875rem;
+  border: 1px solid var(--color-control-edge);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-surface-ink);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-base);
+  line-height: 1.35;
+  box-shadow: 0 1px 2px var(--color-paper-shadow);
+}
+
+.input::placeholder {
+  color: var(--color-surface-muted);
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .input:hover,
+  .select:hover {
+    border-color: var(--color-accent);
+  }
+}
+
+.input:focus-visible,
+.select:focus-visible {
+  border-color: var(--color-accent);
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .input,
+  .select {
+    transition: border-color var(--duration-quick) var(--ease-out);
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--color-surface-rule);
+}
+
+@media (width < 30rem) {
+  .controls > * {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (forced-colors: active) {
+  .fields,
+  .prefillNote {
+    background: Canvas;
+    border-color: CanvasText;
+  }
+
+  .input,
+  .select {
+    background: Field;
+    color: FieldText;
+    border-color: ButtonText;
+    box-shadow: none;
+  }
+}
+
+@media print {
+  .controls {
+    display: none;
+  }
+}

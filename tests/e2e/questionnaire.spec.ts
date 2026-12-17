@@ -9,9 +9,7 @@ import { pageTurns, prefetched, recordPageTurns } from './page-turns'
 // The breadcrumbs test below opens a take page, which needs a user who is logged in.
 test.use({ storageState: LOGGED_IN })
 
-// Local runs and CI build with the preview flag on, so the KarmaYoga Scale's Start opens
-// its flow. Where the flag is off, Start stays disabled and says "In preparation"; the
-// flags-off build checks that side.
+// KarmaYoga Scale is live with browser-side scoring, so its Start opens its flow.
 test.describe('Questionnaire page (FR-05)', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/questionnaires/karmayoga-scale/')
@@ -40,12 +38,16 @@ test.describe('Questionnaire page (FR-05)', () => {
     }
   })
 
-  test('says it is a preview, starts its flow, and asks no questions itself', async ({ page }) => {
-    await expect(page.getByText('Preview', { exact: true })).toBeVisible()
-    await expect(page.getByText(/^Your answers aren[’']t scored yet\.$/)).toBeVisible()
+  test('says it is open, starts its flow, and asks no questions itself', async ({ page }) => {
+    await expect(page.getByText('Open', { exact: true })).toBeVisible()
+    await expect(
+      page.getByText('Your result is calculated immediately on completion', { exact: true }),
+    ).toBeVisible()
     await expect(
       page.getByRole('link', { name: 'Start the Questionnaire' }),
-    ).toHaveAccessibleDescription(/^Your answers aren[’']t scored yet\./)
+    ).toHaveAccessibleDescription(
+      /^Your result is calculated immediately on completion, with a downloadable PDF report\. Nothing you answer is saved or sent anywhere\.$/,
+    )
     await expect(page.getByRole('link', { name: 'Start the Questionnaire' })).toHaveAttribute(
       'href',
       '/questionnaires/karmayoga-scale/take/',
@@ -323,11 +325,11 @@ test.describe('Questionnaires page', () => {
     'vikshepa',
   ]
 
-  test('features the KarmaYoga Scale first, as a preview', async ({ page }) => {
+  test('features the KarmaYoga Scale first, as open', async ({ page }) => {
     await page.goto('/questionnaires/')
     const first = page.locator('main article article').first()
     await expect(first.getByRole('heading', { level: 3 })).toHaveText('KarmaYoga Scale')
-    await expect(first.getByText('Preview', { exact: true })).toBeVisible()
+    await expect(first.getByText('Open', { exact: true })).toBeVisible()
   })
 
   test('groups the 17 in preparation by topic, each with its anchor, title, status and Concept', async ({

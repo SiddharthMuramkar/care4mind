@@ -46,7 +46,7 @@ describe('content module', () => {
   })
 
   it('finds a Questionnaire by slug and returns null for an unknown one', async () => {
-    expect((await questionnaires.get('karmayoga-scale'))?.status).toBe('preview')
+    expect((await questionnaires.get('karmayoga-scale'))?.status).toBe('live')
     expect(await questionnaires.get('no-such-questionnaire')).toBeNull()
   })
 

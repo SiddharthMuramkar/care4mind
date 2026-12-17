@@ -71,8 +71,9 @@ export function questionnaireCard(
 }
 
 /**
- * A Questionnaire's page: what it is for, its format and limitations and its sources. Nothing
- * held back, no scoring and no rights note: those stay in the record.
+ * A Questionnaire's page: what it is for, its format and limitations, its sources and whether
+ * confirmed scoring rules are documented. Nothing held back, no scoring details and no rights
+ * note: those stay in the record.
  */
 export function questionnaireView(
   record: QuestionnaireRecord,
@@ -86,6 +87,7 @@ export function questionnaireView(
     concepts: record.concepts
       .map((slug) => conceptCard(must(graph, 'concept', slug), graph))
       .sort((a, b) => byName(a.name, b.name)),
+    scored: record.scoring.status === 'documented',
     ...present({
       purpose: record.purpose && [...record.purpose],
       format: record.format && [...record.format],

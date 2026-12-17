@@ -24,13 +24,7 @@ const OFF = flagsOff()
 const site = createContent(localSource, ON)
 
 /** The pages that only exist while their feature flag is on. */
-const FLAGGED_PAGES = [
-  '/questionnaires/karmayoga-scale/take/',
-  '/concepts/map/',
-  '/proposals/',
-  '/start/',
-  '/privacy/',
-]
+const FLAGGED_PAGES = ['/concepts/map/', '/proposals/', '/start/', '/privacy/']
 
 let records: ContentRecord[] = []
 
@@ -88,8 +82,11 @@ describe('the route registry, on the real content', () => {
       ...ofKind('topic').map(({ slug }) => `/topics/${slug}/`),
       ...ofKind('work').map(({ slug }) => `/texts/${slug}/`),
       ...ofKind('questionnaire')
-        .filter(({ status }) => status === 'preview')
-        .map(({ slug }) => `/questionnaires/${slug}/`),
+        .filter(({ status }) => status === 'live' || status === 'preview')
+        .flatMap(({ slug, form }) => [
+          `/questionnaires/${slug}/`,
+          ...(form ? [`/questionnaires/${slug}/take/`] : []),
+        ]),
       ...FLAGGED_PAGES,
     ]
     expect(paths).toEqual(expect.arrayContaining(expected))
@@ -131,7 +128,7 @@ describe('the route registry, on the real content', () => {
     ])
   })
 
-  it('leaves out the KarmaYoga flow, the Concept map and /proposals/ with their flags off', async () => {
+  it('leaves out the Concept map, /proposals/, /start/ and /privacy/ with their flags off', async () => {
     const on = (await site.site.routes()).map(({ path }) => path)
     const paths = (await createContent(localSource, OFF).site.routes()).map(({ path }) => path)
     expect(paths.toSorted()).toEqual(on.filter((page) => !FLAGGED_PAGES.includes(page)).toSorted())

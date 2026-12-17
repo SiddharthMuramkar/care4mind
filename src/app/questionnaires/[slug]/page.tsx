@@ -41,7 +41,7 @@ export default async function QuestionnairePage({ params }: PageProps<'/question
   const questionnaire = await questionnaires.get((await params).slug)
   if (!questionnaire || questionnaire.status === 'coming-later') notFound()
 
-  const { slug, status, shownStatus, takeHref } = questionnaire
+  const { slug, status, shownStatus, takeHref, scored } = questionnaire
 
   return (
     <ReadingPage
@@ -141,8 +141,17 @@ export default async function QuestionnairePage({ params }: PageProps<'/question
               Start the Questionnaire
             </Link>
             <p id="start-note" className={styles.startNote}>
-              <strong>Your answers aren’t scored yet.</strong> Its scoring rules are with the
-              Psychology expert. Nothing you answer is saved or sent anywhere.
+              {scored ? (
+                <>
+                  <strong>Your result is calculated immediately on completion</strong>, with a
+                  downloadable PDF report. Nothing you answer is saved or sent anywhere.
+                </>
+              ) : (
+                <>
+                  <strong>Your answers aren’t scored yet.</strong> Its scoring rules are with the
+                  Psychology expert. Nothing you answer is saved or sent anywhere.
+                </>
+              )}
             </p>
           </>
         ) : (

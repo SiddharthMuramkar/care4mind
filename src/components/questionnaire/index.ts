@@ -9,8 +9,10 @@ export {
   progressOf,
   progressText,
   startFlow,
+  startStepOf,
   stepFromAddress,
   unsaved,
   type FlowAction,
   type FlowState,
+  type StepId,
 } from './flow-state'

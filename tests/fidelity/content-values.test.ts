@@ -367,8 +367,10 @@ describe.each(VALUES)('the Questionnaire $slug', (expected) => {
   it('holds no form, and its scoring is pending with a reason', () => {
     const questionnaire = questionnaireRecord(expected.slug)
     expect(questionnaire?.form).toBeUndefined()
-    expect(questionnaire?.scoring.status).toBe('pending')
-    expect(questionnaire?.scoring.reason).not.toBe('')
+    expect(questionnaire?.scoring).toEqual({
+      status: 'pending',
+      reason: expect.stringMatching(/\S/),
+    })
     expect(questionnaire?.provenance.sources.map(({ url }) => url)).toEqual([expected.page])
   })
 

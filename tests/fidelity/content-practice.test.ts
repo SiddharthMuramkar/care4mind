@@ -446,8 +446,10 @@ describe('their Questionnaires', () => {
     'hold back $url’s score section, described, with its “referred from” note, and keep scoring pending',
     ({ slug }) => {
       const questionnaire = questionnaireOf(slug)
-      expect(questionnaire?.scoring.status).toBe('pending')
-      expect(questionnaire?.scoring.reason).toMatch(/\S/)
+      expect(questionnaire?.scoring).toEqual({
+        status: 'pending',
+        reason: expect.stringMatching(/\S/),
+      })
       const heldBack = questionnaire?.heldBack ?? []
       expect(heldBack.length).toBeGreaterThanOrEqual(2)
       expect(heldBack.some(({ what }) => /referred from/i.test(what))).toBe(true)

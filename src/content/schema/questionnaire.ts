@@ -3,6 +3,15 @@ import type { Inline, Provenance, ReviewStatus, Slug } from './common'
 /** Live and preview can be taken (preview only where its flag is on); the others can't. */
 export type QuestionnaireStatus = 'live' | 'preview' | 'coming-soon' | 'coming-later'
 
+/**
+ * Whether a Questionnaire has confirmed scoring rules (FR-05). Pending questionnaires hold back
+ * scoring with a reason; documented questionnaires name the published Reference whose confirmed
+ * scoring rules are implemented outside `src/content/data/`.
+ */
+export type QuestionnaireScoring =
+  | { readonly status: 'pending'; readonly reason: string }
+  | { readonly status: 'documented'; readonly source: string }
+
 /** An instrument's questions, word for word, in the order its source gives them. */
 export interface QuestionnaireForm {
   /** Each option list, in the source's order, by name. */
@@ -24,9 +33,10 @@ export interface QuestionnaireForm {
 }
 
 /**
- * A Questionnaire (GLOSSARY). No record holds an answer key, points, weights, bands, cut-offs or
- * result text: score interpretation is held back until the Psychology expert approves documented
- * rules (FR-05).
+ * A Questionnaire (GLOSSARY). No record in `src/content/data/` holds an answer key, points,
+ * weights, bands, cut-offs or result text: pending questionnaires hold back scoring (FR-05), and
+ * documented questionnaires keep their confirmed published scoring rules implemented outside
+ * `src/content/data/`.
  */
 export interface QuestionnaireRecord {
   kind: 'questionnaire'
@@ -48,8 +58,11 @@ export interface QuestionnaireRecord {
     status: 'draft-pending-psychology-expert' | 'approved'
   }
   form?: QuestionnaireForm
-  /** The only allowed value until a confirmed scoring key and score bands exist. */
-  scoring: { status: 'pending'; reason: string }
+  /**
+   * Pending while scoring rules remain unconfirmed (FR-05), or documented once confirmed
+   * published scoring rules are implemented outside `src/content/data/`.
+   */
+  scoring: QuestionnaireScoring
   /** Each score section left out, described and located, never quoted. */
   heldBack: readonly { what: string; where: string }[]
   rights?: { status: 'permission-needed' | 'cleared'; holder: string; note: string }

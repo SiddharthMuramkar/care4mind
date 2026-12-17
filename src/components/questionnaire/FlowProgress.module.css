@@ -119,6 +119,11 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
   }
+
+  .progressText {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 @media print {

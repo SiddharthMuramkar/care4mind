@@ -427,11 +427,14 @@ export interface QuestionnaireCard {
 
 /**
  * A Questionnaire's page (FR-05): what it is for, its format, its limitations with their status,
- * and its sources. Nothing held back and no scoring reach a view.
+ * its sources, and whether confirmed scoring rules are documented. Nothing held back and no
+ * scoring details reach a view.
  */
 export interface QuestionnaireView extends QuestionnaireCard, CarriedOver {
   /** Its Concepts as cards, by name. */
   concepts: readonly ConceptCard[]
+  /** Whether confirmed published scoring rules exist for this Questionnaire. */
+  readonly scored: boolean
   purpose?: readonly Inline[]
   format?: readonly Inline[]
   limitations?: {
