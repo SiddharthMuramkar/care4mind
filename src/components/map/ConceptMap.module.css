@@ -19,14 +19,17 @@
   }
 }
 
-/* Below 768 px the list leads; the plate shows once its link is followed (#plate). */
+/*
+ * Below 768 px, and to a finger below 1024 px, the list leads; the plate shows once its link is
+ * followed (#plate). Its names sit too close together for a finger to take one by one.
+ */
 .toPlate,
 .toList {
   display: none;
   margin: 0;
 }
 
-@media (width < 48rem) {
+@media (width < 48rem), (width < 64rem) and (pointer: coarse) {
   .toPlate,
   .toList {
     display: block;

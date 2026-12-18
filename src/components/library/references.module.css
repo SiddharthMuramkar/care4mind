@@ -213,12 +213,22 @@
     gap: 0.5rem 0.75rem;
   }
 
+  /* At a raised text size its name and gloss take a line each, rather than run off the paper. */
   .chip {
-    min-height: 2.5rem;
+    flex-wrap: wrap;
+    max-width: 100%;
+    padding-inline: min(0.7rem, 11.2px);
   }
 
   .copy {
     margin-inline-start: 0;
+  }
+}
+
+/* To a finger each slip and each copy action is a 44 px target. */
+@media (width < 48rem), (pointer: coarse) {
+  .chip,
+  .copy {
     min-height: 2.75rem;
   }
 }

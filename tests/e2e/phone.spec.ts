@@ -431,7 +431,8 @@ async function smallTouchTargets(page: Page): Promise<string[]> {
     const isInlineSentenceLink = (el: Element): boolean => {
       if (el.localName !== 'a') return false
       if (getComputedStyle(el).display !== 'inline') return false
-      const container = el.closest('p, li, td, blockquote')
+      // A table's caption is a sentence too: a citation in it is a link in running text.
+      const container = el.closest('p, li, td, blockquote, caption')
       if (!container) return false
       const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT)
       let nonLinkText = ''
@@ -795,6 +796,8 @@ test.describe('portrait and landscape width sweep', { tag: '@phone-sweep' }, () 
         testInfo.project.name !== SWEEP_PROJECT,
         'width sweep runs once on the designated Chromium phone project',
       )
+      // The longest page, laid out again at each of 36 widths and text sizes.
+      if (route.path === REFERENCES_PATH) test.setTimeout(120_000)
       await gotoReady(page, route.path)
       await page.evaluate(() => document.fonts.ready)
       for (const viewport of ALL_SWEEP_VIEWPORTS) {

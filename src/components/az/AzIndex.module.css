@@ -194,7 +194,7 @@ a.letter:focus-visible {
  * the island marks those ends (data-more), and until it does the row's far end alone fades
  * (without a script, neither does).
  */
-@media (width < 48rem) {
+@media (width < 48rem), (pointer: coarse) {
   .railBand {
     padding-block: 0.125rem;
     padding-inline: 0;

@@ -258,6 +258,13 @@
   }
 }
 
+/* To a finger even a slim book is 44 px across. */
+@media (pointer: coarse) {
+  .books .spine {
+    min-width: 44px;
+  }
+}
+
 /* On a phone the books leave their shelf: the list below it names each of them. */
 @media (width < 48rem) {
   .books {
@@ -418,6 +425,28 @@
     white-space: nowrap;
     font-size: var(--text-base);
     color: var(--color-surface-muted);
+  }
+
+  .volumes .row {
+    container: volumes / inline-size;
+  }
+
+  /* Too narrow for the title and what it holds on one line, as at a raised text size: the count
+     goes under the title, and the leader that joined them is left off. */
+  @container volumes (width < 15rem) {
+    .volumes .spine {
+      grid-template-columns: 1.5rem minmax(0, 1fr);
+    }
+
+    .volumes .gilt[data-gilt='foot'] {
+      display: none;
+    }
+
+    .volumes .foot {
+      grid-column: 2;
+      grid-row: 2;
+      white-space: normal;
+    }
   }
 }
 

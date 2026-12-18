@@ -153,6 +153,15 @@
   color: var(--color-link);
 }
 
+/* To a finger the name is a 44 px target; the extra height is kept out of the entry's lines. */
+@media (width < 48rem), (pointer: coarse) {
+  .link {
+    display: inline-block;
+    padding-block: max(0px, (44px - 1lh) / 2);
+    margin-block: min(0px, (1lh - 44px) / 2);
+  }
+}
+
 .away {
   font-family: var(--font-text);
   font-size: max(var(--text-small), 0.75em);

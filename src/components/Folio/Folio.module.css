@@ -47,6 +47,10 @@
  * phone's inset off both sides. Everything set on it keeps inside that padding.
  */
 @media (width < 48rem) {
+  .folio {
+    overflow-wrap: anywhere;
+  }
+
   .page {
     padding-inline: var(--inset-phone);
     border-radius: 0;

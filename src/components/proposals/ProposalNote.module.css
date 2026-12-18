@@ -35,6 +35,22 @@
   --font-iast: var(--font-text);
 }
 
+/* To a finger the link is 44 px tall, though the pill it draws stays slim. */
+@media (width < 48rem), (pointer: coarse) {
+  a.label {
+    position: relative;
+  }
+
+  a.label::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+}
+
 .label:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 1px;

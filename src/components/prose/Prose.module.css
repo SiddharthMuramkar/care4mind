@@ -109,6 +109,15 @@
   text-decoration: none;
 }
 
+/* A finger's target, its extra height kept out of the heading's line. */
+@media (width < 48rem), (pointer: coarse) {
+  .anchor {
+    min-width: 44px;
+    min-height: 44px;
+    margin-block: -8px;
+  }
+}
+
 /* Restore list markers cleared by Tailwind Preflight on running-text bullet and numbered lists. */
 .list,
 ul.list {
@@ -356,10 +365,13 @@ ol.list {
     var(--shadow-card);
 }
 
-/* On a phone the verse stands generously clear of the 10 px inner rule and corner diamonds. */
+/*
+ * On a phone the verse stands generously clear of the 10 px inner rule and corner diamonds. Those
+ * stay their size as the text is raised, and so does the room kept for them at the sides.
+ */
 @media (width < 48rem) {
   .verseCard {
-    padding: 2rem 1.85rem;
+    padding: 2rem min(1.85rem, 29.6px);
   }
 }
 

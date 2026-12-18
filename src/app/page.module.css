@@ -522,7 +522,7 @@
   text-decoration-thickness: 0.06em;
 }
 
-@media (width < 48rem) {
+@media (width < 48rem), (pointer: coarse) {
   .stepLink {
     min-height: 44px;
   }
@@ -597,7 +597,7 @@
   text-decoration-thickness: 0.06em;
 }
 
-@media (width < 48rem) {
+@media (width < 48rem), (pointer: coarse) {
   .whoLink {
     min-height: 44px;
   }

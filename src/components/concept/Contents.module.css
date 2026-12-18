@@ -109,10 +109,7 @@
   opacity: 0;
 }
 
-/*
- * Below 768px compact the contents box so the first prose section starts soon after the lead;
- * when tallLines is set, entries expand to a 44 px finger target and the marker drops with them.
- */
+/* Below 768px compact the contents box so the first prose section starts soon after the lead. */
 @media (width < 48rem) {
   .contents {
     gap: 0.5rem;
@@ -122,18 +119,16 @@
   .list {
     gap: 0;
   }
+}
 
+/* To a finger each line is a 44 px target, and the marker drops with it. */
+@media (width < 48rem), (pointer: coarse) {
   .entry {
-    min-height: 1.75rem;
-    padding-block: 0.15rem;
-  }
-
-  .tallLines .entry {
     min-height: 2.75rem;
     padding-block: 0.5rem;
   }
 
-  .tallLines .entry::before {
+  .entry::before {
     top: calc(0.95em + 0.15rem);
   }
 }

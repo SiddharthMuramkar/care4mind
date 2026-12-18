@@ -46,6 +46,15 @@
   line-height: 1.2;
 }
 
+/* To a finger the topic's name is a 44 px target. */
+@media (width < 48rem), (pointer: coarse) {
+  .groupTitle a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 .groupCount {
   margin: 0;
   font-size: var(--text-base);

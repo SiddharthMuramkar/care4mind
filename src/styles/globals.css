@@ -317,8 +317,11 @@
   --measure-text: 62ch;
   --measure-page: 52rem;
 
-  /* How far text keeps off the screen's sides on a phone, where the paper runs edge to edge. */
-  --inset-phone: 1.25rem;
+  /*
+   * How far text keeps off the screen's sides on a phone, where the paper runs edge to edge. It
+   * stays 20 px as the reader raises their text size, which needs the width for the words.
+   */
+  --inset-phone: min(1.25rem, 20px);
 
   /* Geometry & ambient elevation tokens shared across cards, controls, panels and folios. */
   --radius-sm: 4px;
@@ -464,6 +467,16 @@
     font-optical-sizing: auto;
     font-kerning: normal;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+   * On a phone a word too long for its line, as at a raised text size, breaks rather than push
+   * the page sideways, and the box it sits in narrows to the screen rather than hold it whole.
+   */
+  @media (width < 48rem) {
+    body {
+      overflow-wrap: anywhere;
+    }
   }
 
   /* Short pages anchor the footer to the bottom of the viewport while keeping grid content top-packed. */

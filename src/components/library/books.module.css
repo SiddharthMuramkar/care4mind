@@ -121,6 +121,19 @@
   font-size: var(--text-base);
 }
 
+/* To a finger each link is a 44 px target. */
+@media (width < 48rem), (pointer: coarse) {
+  .links {
+    row-gap: 0;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 /* The entry a spine leads to: a lotus wash for a moment's reading, and its band set in it. */
 .book:target {
   background: var(--color-wash-lotus);

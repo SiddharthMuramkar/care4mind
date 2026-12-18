@@ -216,7 +216,7 @@
   overflow-wrap: anywhere;
 }
 
-@media (width < 48rem) {
+@media (width < 48rem), (pointer: coarse) {
   .chip {
     min-height: 2.75rem;
   }
