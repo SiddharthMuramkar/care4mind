@@ -2,7 +2,7 @@
 
 import type { Route } from 'next'
 import Link from 'next/link'
-import type { ChangeEvent, KeyboardEvent } from 'react'
+import { type ChangeEvent, type KeyboardEvent, useRef } from 'react'
 
 import cta from '@/components/Cta'
 import { turnBack } from '@/components/PageTurn'
@@ -44,6 +44,8 @@ export function BasicDetailsStep({
   onChange,
   onContinue,
 }: BasicDetailsStepProps) {
+  const slip = useRef<HTMLDivElement>(null)
+
   function updateField<K extends keyof BasicDetails>(field: K) {
     return (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
       const bounded = boundBasicDetailValue(event.target.value, BASIC_DETAILS_MAX_LENGTH[field])
@@ -51,11 +53,18 @@ export function BasicDetailsStep({
     }
   }
 
+  // Enter moves on to the next detail, as a phone keyboard's Next key does, and only the last
+  // one goes on to Part 1: a reader who presses it after their name hasn't finished.
   function handleInputKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
-      event.preventDefault()
-      onContinue()
-    }
+    if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+    event.preventDefault()
+    const fields = [
+      ...(slip.current?.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select') ??
+        []),
+    ]
+    const next = fields[fields.indexOf(event.currentTarget) + 1]
+    if (next) next.focus()
+    else onContinue()
   }
 
   return (
@@ -79,13 +88,14 @@ export function BasicDetailsStep({
       </header>
 
       <div className={styles.form}>
-        <div className={styles.fields}>
+        <div ref={slip} className={styles.fields}>
           <div className={styles.field}>
             <label htmlFor="details-name" className={styles.label}>
               Name
             </label>
             <input
               id="details-name"
+              enterKeyHint="next"
               type="text"
               autoComplete="name"
               maxLength={BASIC_DETAILS_MAX_LENGTH.name}
@@ -102,6 +112,7 @@ export function BasicDetailsStep({
             </label>
             <input
               id="details-email"
+              enterKeyHint="next"
               type="email"
               autoComplete="email"
               maxLength={BASIC_DETAILS_MAX_LENGTH.email}
@@ -118,6 +129,7 @@ export function BasicDetailsStep({
             </label>
             <input
               id="details-age"
+              enterKeyHint="next"
               type="number"
               inputMode="numeric"
               min={1}
@@ -154,6 +166,7 @@ export function BasicDetailsStep({
             </label>
             <input
               id="details-organization"
+              enterKeyHint="next"
               type="text"
               autoComplete="organization"
               maxLength={BASIC_DETAILS_MAX_LENGTH.organization}
@@ -170,6 +183,7 @@ export function BasicDetailsStep({
             </label>
             <input
               id="details-experience"
+              enterKeyHint="next"
               type="number"
               inputMode="decimal"
               min={0}
@@ -189,6 +203,7 @@ export function BasicDetailsStep({
             </label>
             <input
               id="details-date"
+              enterKeyHint="done"
               type="date"
               value={details.date}
               onChange={updateField('date')}

@@ -381,7 +381,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
-  flex: none;
+  /* Its own width beside the heading, and no more than the line: raised text wraps it instead. */
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .scoreNumeric {
@@ -443,7 +446,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-  flex: none;
+  /* Its own width beside the heading, and no more than the line: raised text wraps it instead. */
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .interpretationBox {
@@ -520,7 +526,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  flex: none;
+  /* Its own width beside the heading, and no more than the line: raised text wraps it instead. */
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .subFactorDescription {
