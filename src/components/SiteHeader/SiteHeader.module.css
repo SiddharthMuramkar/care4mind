@@ -99,8 +99,14 @@
   transition: color var(--duration-quick) var(--ease-out);
 }
 
-.start:is(:hover, :focus-visible) {
+.start:focus-visible {
   color: var(--color-link);
+}
+
+@media (hover: hover) {
+  .start:hover {
+    color: var(--color-link);
+  }
 }
 
 .start[aria-current] {
@@ -240,13 +246,26 @@
   height: 18px;
 }
 
-.search:is(:hover, :focus-visible) {
+.search:focus-visible {
   color: var(--color-link);
 }
 
-.search:is(:hover, :focus-visible)::before {
+@media (hover: hover) {
+  .search:hover {
+    color: var(--color-link);
+  }
+}
+
+.search:focus-visible::before {
   border-color: var(--color-chrome-pill-edge);
   background: var(--color-chrome-pill);
+}
+
+@media (hover: hover) {
+  .search:hover::before {
+    border-color: var(--color-chrome-pill-edge);
+    background: var(--color-chrome-pill);
+  }
 }
 
 .search:focus-visible {
@@ -285,8 +304,14 @@
   transition: color var(--duration-quick) var(--ease-out);
 }
 
-.login:is(:hover, :focus-visible) {
+.login:focus-visible {
   color: var(--color-link);
+}
+
+@media (hover: hover) {
+  .login:hover {
+    color: var(--color-link);
+  }
 }
 
 @container site-header (width < 26rem) {
@@ -333,9 +358,16 @@
     background: var(--color-chrome-pill);
   }
 
-  .search:is(:hover, :focus-visible)::before {
+  .search:focus-visible::before {
     border-color: var(--color-control-edge);
     background: var(--color-surface);
+  }
+
+  @media (hover: hover) {
+    .search:hover::before {
+      border-color: var(--color-control-edge);
+      background: var(--color-surface);
+    }
   }
 
   .search[aria-current]::before {
@@ -400,10 +432,18 @@
   cursor: pointer;
 }
 
-.drawerLogin:is(:hover, :focus-visible) {
+.drawerLogin:focus-visible {
   color: var(--color-link);
   text-decoration: underline;
   text-underline-offset: 0.18em;
+}
+
+@media (hover: hover) {
+  .drawerLogin:hover {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
 }
 
 /* The Drawer's copy of Search: a ruled field across the top of the sheet. */
@@ -421,8 +461,14 @@
   text-decoration: none;
 }
 
-.drawerSearch:is(:hover, :focus-visible) {
+.drawerSearch:focus-visible {
   border-color: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .drawerSearch:hover {
+    border-color: var(--color-accent);
+  }
 }
 
 .drawerSearch[aria-current] {

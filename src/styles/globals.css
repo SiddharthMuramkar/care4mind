@@ -516,8 +516,14 @@
     width: fit-content;
   }
 
-  a:not([class]):is(:hover, :focus-visible) {
+  a:not([class]):focus-visible {
     background-size: 100% 0.12em;
+  }
+
+  @media (hover: hover) {
+    a:not([class]):hover {
+      background-size: 100% 0.12em;
+    }
   }
 
   /* Pressed, the accent thickens. */

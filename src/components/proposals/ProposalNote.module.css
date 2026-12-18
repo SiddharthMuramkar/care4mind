@@ -35,10 +35,18 @@
   --font-iast: var(--font-text);
 }
 
-.label:is(:hover, :focus-visible) {
+.label:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.15em;
+}
+
+@media (hover: hover) {
+  .label:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.15em;
+  }
 }
 
 .text {

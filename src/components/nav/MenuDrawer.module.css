@@ -138,9 +138,16 @@
     border-color var(--duration-quick) var(--ease-out);
 }
 
-.close:is(:hover, :focus-visible) {
+.close:focus-visible {
   border-color: var(--color-drawer-ink);
   background: var(--color-surface);
+}
+
+@media (hover: hover) {
+  .close:hover {
+    border-color: var(--color-drawer-ink);
+    background: var(--color-surface);
+  }
 }
 
 .closeGlyph {
@@ -235,10 +242,18 @@
   text-decoration: none;
 }
 
-.sectionLink:is(:hover, :focus-visible) {
+.sectionLink:focus-visible {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
+}
+
+@media (hover: hover) {
+  .sectionLink:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
 }
 
 .sectionLink[aria-current] {
@@ -268,10 +283,18 @@
   text-decoration: none;
 }
 
-.page:is(:hover, :focus-visible) .name {
+.page:focus-visible .name {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
+}
+
+@media (hover: hover) {
+  .page:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
 }
 
 .page[aria-current] .name {

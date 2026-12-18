@@ -35,13 +35,26 @@
     color var(--duration-quick) var(--ease-out);
 }
 
-.menu:is(:hover, :focus-visible, [aria-expanded='true']) {
+.menu:is(:focus-visible, [aria-expanded='true']) {
   color: var(--color-link);
 }
 
-.menu:is(:hover, :focus-visible, [aria-expanded='true']) .capsule {
+@media (hover: hover) {
+  .menu:hover {
+    color: var(--color-link);
+  }
+}
+
+.menu:is(:focus-visible, [aria-expanded='true']) .capsule {
   border-color: var(--color-control-edge);
   background: var(--color-surface);
+}
+
+@media (hover: hover) {
+  .menu:hover .capsule {
+    border-color: var(--color-control-edge);
+    background: var(--color-surface);
+  }
 }
 
 .glyph {

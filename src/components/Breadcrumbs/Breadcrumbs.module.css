@@ -37,8 +37,10 @@
   color: var(--color-link);
 }
 
-.breadcrumbs a:hover {
-  color: var(--color-link-hover);
+@media (hover: hover) {
+  .breadcrumbs a:hover {
+    color: var(--color-link-hover);
+  }
 }
 
 .breadcrumbs [aria-current='page'] {

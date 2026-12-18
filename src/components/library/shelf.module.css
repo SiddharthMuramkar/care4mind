@@ -204,9 +204,13 @@
 }
 
 /* Lifted from the shelf a little under the pointer or focus; pressed back as it is followed. */
-.spine:hover,
 .spine:focus-visible {
   transform: translateY(-0.5rem);
+}
+@media (hover: hover) {
+  .spine:hover {
+    transform: translateY(-0.5rem);
+  }
 }
 
 .spine:active {
@@ -359,10 +363,15 @@
     font-size: var(--text-large);
   }
 
-  .volumes .spine:hover,
   .volumes .spine:focus-visible,
   .volumes .spine:active {
     transform: none;
+  }
+
+  @media (hover: hover) {
+    .volumes .spine:hover {
+      transform: none;
+    }
   }
 
   .volumes .spine:focus-visible {

@@ -144,8 +144,10 @@
     clip-path: inset(0 50%);
   }
 
-  .link:hover .leader::after {
-    clip-path: inset(0);
+  @media (hover: hover) {
+    .link:hover .leader::after {
+      clip-path: inset(0);
+    }
   }
 
   .numeral {

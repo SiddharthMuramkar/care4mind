@@ -9,8 +9,14 @@
   gap: 2rem;
 }
 
-.map:has([data-p]:is(:hover, :focus-visible), li[data-c]:is(:hover, :focus-within)) {
+.map:has([data-p]:focus-visible, li[data-c]:focus-within) {
   --dim: 1;
+}
+
+@media (hover: hover) {
+  .map:has([data-p]:hover, li[data-c]:hover) {
+    --dim: 1;
+  }
 }
 
 /* Below 768 px the list leads; the plate shows once its link is followed (#plate). */
@@ -241,8 +247,14 @@
   transform: translate(calc(-100% + var(--mark) / 2), -50%);
 }
 
-.point:is(:hover, :focus-visible) {
+.point:focus-visible {
   --lit: 1;
+}
+
+@media (hover: hover) {
+  .point:hover {
+    --lit: 1;
+  }
 }
 
 .point[data-faint] {
@@ -258,10 +270,18 @@
   font-style: italic;
 }
 
-.point:is(:hover, :focus-visible) .label {
+.point:focus-visible .label {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
+}
+
+@media (hover: hover) {
+  .point:hover .label {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+  }
 }
 
 /* The mark: a lozenge in its topic's hue, outlined in ink; lit, it inks vermilion and grows. */

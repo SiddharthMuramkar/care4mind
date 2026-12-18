@@ -39,11 +39,14 @@
   transition: transform var(--duration-quick) var(--ease-out);
 }
 
-:is(.primary, .secondary):not(:disabled):not([aria-disabled='true']):is(
-    :hover,
-    :focus-visible
-  )::after {
+:is(.primary, .secondary):not(:disabled):not([aria-disabled='true']):focus-visible::after {
   transform: none;
+}
+
+@media (hover: hover) {
+  :is(.primary, .secondary):not(:disabled):not([aria-disabled='true']):hover::after {
+    transform: none;
+  }
 }
 
 .primary {

@@ -15,8 +15,10 @@
   border-radius: 4px;
 }
 
-.all a:hover {
-  background: var(--color-wash-water);
+@media (hover: hover) {
+  .all a:hover {
+    background: var(--color-wash-water);
+  }
 }
 
 @media (forced-colors: active) {

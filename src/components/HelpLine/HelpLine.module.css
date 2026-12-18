@@ -6,6 +6,12 @@
   text-underline-offset: 0.18em;
 }
 
-.number:is(:hover, :focus-visible) {
+.number:focus-visible {
   color: var(--color-link-hover);
+}
+
+@media (hover: hover) {
+  .number:hover {
+    color: var(--color-link-hover);
+  }
 }

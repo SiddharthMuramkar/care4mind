@@ -165,12 +165,24 @@
   transition: transform var(--duration-quick) var(--ease-out);
 }
 
-.head:is(:hover, :focus-visible) {
+.head:focus-visible {
   color: var(--color-link);
 }
 
-.head:is(:hover, :focus-visible)::after {
+@media (hover: hover) {
+  .head:hover {
+    color: var(--color-link);
+  }
+}
+
+.head:focus-visible::after {
   transform: none;
+}
+
+@media (hover: hover) {
+  .head:hover::after {
+    transform: none;
+  }
 }
 
 .pages {
@@ -201,9 +213,16 @@
   text-decoration-line: none;
 }
 
-.link:is(:hover, :focus-visible) {
+.link:focus-visible {
   color: var(--color-link-hover);
   text-decoration-line: underline;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-link-hover);
+    text-decoration-line: underline;
+  }
 }
 
 /*
@@ -226,9 +245,15 @@
   display: none;
 }
 
-.toggle:is(:hover, :focus-visible),
+.toggle:focus-visible,
 .fold[open] > .toggle {
   color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    color: var(--color-ink);
+  }
 }
 
 .chevron {

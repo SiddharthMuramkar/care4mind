@@ -175,9 +175,16 @@
   cursor: pointer;
 }
 
-.close:is(:hover, :focus-visible) {
+.close:focus-visible {
   color: var(--color-toast-ink);
   background: var(--color-surface);
+}
+
+@media (hover: hover) {
+  .close:hover {
+    color: var(--color-toast-ink);
+    background: var(--color-surface);
+  }
 }
 
 .closeGlyph {
