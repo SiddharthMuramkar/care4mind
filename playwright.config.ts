@@ -92,6 +92,7 @@ const widthProject = (width: number, height: number): Project => ({
     /crawler\.spec\.ts/,
     /redirects\.spec\.ts/,
     /latency\.spec\.ts/,
+    /phone\.spec\.ts/,
   ],
 })
 
@@ -100,6 +101,32 @@ const projects: Project[] = [
   widthProject(360, 800),
   widthProject(768, 1024),
   widthProject(1440, 900),
+  // Real-device Chromium phone profiles, all named chromium-phone-* so CI's chromium-* pattern runs them.
+  // Pixel 7 runs the multi-viewport sweeps (@phone-sweep) and featured portrait checks (@phone-featured,
+  // @phone-sticky-budget); the other profiles run native-device checks without repeating the sweeps.
+  {
+    name: 'chromium-phone-galaxy-s9',
+    use: { ...devices['Galaxy S9+'] },
+    grepInvert: /@phone-sweep|@phone-featured|@phone-sticky-budget/,
+    testMatch: /phone\.spec\.ts/,
+  },
+  {
+    name: 'chromium-phone-galaxy-s24',
+    use: { ...devices['Galaxy S24'] },
+    grepInvert: /@phone-sweep|@phone-featured|@phone-sticky-budget/,
+    testMatch: /phone\.spec\.ts/,
+  },
+  {
+    name: 'chromium-phone-pixel-7',
+    use: { ...devices['Pixel 7'] },
+    testMatch: /phone\.spec\.ts/,
+  },
+  {
+    name: 'chromium-phone-pixel-7-landscape',
+    use: { ...devices['Pixel 7 landscape'] },
+    grepInvert: /@phone-sweep|@phone-featured|@phone-sticky-budget|@phone-drawer/,
+    testMatch: /phone\.spec\.ts/,
+  },
   // WCAG 1.4.10 Reflow: every route at 320 px, narrower than the narrowest width project; the spec sets its other widths.
   {
     name: 'reflow',
@@ -142,6 +169,18 @@ const projects: Project[] = [
           name: 'webkit-360',
           use: { ...devices['Desktop Safari'], viewport: { width: 360, height: 800 } },
           testMatch: /smoke\.spec\.ts/,
+        },
+        {
+          name: 'webkit-iphone-15',
+          use: { ...devices['iPhone 15'] },
+          grepInvert: /@phone-sweep/,
+          testMatch: /phone\.spec\.ts/,
+        },
+        {
+          name: 'webkit-iphone-15-landscape',
+          use: { ...devices['iPhone 15 landscape'] },
+          grepInvert: /@phone-sweep|@phone-featured/,
+          testMatch: /phone\.spec\.ts/,
         },
       ]
     : []),

@@ -49,6 +49,19 @@
   color: var(--color-highlight);
 }
 
+/* To a finger each Concept is a 44 px target, its bullet still on its first line. */
+@media (width < 48rem), (pointer: coarse) {
+  .list {
+    gap: 0;
+  }
+
+  .list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 @media (forced-colors: active) {
   .page,
   .end {

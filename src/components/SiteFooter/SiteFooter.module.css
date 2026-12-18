@@ -1,5 +1,7 @@
 /* The colophon: paddy-canopy band with wordmark, full navigation columns, and imprint beneath. */
 .footer {
+  /* The footer's own width, in the reader's rem, decides its columns at a raised text size. */
+  container: site-footer / inline-size;
   position: relative;
   margin-top: clamp(2rem, 5vw, 3.5rem);
   padding: 2.25rem 0 3rem;
@@ -17,8 +19,9 @@
 
 .inner {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem 2.25rem;
-  padding-inline: calc(max(0px, (100% - 72rem) / 2) + clamp(1rem, 4vw, 3rem));
+  padding-inline: calc(max(0px, (100% - 72rem) / 2) + clamp(min(1rem, 16px), 4vw, 3rem));
 }
 
 @media (width >= 48rem) {
@@ -30,6 +33,18 @@
 @media (width >= 64rem) {
   .inner {
     gap: 2rem 3rem;
+  }
+}
+
+/*
+ * A raised text size on a tablet or laptop: the lists go under the colophon rather than squeeze
+ * three columns beside it until their words run past them.
+ */
+@media (width >= 48rem) {
+  @container site-footer (width < 44rem) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 }
 
@@ -45,6 +60,8 @@
  * Raised text on a phone sends the wordmark under the Emblem rather than squeezing the picture.
  */
 .signature {
+  /* The wordmark is a name: it grows with the text only so far, and fits a phone at 200%. */
+  --wordmark-size: min(1.5rem, 28px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -137,7 +154,8 @@
   align-items: center;
   min-height: 44px;
   margin: 0;
-  padding-inline-end: 2.75rem;
+  /* Room for the 44 px chevron at its end. */
+  padding-inline-end: 44px;
   color: var(--color-ink);
   font-size: 1.1875rem;
 }
@@ -165,12 +183,24 @@
   transition: transform var(--duration-quick) var(--ease-out);
 }
 
-.head:is(:hover, :focus-visible) {
+.head:focus-visible {
   color: var(--color-link);
 }
 
-.head:is(:hover, :focus-visible)::after {
+@media (hover: hover) {
+  .head:hover {
+    color: var(--color-link);
+  }
+}
+
+.head:focus-visible::after {
   transform: none;
+}
+
+@media (hover: hover) {
+  .head:hover::after {
+    transform: none;
+  }
 }
 
 .pages {
@@ -183,7 +213,7 @@
 }
 
 /* On a phone each page is a full target, and the targets themselves space the rows. */
-@media (width < 48rem) {
+@media (width < 48rem), (pointer: coarse) {
   .pages {
     gap: 0;
   }
@@ -201,9 +231,16 @@
   text-decoration-line: none;
 }
 
-.link:is(:hover, :focus-visible) {
+.link:focus-visible {
   color: var(--color-link-hover);
   text-decoration-line: underline;
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-link-hover);
+    text-decoration-line: underline;
+  }
 }
 
 /*
@@ -226,9 +263,15 @@
   display: none;
 }
 
-.toggle:is(:hover, :focus-visible),
+.toggle:focus-visible,
 .fold[open] > .toggle {
   color: var(--color-ink);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    color: var(--color-ink);
+  }
 }
 
 .chevron {
@@ -303,7 +346,7 @@
   display: grid;
   justify-items: center;
   gap: 1.25rem;
-  margin: 2.25rem calc(max(0px, (100% - 72rem) / 2) + clamp(1rem, 4vw, 3rem)) 0;
+  margin: 2.25rem calc(max(0px, (100% - 72rem) / 2) + clamp(min(1rem, 16px), 4vw, 3rem)) 0;
   padding-top: 1.75rem;
   border-top: 1px solid var(--color-line);
   text-align: center;

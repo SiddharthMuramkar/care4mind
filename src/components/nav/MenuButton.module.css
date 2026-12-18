@@ -35,13 +35,26 @@
     color var(--duration-quick) var(--ease-out);
 }
 
-.menu:is(:hover, :focus-visible, [aria-expanded='true']) {
+.menu:is(:focus-visible, [aria-expanded='true']) {
   color: var(--color-link);
 }
 
-.menu:is(:hover, :focus-visible, [aria-expanded='true']) .capsule {
+@media (hover: hover) {
+  .menu:hover {
+    color: var(--color-link);
+  }
+}
+
+.menu:is(:focus-visible, [aria-expanded='true']) .capsule {
   border-color: var(--color-control-edge);
   background: var(--color-surface);
+}
+
+@media (hover: hover) {
+  .menu:hover .capsule {
+    border-color: var(--color-control-edge);
+    background: var(--color-surface);
+  }
 }
 
 .glyph {
@@ -50,7 +63,7 @@
   flex: none;
 }
 
-@container site-header (width < 26rem) {
+@container site-header (width < 26.5rem) {
   .capsule {
     gap: 0.3rem;
     padding: 0 0.65rem 0 0.55rem;
@@ -60,7 +73,7 @@
 /* The narrowest screens keep the word and lose the drawing, so Log in fits the strip beside it. */
 @container site-header (width < 22.5rem) {
   .capsule {
-    padding: 0 0.6rem;
+    padding: 0 0.5rem;
   }
 
   .glyphBesideLogIn {

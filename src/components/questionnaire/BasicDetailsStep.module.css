@@ -127,6 +127,20 @@
   box-shadow: 0 1px 2px var(--color-paper-shadow);
 }
 
+/*
+ * Safari on iOS draws a date field at its own width, centred, and an empty one shorter than the
+ * others: it takes the slip's width and height and starts at the left like the rest.
+ */
+.input[type='date'] {
+  appearance: none;
+  text-align: start;
+}
+
+.input::-webkit-date-and-time-value {
+  min-height: 1.35em;
+  text-align: start;
+}
+
 .input::placeholder {
   color: var(--color-surface-muted);
   opacity: 1;

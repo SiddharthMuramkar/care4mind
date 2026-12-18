@@ -18,6 +18,13 @@
   --font-iast: var(--font-text);
 }
 
+/* On a phone at a raised text size its words go onto two lines rather than past the card. */
+@media (width < 48rem) {
+  .badge {
+    white-space: normal;
+  }
+}
+
 .badge::before {
   content: '';
   flex: none;

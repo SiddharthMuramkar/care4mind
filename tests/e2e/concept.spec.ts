@@ -214,6 +214,11 @@ test('the References control shows a plus that folds into a minus as the list op
 
 const wide = (page: Page) => (page.viewportSize()?.width ?? 0) >= 1024
 const contents = (page: Page) => page.getByRole('navigation', { name: 'Contents' })
+/** On a phone the contents start shut: open them as a reader does, by their title's line. */
+async function unfold(page: Page) {
+  const toggle = contents(page).locator('summary')
+  if (await toggle.isVisible()) await toggle.click()
+}
 const linked = (page: Page) => page.getByRole('region', { name: 'Linked knowledge' })
 /** The open preview card: Base UI marks it open and the side it sits on. */
 const previewCard = (page: Page) => page.locator('[data-open][data-side]').last()
@@ -257,6 +262,46 @@ test.describe('Concept page lead', () => {
         .locator('section#what-is-viksepa')
         .evaluate((section) => section.getBoundingClientRect().top + window.scrollY)
       expect(firstSectionTop).toBeLessThan(1700)
+    },
+  )
+
+  test(
+    'on a phone the contents fold shut under their title, and the title’s whole line opens them',
+    { tag: '@self-width' },
+    async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await gotoReady(page, '/concepts/vikshepa/')
+      const nav = contents(page)
+      const toggle = nav.locator('summary')
+      await expect(nav.getByRole('heading', { name: 'Contents' })).toBeVisible()
+      await expect(nav.getByRole('link')).toHaveCount(0)
+      await expect(toggle).toHaveAccessibleName(/^All \d+ sections$/)
+      await nav.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }))
+      const [box, title] = [
+        await toggle.boundingBox(),
+        await nav.getByRole('heading').boundingBox(),
+      ]
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44)
+      // The tap lands on the title's word, not only on the chevron.
+      await page.mouse.click((title?.x ?? 0) + 8, (title?.y ?? 0) + (title?.height ?? 0) / 2)
+      await expect(nav.getByRole('link', { name: 'What is vikṣepa?' })).toBeVisible()
+      // Open, the title's line still shuts them, and no line lies under it.
+      const opened = await toggle.boundingBox()
+      const first = await nav.getByRole('link').first().boundingBox()
+      expect((opened?.y ?? 0) + (opened?.height ?? 0)).toBeLessThanOrEqual(first?.y ?? 0)
+      await toggle.click()
+      await expect(nav.getByRole('link')).toHaveCount(0)
+    },
+  )
+
+  test(
+    'from 768 px the contents stand open, with nothing to open them',
+    { tag: '@self-width' },
+    async ({ page }) => {
+      await page.setViewportSize({ width: 768, height: 1024 })
+      await gotoReady(page, '/concepts/vikshepa/')
+      await expect(contents(page).locator('summary')).toBeHidden()
+      await expect(contents(page).getByRole('link', { name: 'What is vikṣepa?' })).toBeVisible()
     },
   )
 
@@ -464,6 +509,7 @@ test.describe('Concept page v2: heading and blocks', () => {
 test.describe('Concept page v2: contents', () => {
   test.beforeEach(async ({ page }) => {
     await gotoReady(page, '/concepts/vikshepa/')
+    await unfold(page)
   })
 
   test('lists the sections, Linked knowledge and the References in a named navigation', async ({
@@ -535,6 +581,8 @@ test(
   async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 })
     await gotoReady(page, '/concepts/vikshepa/')
+    await unfold(page)
+    await expect(contents(page).getByRole('link').first()).toBeVisible()
     expect(await contentsPastThePadding(contents(page))).toEqual([])
   },
 )

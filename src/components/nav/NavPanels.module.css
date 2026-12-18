@@ -213,16 +213,34 @@
   font-size: var(--text-small);
 }
 
-.entry:is(:hover, :focus-visible)::before {
+.entry:focus-visible::before {
   opacity: 1;
 }
 
-.entry:is(:hover, :focus-visible) .leader::after {
+@media (hover: hover) {
+  .entry:hover::before {
+    opacity: 1;
+  }
+}
+
+.entry:focus-visible .leader::after {
   clip-path: inset(0);
 }
 
-.entry:is(:hover, :focus-visible) .count {
+@media (hover: hover) {
+  .entry:hover .leader::after {
+    clip-path: inset(0);
+  }
+}
+
+.entry:focus-visible .count {
   color: var(--color-panel-ink);
+}
+
+@media (hover: hover) {
+  .entry:hover .count {
+    color: var(--color-panel-ink);
+  }
 }
 
 .entry[aria-current] .name {
@@ -304,8 +322,14 @@
   transition: transform var(--duration-quick) var(--ease-out);
 }
 
-.onward:is(:hover, :focus-visible)::after {
+.onward:focus-visible::after {
   transform: none;
+}
+
+@media (hover: hover) {
+  .onward:hover::after {
+    transform: none;
+  }
 }
 
 .arrowGlyph {
@@ -314,8 +338,14 @@
   transition: transform var(--duration-quick) var(--ease-out);
 }
 
-.onward:is(:hover, :focus-visible) .arrowGlyph {
+.onward:focus-visible .arrowGlyph {
   transform: translateX(3px);
+}
+
+@media (hover: hover) {
+  .onward:hover .arrowGlyph {
+    transform: translateX(3px);
+  }
 }
 
 .proposal {

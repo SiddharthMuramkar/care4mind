@@ -118,6 +118,22 @@
   box-shadow: none;
 }
 
+/* On a phone the band sits flush under the header: the two keep under a fifth of the screen. */
+@media (width < 48rem) {
+  .railBand {
+    top: var(--header-end);
+    box-shadow: none;
+  }
+}
+
+/* On a short screen, as a phone held sideways, the band stays where it stands: only the header sticks. */
+@media (height < 30rem) {
+  .railBand {
+    position: static;
+    box-shadow: none;
+  }
+}
+
 /*
  * While the band sticks, the list passes under it: focus inside the list lands below the band
  * as well as the header (WCAG 2.4.11). Added on top of html's scroll-padding-top (--sticky-top).
@@ -194,7 +210,7 @@ a.letter:focus-visible {
  * the island marks those ends (data-more), and until it does the row's far end alone fades
  * (without a script, neither does).
  */
-@media (width < 48rem) {
+@media (width < 48rem), (pointer: coarse) {
   .railBand {
     padding-block: 0.125rem;
     padding-inline: 0;

@@ -30,6 +30,14 @@
   }
 }
 
+/* On a short screen, as a phone held sideways, the picture gives way first to the title. */
+@media (height < 30rem) {
+  .head {
+    width: 4rem;
+    margin-block-end: 0.5rem;
+  }
+}
+
 /*
  * On a card, the Sticker stays calm and grounded as the card itself lifts, settling gently only
  * when the card is pressed. Only a direct child of an `article` answers a press: a page's Folio

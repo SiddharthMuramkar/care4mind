@@ -247,6 +247,11 @@ test('Back to top jumps to the top at once and fades nothing in or out, with red
   page,
 }) => {
   await gotoReady(page, '/concepts/vikshepa/')
+  // On a 360 px screen Back to top shows once the reader turns back up from two screens down.
+  await page.evaluate(() =>
+    window.scrollTo({ top: 3 * window.innerHeight + 120, behavior: 'instant' }),
+  )
+  await nextFrames(page)
   await page.evaluate(() => window.scrollTo({ top: 3 * window.innerHeight, behavior: 'instant' }))
   const button = page.getByRole('button', { name: 'Back to top', exact: true })
   await expect(button).toBeVisible()

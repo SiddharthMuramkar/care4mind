@@ -6,6 +6,7 @@ import { cx } from '@/lib/cx'
 
 import { SECTION_ROLES, Text, type SectionRole } from '../prose'
 import styles from './Contents.module.css'
+import { ContentsFold } from './ContentsFold'
 
 /** A line of the contents: a section of the page, and the terms set inside it. */
 export interface ContentsEntry {
@@ -30,15 +31,49 @@ const CURRENT = `[data-contents] a:target-current { color: var(--color-surface-i
  */
 export function Contents({
   entries,
-  tallLines = false,
+  fold = false,
 }: {
   entries: readonly ContentsEntry[]
-  /** Lines a finger can take on a phone. A Concept page goes without, to reach its text sooner. */
-  tallLines?: boolean
+  /** Folds the lines shut on a phone, as a Concept page does, to reach its text sooner. */
+  fold?: boolean
 }) {
+  const list = (
+    <ol className={styles.list}>
+      {entries.map((entry, index) => (
+        <li key={entry.id}>
+          <a
+            href={`#${entry.id}`}
+            className={styles.entry}
+            style={{ '--timeline': `--section-${entry.id}` } as CSSProperties}
+          >
+            <span className={styles.numeral} aria-hidden>
+              <span>{index + 1}</span> <Numeral value={index + 1} />
+            </span>
+            <span>
+              {entry.role ? (
+                <span className={styles.role}>{SECTION_ROLES[entry.role]}: </span>
+              ) : null}
+              <Text text={entry.heading} />
+            </span>
+          </a>
+          {entry.terms && entry.terms.length > 0 ? (
+            <ol className={styles.terms}>
+              {entry.terms.map((term) => (
+                <li key={term.id}>
+                  <a href={`#${term.id}`} className={styles.term} lang="sa-Latn">
+                    {term.name}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          ) : null}
+        </li>
+      ))}
+    </ol>
+  )
   return (
     <nav
-      className={cx(styles.contents, tallLines && styles.tallLines)}
+      className={cx(styles.contents, fold && styles.folds)}
       aria-labelledby="contents-title"
       data-contents
     >
@@ -48,38 +83,7 @@ export function Contents({
       <h2 id="contents-title" className={styles.title}>
         Contents
       </h2>
-      <ol className={styles.list}>
-        {entries.map((entry, index) => (
-          <li key={entry.id}>
-            <a
-              href={`#${entry.id}`}
-              className={styles.entry}
-              style={{ '--timeline': `--section-${entry.id}` } as CSSProperties}
-            >
-              <span className={styles.numeral} aria-hidden>
-                <span>{index + 1}</span> <Numeral value={index + 1} />
-              </span>
-              <span>
-                {entry.role ? (
-                  <span className={styles.role}>{SECTION_ROLES[entry.role]}: </span>
-                ) : null}
-                <Text text={entry.heading} />
-              </span>
-            </a>
-            {entry.terms && entry.terms.length > 0 ? (
-              <ol className={styles.terms}>
-                {entry.terms.map((term) => (
-                  <li key={term.id}>
-                    <a href={`#${term.id}`} className={styles.term} lang="sa-Latn">
-                      {term.name}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-          </li>
-        ))}
-      </ol>
+      {fold ? <ContentsFold count={entries.length}>{list}</ContentsFold> : list}
     </nav>
   )
 }

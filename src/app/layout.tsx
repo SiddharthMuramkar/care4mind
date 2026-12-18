@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
 import { BackToTop } from '@/components/BackToTop'
+import { FieldInView } from '@/components/FieldInView'
 import { HydrationMarker } from '@/components/HydrationMarker'
 import { InkSpread } from '@/components/InkSpread'
 import { LateFonts } from '@/components/LateFonts'
@@ -34,6 +35,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
+  // The page reaches under a notch and a home bar; the header, Drawer and text keep clear of them.
+  viewportFit: 'cover',
   themeColor: '#1b4d2a',
   // Light from the first byte, before the stylesheet arrives: morning daylight field canvas.
   colorScheme: 'light',
@@ -62,6 +65,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <InkSpread />
           <LotusPointer />
           <HydrationMarker />
+          <FieldInView />
           <LateFonts faces={[...playfairTextStyles, playfairDisplay, tiroDevanagariSanskrit]} />
         </AuthKitProvider>
       </body>

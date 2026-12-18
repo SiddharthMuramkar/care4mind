@@ -146,6 +146,14 @@
   font-size: var(--text-large);
 }
 
+@media (width < 48rem), (pointer: coarse) {
+  .browse a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 .prose {
   max-width: var(--measure-text);
 }

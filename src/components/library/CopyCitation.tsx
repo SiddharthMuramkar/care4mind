@@ -44,12 +44,13 @@ export function CopyCitation({
     <button
       type="button"
       className={styles.copy}
+      // Named in full here, so a phone may show the sheets alone.
+      aria-label={`Copy citation ${label}`}
       onClick={(event) => void copy(event.currentTarget)}
       data-ink
     >
       <span className={styles.copyIcon} aria-hidden />
-      Copy citation
-      <span className="sr-only"> {label}</span>
+      <span className={styles.copyLabel}>Copy citation</span>
     </button>
   )
 }

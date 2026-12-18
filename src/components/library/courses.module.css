@@ -62,6 +62,13 @@
   white-space: nowrap;
 }
 
+/* On a phone at a raised text size a long city name goes over two lines rather than off the card. */
+@media (width < 48rem) {
+  .city {
+    white-space: normal;
+  }
+}
+
 .city::before {
   content: ' · ';
   white-space: pre;
@@ -130,12 +137,16 @@
       border-color var(--duration-quick) var(--ease-out);
   }
 
-  .card:has(a:hover) {
-    transform: translateY(-2px);
+  @media (hover: hover) {
+    .card:has(a:hover) {
+      transform: translateY(-2px);
+    }
   }
 
-  .visit a:hover::after {
-    inset: -4px;
+  @media (hover: hover) {
+    .visit a:hover::after {
+      inset: -4px;
+    }
   }
 
   .card:has(a:active) {

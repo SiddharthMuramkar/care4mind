@@ -128,8 +128,13 @@
 }
 
 /* Pointed at or focused, the card's tally inks in. */
-.card:has(.link:is(:hover, :focus-visible)) {
+.card:has(.link:focus-visible) {
   --lit: 1;
+}
+@media (hover: hover) {
+  .card:has(.link:hover) {
+    --lit: 1;
+  }
 }
 
 @media (hover: hover) {

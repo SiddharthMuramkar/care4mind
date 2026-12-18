@@ -272,14 +272,22 @@ export function litRules(
 ): string {
   const lit = '{--lit:1}'
   const { point: p, near, ends, connection: c } = mapAttribute
-  return [
+  const rules = (pointAt: string, rowAt: string) => [
     ...points.map(
       ({ slug }) =>
-        `${anchor}:has([${p}="${slug}"]:is(:hover,:focus-visible)) :is([${near}~="${slug}"],[${ends}~="${slug}"])${lit}`,
+        `${anchor}:has([${p}="${slug}"]${pointAt}) :is([${near}~="${slug}"],[${ends}~="${slug}"])${lit}`,
     ),
     ...connections.map(
       ({ source, target }, index) =>
-        `${anchor}:has(li[${c}="c${index}"]:is(:hover,:focus-within)) :is(path[${c}="c${index}"],[${p}="${source}"],[${p}="${target}"])${lit}`,
+        `${anchor}:has(li[${c}="c${index}"]${rowAt}) :is(path[${c}="c${index}"],[${p}="${source}"],[${p}="${target}"])${lit}`,
     ),
+  ]
+  // A touch screen keeps :hover on whatever was last tapped, so pointing lights only where a
+  // pointer can hover; focus lights everywhere.
+  return [
+    ...rules(':focus-visible', ':focus-within'),
+    '@media (hover:hover){',
+    ...rules(':hover', ':hover'),
+    '}',
   ].join('\n')
 }

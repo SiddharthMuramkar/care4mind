@@ -62,12 +62,24 @@
   transition: transform var(--duration-quick) var(--ease-out);
 }
 
-.link:is(:hover, :focus-visible) {
+.link:focus-visible {
   color: var(--color-link);
 }
 
-.link:is(:hover, :focus-visible)::after {
+@media (hover: hover) {
+  .link:hover {
+    color: var(--color-link);
+  }
+}
+
+.link:focus-visible::after {
   transform: none;
+}
+
+@media (hover: hover) {
+  .link:hover::after {
+    transform: none;
+  }
 }
 
 /*
@@ -126,10 +138,15 @@
   }
 }
 
-.toggle:hover,
 .toggle:focus-visible,
 .toggle[aria-expanded='true'] {
   color: var(--color-link);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    color: var(--color-link);
+  }
 }
 
 .chevron {

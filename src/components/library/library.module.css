@@ -15,6 +15,17 @@
   white-space: nowrap;
 }
 
+/* On a phone at a raised text size the words wrap, and the arrow keeps to the last of them. */
+@media (width < 48rem) {
+  .awayNote {
+    white-space: normal;
+  }
+
+  .awayNote > span {
+    white-space: nowrap;
+  }
+}
+
 .noLink {
   font-style: italic;
   color: var(--color-surface-muted);
@@ -48,7 +59,7 @@
 }
 
 /* A finger needs more than a pointer does. */
-@media (width < 48rem) {
+@media (width < 48rem), (pointer: coarse) {
   .kind,
   .kindCurrent {
     min-height: 2.75rem;

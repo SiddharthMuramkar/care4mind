@@ -128,9 +128,15 @@
 }
 
 /* Outside the motion guard below, so a card still answers the pointer where nothing may move. */
-.card:has(.link:is(:hover, :focus-visible)) .link {
+.card:has(.link:focus-visible) .link {
   text-decoration-line: underline;
   text-underline-offset: 0.18em;
+}
+@media (hover: hover) {
+  .card:has(.link:hover) .link {
+    text-decoration-line: underline;
+    text-underline-offset: 0.18em;
+  }
 }
 
 @media (hover: hover) {

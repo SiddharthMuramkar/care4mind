@@ -166,7 +166,7 @@ export default async function ConceptPage({ params }: PageProps<'/concepts/[slug
         <AtAGlance terms={concept.glance} />
 
         <div className={styles.body}>
-          <Contents entries={contents} />
+          <Contents entries={contents} fold />
 
           <div className={styles.text}>
             <Sections sections={concept.sections} citations={citations} />

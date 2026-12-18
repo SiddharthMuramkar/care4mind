@@ -9,6 +9,17 @@
   }
 }
 
+/*
+ * On a short screen, as a phone held sideways, the Plate gives way to the title: it closes the
+ * title page instead of opening it, and inks in as it comes into view.
+ */
+@media (height < 30rem) {
+  .frontispiece {
+    order: 1;
+    margin-block: 0.25rem 0;
+  }
+}
+
 .order {
   margin-inline-start: 0.35em;
   font-family: var(--font-deva);

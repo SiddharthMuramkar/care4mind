@@ -109,10 +109,7 @@
   opacity: 0;
 }
 
-/*
- * Below 768px compact the contents box so the first prose section starts soon after the lead;
- * when tallLines is set, entries expand to a 44 px finger target and the marker drops with them.
- */
+/* Below 768px compact the contents box so the first prose section starts soon after the lead. */
 @media (width < 48rem) {
   .contents {
     gap: 0.5rem;
@@ -122,19 +119,108 @@
   .list {
     gap: 0;
   }
+}
 
+/* To a finger each line is a 44 px target, and the marker drops with it. */
+@media (width < 48rem), (pointer: coarse) {
   .entry {
-    min-height: 1.75rem;
-    padding-block: 0.15rem;
-  }
-
-  .tallLines .entry {
     min-height: 2.75rem;
     padding-block: 0.5rem;
   }
 
-  .tallLines .entry::before {
+  .entry::before {
     top: calc(0.95em + 0.15rem);
+  }
+}
+
+/*
+ * On a phone a Concept's contents fold shut under their title (ContentsFold.tsx), so its text
+ * starts soon after the lead. The whole title line opens them, a 44 px target, with a chevron at
+ * its end turned up while they are open.
+ */
+@media (width < 64rem) {
+  .folds {
+    position: relative;
+  }
+}
+
+/* Shut, the box keeps to its title. Wider, the lines show though the fold is not open. */
+@media (width < 48rem) {
+  .folds:has(> .fold:not([open])) {
+    row-gap: 0;
+  }
+}
+
+.toggle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: end;
+  align-items: start;
+  padding-inline-end: 0.9rem;
+  border-radius: var(--radius-md);
+  color: var(--color-surface-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.toggle::-webkit-details-marker {
+  display: none;
+}
+
+.toggle:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Open, it covers the title's line alone: the box's padding above, the title and its rule. */
+.fold[open] > .toggle {
+  inset-block-end: auto;
+  block-size: calc(0.75rem + 1.4 * var(--text-body) + 0.45rem + 3px);
+}
+
+.fold[open] > .toggle,
+.toggle:focus-visible {
+  color: var(--color-surface-ink);
+}
+
+@media (hover: hover) {
+  .toggle:hover {
+    color: var(--color-surface-ink);
+  }
+}
+
+.chevron {
+  width: 12px;
+  height: 12px;
+  /* Centred on the title's line, which starts below the box's padding. */
+  margin-block-start: calc(0.75rem + 0.7 * var(--text-body) - 6px);
+}
+
+.fold[open] .chevron {
+  transform: rotate(180deg);
+}
+
+/*
+ * From 48rem the lines stand open, and the chevron is left off: immediately via ::details-content
+ * where supported, and once open in older browsers (while leaving the chevron available if both
+ * JavaScript and ::details-content are absent).
+ */
+@media (width >= 48rem) {
+  .fold[open] > .toggle {
+    display: none;
+  }
+}
+
+@supports selector(::details-content) {
+  @media (width >= 48rem) {
+    .fold::details-content {
+      content-visibility: visible;
+    }
+
+    .toggle {
+      display: none;
+    }
   }
 }
 
@@ -153,6 +239,10 @@
     transition:
       transform var(--duration-quick) var(--ease-out),
       opacity var(--duration-quick) var(--ease-out);
+  }
+
+  .chevron {
+    transition: transform var(--duration-panel) var(--ease-out);
   }
 }
 

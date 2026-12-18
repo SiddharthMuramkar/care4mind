@@ -317,8 +317,16 @@
   --measure-text: 62ch;
   --measure-page: 52rem;
 
-  /* How far text keeps off the screen's sides on a phone, where the paper runs edge to edge. */
-  --inset-phone: 1.25rem;
+  /*
+   * How far text keeps off the screen's sides on a phone, where the paper runs edge to edge. It
+   * stays 20 px as the reader raises their text size, which needs the width for the words, and
+   * widens to clear a notch held to either side.
+   */
+  --inset-phone: max(
+    min(1.25rem, 20px),
+    env(safe-area-inset-left, 0px),
+    env(safe-area-inset-right, 0px)
+  );
 
   /* Geometry & ambient elevation tokens shared across cards, controls, panels and folios. */
   --radius-sm: 4px;
@@ -398,9 +406,12 @@
   /*
    * The header sticks to the top of the screen. Sticky parts (tables of contents, letter and
    * locator rails) stick at --sticky-top, clear of it; in-page links and focus land below it.
+   * Where a phone's notch reaches into the top of the screen, the header reaches up past it, and
+   * --header-end is where it ends.
    */
-  --header-height: 4rem;
-  --sticky-top: calc(var(--header-height) + 1rem);
+  --header-height: min(4rem, 64px);
+  --header-end: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+  --sticky-top: calc(var(--header-end) + 1rem);
 
   /* Stacking, lowest first. The reading thread (10) runs along the header's top edge. */
   --layer-raised: 1;
@@ -442,7 +453,14 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     /* In-page links and focus land clear of the sticky header. */
-    scroll-padding-top: calc(var(--header-height) + 1rem);
+    scroll-padding-top: calc(var(--header-end) + 1rem);
+  }
+
+  /* A short screen, as a phone held sideways: the header slims, so the page keeps the room. */
+  @media (height < 30rem) {
+    :root {
+      --header-height: min(3.25rem, 52px);
+    }
   }
 
   /* In-page links glide to their section. The layout's data-scroll-behavior makes page changes jump. */
@@ -464,6 +482,16 @@
     font-optical-sizing: auto;
     font-kerning: normal;
     -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+   * On a phone a word too long for its line, as at a raised text size, breaks rather than push
+   * the page sideways, and the box it sits in narrows to the screen rather than hold it whole.
+   */
+  @media (width < 48rem) {
+    body {
+      overflow-wrap: anywhere;
+    }
   }
 
   /* Short pages anchor the footer to the bottom of the viewport while keeping grid content top-packed. */
@@ -516,8 +544,14 @@
     width: fit-content;
   }
 
-  a:not([class]):is(:hover, :focus-visible) {
+  a:not([class]):focus-visible {
     background-size: 100% 0.12em;
+  }
+
+  @media (hover: hover) {
+    a:not([class]):hover {
+      background-size: 100% 0.12em;
+    }
   }
 
   /* Pressed, the accent thickens. */
@@ -755,8 +789,8 @@
 @layer components {
   .skip-link {
     position: absolute;
-    inset-inline-start: 1rem;
-    inset-block-start: 1rem;
+    inset-inline-start: calc(1rem + env(safe-area-inset-left, 0px));
+    inset-block-start: calc(1rem + env(safe-area-inset-top, 0px));
     z-index: var(--layer-skip-link);
     padding: 0.75rem 1rem;
     border-radius: var(--radius-sm);
