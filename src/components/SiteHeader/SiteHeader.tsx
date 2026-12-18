@@ -42,7 +42,7 @@ export async function SiteHeader() {
           </CurrentLink>
         ) : null}
         <nav aria-label="Main" className={styles.nav}>
-          <SectionNav nav={nav} mapNote={mapNote} />
+          <SectionNav nav={nav} mapNote={mapNote} className={styles.sections} />
           <div className={styles.utilities}>
             <SearchTrigger placement="header" className={styles.search}>
               <SearchGlyph className={styles.searchGlyph} />
@@ -53,6 +53,7 @@ export async function SiteHeader() {
         </nav>
         <MenuButton
           nav={nav}
+          className={styles.menu}
           search={
             <SearchTrigger placement="drawer" className={styles.drawerSearch}>
               <SearchGlyph className={styles.searchGlyph} />

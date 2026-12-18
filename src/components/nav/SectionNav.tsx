@@ -2,6 +2,8 @@
 
 import { type ComponentType, type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 
+import { cx } from '@/lib/cx'
+
 import { ChevronGlyph } from '../glyphs'
 import { CurrentLink } from './CurrentLink'
 import { useHydrated, whenIdle } from '../browser'
@@ -34,13 +36,22 @@ interface Upgrade {
  * of these. The links themselves stay as they are. A toggle pressed before then opens its panel
  * as it arrives. Below 64rem, where the toggles are hidden, the panels' code doesn't load.
  */
-export function SectionNav({ nav, mapNote }: { nav: SiteNav; mapNote?: ReactNode }) {
+export function SectionNav({
+  nav,
+  mapNote,
+  className,
+}: {
+  nav: SiteNav
+  mapNote?: ReactNode
+  /** The header's own class, which leaves the sections to the Menu wherever they don't fit. */
+  className?: string
+}) {
   const hydrated = useHydrated()
   const list = useRef<HTMLUListElement>(null)
   const [enhanced, setEnhanced] = useState<Enhanced>()
 
   const upgrade = useCallback(({ open, hover }: Upgrade = {}) => {
-    if (!matchMedia(WIDE).matches) return
+    if (!matchMedia(WIDE).matches || !list.current?.getClientRects().length) return
     void loadPanels().then((Panels) => {
       const slots: Slots = {}
       for (const slot of list.current?.querySelectorAll<HTMLElement>('[data-panel]') ?? []) {
@@ -69,7 +80,7 @@ export function SectionNav({ nav, mapNote }: { nav: SiteNav; mapNote?: ReactNode
     <>
       <ul
         ref={list}
-        className={styles.sections}
+        className={cx(styles.sections, className)}
         onPointerEnter={(event) => {
           if (event.pointerType === 'mouse') upgrade()
         }}

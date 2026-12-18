@@ -399,7 +399,7 @@
    * The header sticks to the top of the screen. Sticky parts (tables of contents, letter and
    * locator rails) stick at --sticky-top, clear of it; in-page links and focus land below it.
    */
-  --header-height: 4rem;
+  --header-height: min(4rem, 64px);
   --sticky-top: calc(var(--header-height) + 1rem);
 
   /* Stacking, lowest first. The reading thread (10) runs along the header's top edge. */

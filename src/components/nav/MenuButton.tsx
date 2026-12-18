@@ -16,16 +16,20 @@ import { cx } from '@/lib/cx'
 
 import { MenuGlyph } from '../glyphs'
 import { whenIdle } from '../browser'
-import { TABLET } from './current'
 import styles from './MenuButton.module.css'
 import type { MenuDrawerProps } from './MenuDrawer'
 import type { SiteNav } from './types'
+
+/** Whether the Menu is laid out at all: it is display:none wherever the sections stand in the header. */
+const shows = (menu: HTMLElement) => menu.getClientRects().length > 0
 
 let drawer: Promise<ComponentType<MenuDrawerProps>> | undefined
 const loadDrawer = () => (drawer ??= import('./MenuDrawer').then((module) => module.MenuDrawer))
 
 interface Props {
   nav: SiteNav
+  /** The header's own class, which shows the Menu wherever the sections don't fit beside it. */
+  className?: string
   /** The Search slot the Drawer holds, rendered on the server. */
   search?: ReactNode
   /** The Log in slot the Drawer holds, rendered on the server. */
@@ -44,7 +48,7 @@ interface Props {
  * with the page. A new page closes the Drawer, however it came: a link in it, Back, or anything
  * else.
  */
-export function MenuButton({ nav, search, login, mapNote, help }: Props) {
+export function MenuButton({ nav, className, search, login, mapNote, help }: Props) {
   const button = useRef<HTMLAnchorElement>(null)
   const [open, setOpen] = useState(false)
   const [Drawer, setDrawer] = useState<ComponentType<MenuDrawerProps>>()
@@ -64,18 +68,21 @@ export function MenuButton({ nav, search, login, mapNote, help }: Props) {
     [],
   )
 
-  // Whenever the Menu can show: at load, or once a turned phone or a narrowed window brings it.
+  // Whenever the Menu shows: at load, or once a turned phone, a narrowed window or larger text
+  // brings it.
   useEffect(() => {
-    const tablet = matchMedia(TABLET)
+    const menu = button.current
+    if (!menu) return
     let cancel: (() => void) | undefined
     const preload = () => {
-      if (tablet.matches || cancel) return
+      if (!shows(menu) || cancel) return
       cancel = whenIdle(() => void load())
     }
     preload()
-    tablet.addEventListener('change', preload)
+    const watch = new ResizeObserver(preload)
+    watch.observe(menu)
     return () => {
-      tablet.removeEventListener('change', preload)
+      watch.disconnect()
       cancel?.()
     }
   }, [load])
@@ -87,15 +94,16 @@ export function MenuButton({ nav, search, login, mapNote, help }: Props) {
     setOpen(true)
   }
 
-  // From 48rem the Menu link is display:none and can't take focus back.
+  // Where the sections stand in the header the Menu link is display:none and can't take focus
+  // back, so the Drawer closes.
   useEffect(() => {
-    if (!open) return
-    const tablet = matchMedia(TABLET)
-    const close = () => {
-      if (tablet.matches) setOpen(false)
-    }
-    tablet.addEventListener('change', close)
-    return () => tablet.removeEventListener('change', close)
+    const menu = button.current
+    if (!open || !menu) return
+    const watch = new ResizeObserver(() => {
+      if (!shows(menu)) setOpen(false)
+    })
+    watch.observe(menu)
+    return () => watch.disconnect()
   }, [open])
 
   return (
@@ -103,7 +111,7 @@ export function MenuButton({ nav, search, login, mapNote, help }: Props) {
       <a
         ref={button}
         href="#site-nav"
-        className={styles.menu}
+        className={cx(styles.menu, className)}
         // Once the Drawer's code is in, the link is a button that opens a dialog.
         role={Drawer ? 'button' : undefined}
         aria-haspopup={Drawer ? 'dialog' : undefined}
