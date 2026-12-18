@@ -140,3 +140,10 @@
     padding: 0.4rem 0.65rem;
   }
 }
+
+/* A finger's slip: one with a short name and no gloss still stands 44 px tall. */
+@media (width < 48rem), (pointer: coarse) {
+  .term {
+    min-height: 44px;
+  }
+}
