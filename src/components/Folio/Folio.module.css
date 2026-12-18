@@ -12,6 +12,13 @@
   padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 6vw, 4.5rem);
 }
 
+/* On a short screen, as a phone held sideways, the paper's head comes up so its title is on the first screen. */
+@media (height < 30rem) {
+  :where(.folio) {
+    padding-block-start: 1rem;
+  }
+}
+
 :where(.frame) {
   padding: clamp(2.25rem, 5vw, 4rem) max(var(--inset-phone), clamp(1.75rem, 5vw, 4rem));
 }

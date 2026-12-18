@@ -17,6 +17,14 @@
   }
 }
 
+/* On a short screen, as a phone held sideways, the trail and the paper start close under the header. */
+@media (height < 30rem) {
+  .page {
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+  }
+}
+
 /* Each width variant stands after the reading measure in this one file, so it wins by its
    place here and never by which stylesheet a page happened to import last. */
 

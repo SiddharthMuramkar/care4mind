@@ -114,15 +114,42 @@
   }
 }
 
+/*
+ * On a phone the strip sits flush under the header and keeps to its words and track: the track
+ * says what the tally does, and the two bars keep under a fifth of the screen.
+ */
 @media (width < 48rem) {
+  :global(html):has(.progress) {
+    scroll-padding-top: calc(var(--header-end) + 4rem);
+  }
+
   .progress {
+    top: var(--header-end);
     grid-template-columns: minmax(0, 1fr);
     gap: 0.35rem;
+    box-shadow: none;
   }
 
   .progressText {
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+
+  .tally {
+    display: none;
+  }
+}
+
+/* On a short screen, as a phone held sideways, the strip stays at the head of the step: only the header sticks. */
+@media (height < 30rem) {
+  :global(html):has(.progress) {
+    scroll-padding-top: var(--sticky-top);
+  }
+
+  .progress {
+    position: relative;
+    top: auto;
+    box-shadow: none;
   }
 }
 

@@ -18,7 +18,8 @@
 .medallion {
   position: relative;
   isolation: isolate;
-  width: min(72vw, 300px);
+  /* A page may set --medallion-size to fit a short screen; unset, the widths below hold. */
+  width: var(--medallion-size, min(72vw, 300px));
   aspect-ratio: 1;
 }
 
@@ -156,12 +157,12 @@
 
 @media (width >= 48rem) {
   .medallion {
-    width: 360px;
+    width: var(--medallion-size, 360px);
   }
 }
 
 @media (width >= 64rem) {
   .medallion {
-    width: 480px;
+    width: var(--medallion-size, 480px);
   }
 }
