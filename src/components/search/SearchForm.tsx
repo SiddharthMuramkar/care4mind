@@ -31,6 +31,12 @@ export function SearchForm({
         type="search"
         defaultValue={query}
         placeholder="Try: focus, anger, Gītā…"
+        // Sanskrit terms as typed: a phone's keyboard neither corrects nor capitalises them.
+        autoComplete="off"
+        autoCorrect="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        enterKeyHint="search"
         className={styles.input}
       />
       <button type="submit" className={cx(cta[variant], styles.button)} data-ink>

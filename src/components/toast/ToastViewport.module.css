@@ -7,15 +7,18 @@
   position: fixed;
   z-index: var(--layer-toast);
   inset-inline: 0;
-  bottom: 1rem;
-  width: min(24rem, calc(100vw - 2rem));
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  width: min(
+    24rem,
+    calc(100vw - 2rem - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))
+  );
   margin-inline: auto;
 }
 
 @media (width >= 48rem) {
   .viewport {
-    inset-inline: auto 2rem;
-    bottom: 2rem;
+    inset-inline: auto calc(2rem + env(safe-area-inset-right, 0px));
+    bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
   }
 }
 

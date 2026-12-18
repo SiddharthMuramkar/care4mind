@@ -463,8 +463,19 @@ export function AzIndex({
               className={styles.searchBox}
               value={typed}
               onChange={(event) => setTyped(event.currentTarget.value)}
+              // The list filters as they type, so a phone keyboard's Search key puts the keyboard
+              // away, uncovering the list.
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' && matchMedia('(pointer: coarse)').matches) {
+                  event.currentTarget.blur()
+                }
+              }}
+              // Sanskrit terms as typed: a phone's keyboard neither corrects nor capitalises them.
               autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
               spellCheck={false}
+              enterKeyHint="search"
             />
           </label>
         ) : null}

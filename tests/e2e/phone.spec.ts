@@ -431,8 +431,8 @@ async function smallTouchTargets(page: Page): Promise<string[]> {
     const isInlineSentenceLink = (el: Element): boolean => {
       if (el.localName !== 'a') return false
       if (getComputedStyle(el).display !== 'inline') return false
-      // A table's caption is a sentence too: a citation in it is a link in running text.
-      const container = el.closest('p, li, td, blockquote, caption')
+      // A table's caption or a heading is a sentence too: a citation in it is a link in running text.
+      const container = el.closest('p, li, td, blockquote, caption, h1, h2, h3, h4, h5, h6')
       if (!container) return false
       const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT)
       let nonLinkText = ''
@@ -507,11 +507,15 @@ async function safeAreaTrouble(
           .slice(0, 30)
         return `<${el.localName}${kind}>${label ? ` “${label}”` : ''}`
       }
+      // Visually hidden text, as Base UI's progress bar carries for screen readers, shows nothing.
+      const clippedAway = (el: Element) => getComputedStyle(el).clipPath === 'inset(50%)'
       const seen = (el: Element) =>
         el.checkVisibility({
           opacityProperty: el.localName !== 'input',
           visibilityProperty: true,
-        }) && !el.closest('.sr-only, details:not([open]) > :not(summary)')
+        }) &&
+        !el.closest('.sr-only, details:not([open]) > :not(summary)') &&
+        !clippedAway(el)
 
       const clipBox = (el: Element, raw: DOMRect) => {
         let { left, right, top, bottom } = raw

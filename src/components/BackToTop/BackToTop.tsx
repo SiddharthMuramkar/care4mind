@@ -18,6 +18,9 @@ const DESK = '(min-width: 64rem) and (hover: hover)'
 /** A questionnaire's take page, where the statements and their answers fill a phone's screen. */
 const TAKE = /^\/questionnaires\/[^/]+\/take(?:\/|$)/
 
+/** DESK as a query list, made once the page first reads it. */
+let desk: MediaQueryList | undefined
+
 let shown = false
 /** Where the page was scrolled to last, and where the reader last turned back up. */
 let last = 0
@@ -26,7 +29,8 @@ let turn = 0
 function update() {
   const y = window.scrollY
   const far = y >= SCREENS * window.innerHeight
-  if (matchMedia(DESK).matches) {
+  desk ??= matchMedia(DESK)
+  if (desk.matches) {
     shown = far
   } else if (y > last) {
     // Reading on down: the button is out of the way of what the reader is about to tap.
