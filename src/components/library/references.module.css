@@ -201,27 +201,58 @@
   }
 }
 
-/* On a phone, drop the hanging footer indent and give the copy action a full touch target. */
+/*
+ * On a phone the bibliography is set closer, as a printed one is: a step smaller than the text, a
+ * shallower hang, and what it is, what cites it and the copy action running on as one line where
+ * they fit, the action shown by its two sheets alone. 188 entries stay a short scroll.
+ */
 @media (width < 48rem) {
+  .letter {
+    gap: 0.25rem;
+  }
+
+  .letter + .letter {
+    margin-top: 1rem;
+  }
+
+  .entry {
+    gap: 0.3rem;
+    padding: 0.5rem 0 0.6rem;
+  }
+
   .citation {
-    padding-inline-start: 1rem;
-    text-indent: -1rem;
+    padding-inline-start: 0.75rem;
+    text-indent: -0.75rem;
+    font-size: var(--text-base);
+    line-height: 1.45;
   }
 
   .foot {
     padding-inline-start: 0;
-    gap: 0.5rem 0.75rem;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .cited {
+    display: contents;
   }
 
   /* At a raised text size its name and gloss take a line each, rather than run off the paper. */
   .chip {
     flex-wrap: wrap;
+    gap: 0.35rem;
     max-width: 100%;
-    padding-inline: min(0.7rem, 11.2px);
+    padding-inline: min(0.55rem, 8.8px);
   }
 
   .copy {
+    justify-content: center;
+    min-width: 2.75rem;
     margin-inline-start: 0;
+    padding: 0;
+  }
+
+  .copyLabel {
+    display: none;
   }
 }
 
@@ -324,6 +355,13 @@
 @keyframes rule-down {
   from {
     transform: scaleY(0);
+  }
+}
+
+/* With the letter band left in place on a short screen, the capital stays beside its entries. */
+@media (height < 30rem) {
+  .letterTitle {
+    position: static;
   }
 }
 
