@@ -76,10 +76,17 @@
   /* A block, so its ellipsis can show; its one line is the 44 px target. */
   .breadcrumbs li:nth-last-child(2) a {
     display: block;
-    min-width: 0;
+    min-width: 44px;
     line-height: 44px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+
+/* Landscape phones wider than 48rem keep the full trail; short crumbs like "Library" still need a 44 px tap width. */
+@media (pointer: coarse) {
+  .breadcrumbs a {
+    min-width: 44px;
   }
 }
