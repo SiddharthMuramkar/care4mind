@@ -33,6 +33,13 @@
   opacity: 1;
 }
 
+/* A take page's statements and answers fill a phone's or tablet's screen: it stays off them. */
+@media (width < 64rem), (hover: none) {
+  .button[data-take] {
+    display: none;
+  }
+}
+
 /* Further in from the corner of a larger screen, where the toasts stand too. */
 @media (width >= 48rem) {
   .button {
