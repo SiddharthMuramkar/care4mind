@@ -9,11 +9,14 @@
   }
 }
 
-/* On a short screen, as a phone held sideways, the Plate gives way first to the title. */
+/*
+ * On a short screen, as a phone held sideways, the Plate gives way to the title: it closes the
+ * title page instead of opening it, and inks in as it comes into view.
+ */
 @media (height < 30rem) {
   .frontispiece {
-    max-width: 5.5rem;
-    margin-block-end: 0;
+    order: 1;
+    margin-block: 0.25rem 0;
   }
 }
 
