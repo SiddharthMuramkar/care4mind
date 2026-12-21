@@ -12,6 +12,7 @@ import {
 } from '@/lib/questionnaires/karmayoga-scale'
 import {
   StorageUnavailableError,
+  SubmissionConflictError,
   saveSubmission,
 } from '@/lib/questionnaires/karmayoga-scale/submissions-store'
 
@@ -141,6 +142,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       return NextResponse.json(
         { error: 'Survey storage is not configured.' },
         { status: 503, headers: NO_STORE },
+      )
+    }
+    if (error instanceof SubmissionConflictError) {
+      return NextResponse.json(
+        { error: 'Submission conflict.' },
+        { status: 409, headers: NO_STORE },
       )
     }
     console.error('[karmayoga-scale submissions POST]', error)

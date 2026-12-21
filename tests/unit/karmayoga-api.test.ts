@@ -207,7 +207,7 @@ describe('POST /api/questionnaires/karmayoga-scale/submissions/', () => {
     expect(incompleteAnswers.headers.get('cache-control')).toBe('no-store')
   })
 
-  it('persists valid submissions, normalizes details, and deduplicates by attemptId', async () => {
+  it('persists valid submissions, updates same-owner resubmissions, and rejects cross-owner conflicts', async () => {
     const attemptId = crypto.randomUUID()
     const answers = await buildValidAnswers()
     const payload = {
@@ -228,10 +228,30 @@ describe('POST /api/questionnaires/karmayoga-scale/submissions/', () => {
     expect(firstBody.id).toBeTruthy()
     expect(firstBody.submittedAt).toBeTruthy()
 
-    const duplicate = await submissionsPost(jsonRequest(SUBMISSIONS_URL, 'POST', payload))
-    expect(duplicate.status).toBe(201)
-    const duplicateBody = (await duplicate.json()) as { id: string; submittedAt: string }
-    expect(duplicateBody).toEqual(firstBody)
+    const revisedPayload = {
+      attemptId,
+      answers,
+      details: {
+        ...payload.details,
+        organization: '  Care4Mind Revised  ',
+      },
+    }
+    const updated = await submissionsPost(jsonRequest(SUBMISSIONS_URL, 'POST', revisedPayload))
+    expect(updated.status).toBe(201)
+    const updatedBody = (await updated.json()) as { id: string; submittedAt: string }
+    expect(updatedBody).toEqual(firstBody)
+
+    mockWithAuth.mockResolvedValueOnce({
+      user: {
+        id: 'user_test_2',
+        email: 'other@example.com',
+        firstName: 'Other',
+        lastName: 'User',
+      },
+    })
+    const conflict = await submissionsPost(jsonRequest(SUBMISSIONS_URL, 'POST', revisedPayload))
+    expect(conflict.status).toBe(409)
+    expect(conflict.headers.get('cache-control')).toBe('no-store')
 
     expect((await unlockAdmin()).status).toBe(200)
     const listResponse = await adminSubmissionsGet()
@@ -255,7 +275,7 @@ describe('POST /api/questionnaires/karmayoga-scale/submissions/', () => {
     expect(detailBody.submission.respondentName).toHaveLength(BASIC_DETAILS_MAX_LENGTH.name)
     expect(detailBody.submission.respondentEmail).toBe('asha@example.com')
     expect(detailBody.submission.respondentAge).toBe('')
-    expect(detailBody.submission.respondentOrganization).toBe('Care4Mind')
+    expect(detailBody.submission.respondentOrganization).toBe('Care4Mind Revised')
   })
 
   it('returns 503 when survey storage is not configured', async () => {

@@ -20,6 +20,7 @@ import {
   DIMENSION_IDS,
   SUB_FACTOR_IDS,
   StorageUnavailableError,
+  SubmissionConflictError,
   computeDashboardStats,
   deleteSubmissionById,
   deleteSubmissionsByAccountUserId,
@@ -205,7 +206,7 @@ describe('file storage backend', () => {
     return filePath
   }
 
-  it('returns empty lists on ENOENT and saves idempotently with bounded details', async () => {
+  it('returns empty lists on ENOENT, updates same-owner resubmissions, and rejects cross-owner conflicts', async () => {
     enableTempFile()
     expect(await listSubmissions()).toEqual([])
     expect(await listAllSubmissionRecords()).toEqual([])
@@ -224,25 +225,49 @@ describe('file storage backend', () => {
     )
     expect(first.created).toBe(true)
 
-    const duplicate = await saveSubmission(makeInput('11111111-1111-4111-8111-111111111111'))
-    expect(duplicate).toEqual({
+    const updated = await saveSubmission(
+      makeInput('11111111-1111-4111-8111-111111111111', {
+        accountUserId: 'user_1',
+        accountEmail: 'asha@example.org',
+        accountName: 'Asha',
+        details: {
+          name: 'Asha Updated',
+          email: 'asha@example.org',
+          organization: 'Revised Institute',
+        },
+        result: makeResult(4.25),
+        answers: { '13': 'Always', '14': 'Often' },
+      }),
+    )
+    expect(updated).toEqual({
       id: first.id,
       submittedAt: first.submittedAt,
       created: false,
     })
 
+    await expect(
+      saveSubmission(
+        makeInput('11111111-1111-4111-8111-111111111111', {
+          accountUserId: 'other_user',
+          details: { name: 'Intruder' },
+        }),
+      ),
+    ).rejects.toBeInstanceOf(SubmissionConflictError)
+
     const summaries = await listSubmissions()
     expect(summaries).toHaveLength(1)
     const summary = summaries[0]
     expect(summary?.accountUserId).toBe('user_1')
-    expect(summary?.accountEmail).toBeNull()
-    expect(summary?.respondentName).toHaveLength(BASIC_DETAILS_MAX_LENGTH.name)
+    expect(summary?.accountEmail).toBe('asha@example.org')
+    expect(summary?.respondentName).toBe('Asha Updated')
+    expect(summary?.respondentOrganization).toBe('Revised Institute')
+    expect(summary?.overallScore).toBe(4.25)
     expect(summary && 'answers' in summary).toBe(false)
     expect(summary && 'subFactorScores' in summary).toBe(false)
 
     const full = await getSubmissionById(first.id)
-    expect(full?.answers).toEqual({ '13': 'Sometimes', '14': 'Often' })
-    expect(full?.subFactorScores.MN1).toEqual({ score: 3.5, band: 'moderate' })
+    expect(full?.answers).toEqual({ '13': 'Always', '14': 'Often' })
+    expect(full?.subFactorScores.MN1).toEqual({ score: 4.25, band: 'high' })
     expect(await getSubmissionById('missing')).toBeNull()
   })
 
@@ -279,9 +304,9 @@ describe('Neon storage backend', () => {
     vi.stubEnv('DATABASE_URL', 'postgres://user:pass@host/db')
   })
 
-  it('handles insert creation and idempotent conflict lookup', async () => {
+  it('handles insert creation, same-owner upsert, and cross-owner conflict', async () => {
     const createdAt = new Date('2026-02-01T12:00:00.000Z')
-    neonMocks.sql.mockResolvedValueOnce([{ id: 'row-1', submitted_at: createdAt }])
+    neonMocks.sql.mockResolvedValueOnce([{ id: 'row-1', submitted_at: createdAt, created: true }])
 
     const created = await saveSubmission(makeInput('client-1'))
     expect(created).toEqual({
@@ -293,9 +318,9 @@ describe('Neon storage backend', () => {
     const insertValues = neonMocks.sql.mock.calls[0]?.slice(1) ?? []
     expect(insertValues).toContain(JSON.stringify({ '13': 'Sometimes', '14': 'Often' }))
 
-    neonMocks.sql
-      .mockResolvedValueOnce([])
-      .mockResolvedValueOnce([{ id: 'row-1', submitted_at: '2026-02-01T12:00:00.000Z' }])
+    neonMocks.sql.mockResolvedValueOnce([
+      { id: 'row-1', submitted_at: '2026-02-01T12:00:00.000Z', created: false },
+    ])
 
     const existing = await saveSubmission(makeInput('client-1'))
     expect(existing).toEqual({
@@ -303,6 +328,11 @@ describe('Neon storage backend', () => {
       submittedAt: '2026-02-01T12:00:00.000Z',
       created: false,
     })
+
+    neonMocks.sql.mockResolvedValueOnce([])
+    await expect(
+      saveSubmission(makeInput('client-1', { accountUserId: 'other-user' })),
+    ).rejects.toBeInstanceOf(SubmissionConflictError)
   })
 
   it('coerces NUMERIC, TIMESTAMPTZ, and JSONB values on reads and returns delete counts', async () => {

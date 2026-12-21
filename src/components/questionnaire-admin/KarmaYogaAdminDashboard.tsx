@@ -445,16 +445,30 @@ export function KarmaYogaAdminDashboard({ open, onOpenChange }: KarmaYogaAdminDa
   async function handleLock() {
     if (locking) return
     setLocking(true)
+    setNotice(null)
     try {
-      await fetch(SESSION_URL, {
+      const response = await fetch(SESSION_URL, {
         method: 'DELETE',
         credentials: 'same-origin',
+        cache: 'no-store',
       })
+      if (!response.ok) {
+        const message = await readErrorMessage(
+          response,
+          'Could not lock the dashboard. Your session may still be active — please try Lock again.',
+        )
+        setNotice({ kind: 'error', message })
+        return
+      }
+      resetToLocked(null)
     } catch {
-      // Clear client state even if the network request fails.
+      setNotice({
+        kind: 'error',
+        message:
+          'Network error while locking the dashboard. Your session may still be active — please try Lock again.',
+      })
     } finally {
       setLocking(false)
-      resetToLocked(null)
     }
   }
 

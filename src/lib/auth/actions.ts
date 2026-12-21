@@ -74,6 +74,18 @@ export async function deleteAccountAction(): Promise<DeleteAccountResult> {
     return { status: 'reauth', signInUrl }
   }
 
+  if (isStorageConfigured() || process.env.VERCEL_ENV === 'production') {
+    try {
+      await deleteSubmissionsByAccountUserId(user.id)
+    } catch (error) {
+      console.error('[deleteAccountAction:submissions]', error)
+      return {
+        status: 'error',
+        message: 'We couldn’t delete your account right now. Please try again in a minute.',
+      }
+    }
+  }
+
   try {
     await getWorkOS().userManagement.deleteUser(user.id)
   } catch (error) {
@@ -81,14 +93,6 @@ export async function deleteAccountAction(): Promise<DeleteAccountResult> {
     return {
       status: 'error',
       message: 'We couldn’t delete your account. Please try again in a minute.',
-    }
-  }
-
-  if (isStorageConfigured()) {
-    try {
-      await deleteSubmissionsByAccountUserId(user.id)
-    } catch (error) {
-      console.error('[deleteAccountAction:submissions]', error)
     }
   }
 

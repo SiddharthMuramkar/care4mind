@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 
-import type { Page } from '@playwright/test'
+import type { Page, Route } from '@playwright/test'
 
 import { expectNoAxeViolations } from './axe'
 import { expect, gotoReady, scrollsSideways, test } from './fixtures'
@@ -132,8 +132,32 @@ test.describe('KarmaYoga Scale hidden admin dashboard', () => {
         const nonce = `${Date.now()}-${Math.floor(Math.random() * 10000)}`
         const name = `Admin E2E Respondent ${nonce}`
         const organization = `Kashi Admin Test Org ${nonce}`
+        const revisedOrganization = `${organization} Revised`
 
         await completeSurvey(page, { name, organization })
+
+        // Return to Review, revise basic details, re-finish, and ensure the updated row persists in place.
+        await page.goBack()
+        await expect(reviewHeading(page)).toBeVisible()
+        await page.getByRole('link', { name: 'Change your basic details' }).click()
+        await expect(detailsHeading(page)).toBeVisible()
+        await page.getByLabel('Current Organization', { exact: true }).fill(revisedOrganization)
+        await page.goBack()
+        await expect(reviewHeading(page)).toBeVisible()
+        await expect(page.getByText(revisedOrganization)).toBeVisible()
+        const [revisedResponse] = await Promise.all([
+          page.waitForResponse(
+            (response) =>
+              response.request().method() === 'POST' &&
+              new URL(response.url()).pathname ===
+                '/api/questionnaires/karmayoga-scale/submissions/',
+          ),
+          page.getByRole('button', { name: 'Finish' }).click(),
+        ])
+        expect(revisedResponse.status()).toBe(201)
+        await expect(resultsHeading(page)).toBeVisible()
+        await expect(page.getByText('Response saved for Care4Mind’s review.')).toBeVisible()
+
         await gotoReady(page, INTRO)
         await openAdminByTitle(page)
 
@@ -155,11 +179,12 @@ test.describe('KarmaYoga Scale hidden admin dashboard', () => {
         await openAdminByTitle(page)
         await expect(dialog.getByRole('button', { name: 'Export CSV' })).toBeVisible()
 
-        // Search and verify row metadata
+        // Search and verify revised metadata is stored as a single row
         await dialog.getByLabel(/search/i).fill(name)
+        await expect(dialog.locator('ul[aria-label="Recorded submissions"] > li')).toHaveCount(1)
         await expect(dialog).toContainText(name)
         await expect(dialog).toContainText(SIGNED_IN_EMAIL)
-        await expect(dialog).toContainText(organization)
+        await expect(dialog).toContainText(revisedOrganization)
 
         // Open detail view and inspect all sections + 45 answers
         await dialog.getByRole('button', { name: 'View results' }).first().click()
@@ -209,6 +234,24 @@ test.describe('KarmaYoga Scale hidden admin dashboard', () => {
         await expect(dialog.getByText('Loading submissions…')).toBeHidden()
         await dialog.getByLabel(/search/i).fill(name)
         await expect(dialog).not.toContainText(organization)
+
+        // Failed lock reports an error and leaves the dashboard unlocked; retry succeeds.
+        const failLockHandler = async (route: Route) => {
+          if (route.request().method() === 'DELETE') {
+            await route.fulfill({
+              status: 500,
+              contentType: 'application/json',
+              body: JSON.stringify({ error: 'Simulated lock failure' }),
+            })
+            return
+          }
+          await route.continue()
+        }
+        await page.route('**/api/admin/karmayoga-scale/session/', failLockHandler)
+        await dialog.getByRole('button', { name: 'Lock' }).click()
+        await expect(dialog.getByRole('alert')).toContainText(/simulated lock failure/i)
+        await expect(dialog.getByRole('button', { name: 'Export CSV' })).toBeVisible()
+        await page.unroute('**/api/admin/karmayoga-scale/session/', failLockHandler)
 
         // Lock dashboard
         await dialog.getByRole('button', { name: 'Lock' }).click()

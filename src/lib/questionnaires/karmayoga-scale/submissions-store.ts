@@ -103,6 +103,14 @@ export class StorageUnavailableError extends Error {
   }
 }
 
+/** Raised when a clientSubmissionId is already owned by a different account. */
+export class SubmissionConflictError extends Error {
+  constructor(message = 'Submission ID conflicts with an existing record.') {
+    super(message)
+    this.name = 'SubmissionConflictError'
+  }
+}
+
 type StorageBackend = { kind: 'neon'; url: string } | { kind: 'file'; path: string }
 
 function resolveStorage(): StorageBackend | null {
@@ -318,7 +326,7 @@ function compareSubmittedAtDesc(a: SubmissionSummary, b: SubmissionSummary): num
   return b.submittedAt.localeCompare(a.submittedAt)
 }
 
-/** Persist a scored KarmaYoga submission idempotently on `clientSubmissionId`. */
+/** Persist a scored KarmaYoga submission idempotently on `clientSubmissionId`, updating in place for the same owner. */
 export async function saveSubmission(input: NewSubmissionInput): Promise<SaveSubmissionResult> {
   const backend = requireStorage()
   const accountUserId = normalizeNullableText(input.accountUserId)
@@ -332,7 +340,7 @@ export async function saveSubmission(input: NewSubmissionInput): Promise<SaveSub
 
   if (backend.kind === 'neon') {
     const sql = neon(backend.url)
-    const inserted = await sql`
+    const rows = await sql`
       INSERT INTO karmayoga_submissions (
         client_submission_id,
         account_user_id,
@@ -368,44 +376,62 @@ export async function saveSubmission(input: NewSubmissionInput): Promise<SaveSub
         ${JSON.stringify(subFactorScores)}::jsonb,
         ${JSON.stringify(answers)}::jsonb
       )
-      ON CONFLICT (client_submission_id) DO NOTHING
-      RETURNING id, submitted_at
+      ON CONFLICT (client_submission_id) DO UPDATE SET
+        account_email = EXCLUDED.account_email,
+        account_name = EXCLUDED.account_name,
+        respondent_name = EXCLUDED.respondent_name,
+        respondent_email = EXCLUDED.respondent_email,
+        respondent_age = EXCLUDED.respondent_age,
+        respondent_gender = EXCLUDED.respondent_gender,
+        respondent_organization = EXCLUDED.respondent_organization,
+        respondent_experience_years = EXCLUDED.respondent_experience_years,
+        reported_date = EXCLUDED.reported_date,
+        overall_score = EXCLUDED.overall_score,
+        overall_band = EXCLUDED.overall_band,
+        dimension_scores = EXCLUDED.dimension_scores,
+        sub_factor_scores = EXCLUDED.sub_factor_scores,
+        answers = EXCLUDED.answers
+      WHERE karmayoga_submissions.account_user_id IS NOT DISTINCT FROM EXCLUDED.account_user_id
+      RETURNING id, submitted_at, (xmax = 0) AS created
     `
-    const insertedRow = inserted[0]
-    if (insertedRow) {
-      return {
-        id: String(insertedRow.id),
-        submittedAt: toIsoTimestamp(insertedRow.submitted_at),
-        created: true,
-      }
-    }
-
-    const existing = await sql`
-      SELECT id, submitted_at
-      FROM karmayoga_submissions
-      WHERE client_submission_id = ${input.clientSubmissionId}
-      LIMIT 1
-    `
-    const existingRow = existing[0]
-    if (!existingRow) {
-      throw new Error(
-        `Failed to load existing submission for client_submission_id "${input.clientSubmissionId}".`,
-      )
+    const row = rows[0]
+    if (!row) {
+      throw new SubmissionConflictError()
     }
     return {
-      id: String(existingRow.id),
-      submittedAt: toIsoTimestamp(existingRow.submitted_at),
-      created: false,
+      id: String(row.id),
+      submittedAt: toIsoTimestamp(row.submitted_at),
+      created: Boolean(row.created),
     }
   }
 
   return enqueueFileWrite(() => {
     const records = readFileRecords(backend.path)
-    const existing = records.find(
+    const existingIndex = records.findIndex(
       (record) => record.clientSubmissionId === input.clientSubmissionId,
     )
-    if (existing) {
-      return { id: existing.id, submittedAt: existing.submittedAt, created: false }
+    if (existingIndex !== -1) {
+      const existing = records[existingIndex]
+      if (!existing || existing.accountUserId !== accountUserId) {
+        throw new SubmissionConflictError()
+      }
+      const updated: SubmissionRecord = {
+        id: existing.id,
+        clientSubmissionId: existing.clientSubmissionId,
+        submittedAt: existing.submittedAt,
+        accountUserId: existing.accountUserId,
+        accountEmail,
+        accountName,
+        ...details,
+        overallScore,
+        overallBand,
+        dimensionScores,
+        subFactorScores,
+        answers,
+      }
+      records[existingIndex] = updated
+      writeFileRecords(backend.path, records)
+      return { id: updated.id, submittedAt: updated.submittedAt, created: false }
     }
 
     const record: SubmissionRecord = {

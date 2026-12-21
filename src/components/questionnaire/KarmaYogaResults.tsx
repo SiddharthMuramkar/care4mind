@@ -35,7 +35,21 @@ export interface KarmaYogaResultsProps {
   onRetake: () => void
 }
 
-const submittedAttempts = new Set<string>()
+const submittedPayloads = new Map<string, string>()
+const inFlightPayloads = new Map<string, string>()
+const latestPayloadByAttempt = new Map<string, string>()
+
+function serializeSubmissionPayload(
+  answers: Readonly<Record<string, string>>,
+  details: BasicDetails,
+): string {
+  const sortedAnswers: Record<string, string> = {}
+  for (const key of Object.keys(answers).sort()) {
+    const value = answers[key]
+    if (value !== undefined) sortedAnswers[key] = value
+  }
+  return JSON.stringify({ answers: sortedAnswers, details })
+}
 
 interface PdfStatus {
   kind: 'success' | 'error'
@@ -241,9 +255,12 @@ export function KarmaYogaResults({
     () => (hasAnyBasicDetails(details) ? collectDetailEntries(details) : []),
     [details],
   )
+  const payloadKey = useMemo(() => serializeSubmissionPayload(answers, details), [answers, details])
   const [downloading, setDownloading] = useState(false)
   const [pdfStatus, setPdfStatus] = useState<PdfStatus | null>(null)
-  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>(() =>
+    attemptId && submittedPayloads.get(attemptId) === payloadKey ? 'saved' : 'idle',
+  )
   const answersRef = useRef(answers)
   const detailsRef = useRef(details)
   const mountedRef = useRef(true)
@@ -261,28 +278,48 @@ export function KarmaYogaResults({
   }, [])
 
   useEffect(() => {
-    if (!attemptId || submittedAttempts.has(attemptId)) return
-    submittedAttempts.add(attemptId)
+    if (!attemptId) return
+    if (
+      submittedPayloads.get(attemptId) === payloadKey ||
+      inFlightPayloads.get(attemptId) === payloadKey
+    ) {
+      return
+    }
+    latestPayloadByAttempt.set(attemptId, payloadKey)
+    inFlightPayloads.set(attemptId, payloadKey)
     void postKarmaYogaSubmission(attemptId, answersRef.current, detailsRef.current).then((ok) => {
+      if (inFlightPayloads.get(attemptId) === payloadKey) {
+        inFlightPayloads.delete(attemptId)
+      }
       if (ok) {
-        if (mountedRef.current) setSaveState('saved')
-      } else {
-        submittedAttempts.delete(attemptId)
-        if (mountedRef.current) setSaveState('error')
+        submittedPayloads.set(attemptId, payloadKey)
+      }
+      if (mountedRef.current && latestPayloadByAttempt.get(attemptId) === payloadKey) {
+        setSaveState(ok ? 'saved' : 'error')
       }
     })
-  }, [attemptId])
+  }, [attemptId, payloadKey])
 
   function handleRetrySave() {
-    if (!attemptId || submittedAttempts.has(attemptId)) return
-    submittedAttempts.add(attemptId)
+    if (!attemptId) return
+    if (
+      submittedPayloads.get(attemptId) === payloadKey ||
+      inFlightPayloads.get(attemptId) === payloadKey
+    ) {
+      return
+    }
+    latestPayloadByAttempt.set(attemptId, payloadKey)
+    inFlightPayloads.set(attemptId, payloadKey)
     setSaveState('saving')
     void postKarmaYogaSubmission(attemptId, answersRef.current, detailsRef.current).then((ok) => {
+      if (inFlightPayloads.get(attemptId) === payloadKey) {
+        inFlightPayloads.delete(attemptId)
+      }
       if (ok) {
-        if (mountedRef.current) setSaveState('saved')
-      } else {
-        submittedAttempts.delete(attemptId)
-        if (mountedRef.current) setSaveState('error')
+        submittedPayloads.set(attemptId, payloadKey)
+      }
+      if (mountedRef.current && latestPayloadByAttempt.get(attemptId) === payloadKey) {
+        setSaveState(ok ? 'saved' : 'error')
       }
     })
   }

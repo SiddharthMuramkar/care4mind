@@ -266,6 +266,11 @@ export function Flow({
       window.history.replaceState(entryAt(entry), '', addressOf(next.step))
     }
     if (next.step !== state.step) focus.current = { to: 'step' }
+    if (scored && next.step === 'end' && !attemptIdRef.current) {
+      const nextId = createAttemptId()
+      attemptIdRef.current = nextId
+      setAttemptId(nextId)
+    }
     dispatch({ type: 'go', step: wanted })
   })
 
