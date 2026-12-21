@@ -80,7 +80,7 @@ export default async function TakeQuestionnairePage({
           <StatusBadge status={shownStatus} />
           <p className={styles.promise}>
             {scored
-              ? 'Your result is calculated on this page as soon as you finish, and can be downloaded as a PDF. Nothing you answer is saved or sent anywhere.'
+              ? 'Your result is calculated on this page as soon as you finish, with a downloadable PDF report. Completed responses are saved for Care4Mind’s review.'
               : 'Your answers aren’t scored yet. They stay on this page while it is open: nothing you answer is saved or sent anywhere.'}
           </p>
         </>
@@ -92,8 +92,7 @@ export default async function TakeQuestionnairePage({
             This Questionnaire needs JavaScript
           </h2>
           <p>
-            Your answers may go neither into the address nor to a server, so they can only be kept
-            in this page while it is open, and that takes JavaScript. Switch it on to take the{' '}
+            The questionnaire runs in your browser and requires JavaScript. Switch it on to take the{' '}
             {title}.
           </p>
           <p>

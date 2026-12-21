@@ -863,7 +863,7 @@ test.describe('the KarmaYoga flow', () => {
     await expectPaperFocusRing(dialog.getByRole('button', { name: 'Clear and start again' }))
   })
 
-  test('stores nothing and sends nothing: no answer or personal detail leaves the page', async ({
+  test('keeps answers out of browser storage and URLs, and submits once on Finish', async ({
     page,
     context,
   }) => {
@@ -890,8 +890,23 @@ test.describe('the KarmaYoga flow', () => {
     await page.getByLabel('Current Organization', { exact: true }).fill('Kashi Vidyapeeth Research')
     await toReview(page, (position) => position % 5)
     addresses.push(page.url())
-    await page.getByRole('button', { name: 'Finish' }).click()
+
+    expect(
+      requests.filter(({ method }) => method !== 'GET'),
+      'nothing is submitted before Finish',
+    ).toEqual([])
+
+    const [submitResponse] = await Promise.all([
+      page.waitForResponse(
+        (response) =>
+          response.request().method() === 'POST' &&
+          new URL(response.url()).pathname === '/api/questionnaires/karmayoga-scale/submissions/',
+      ),
+      page.getByRole('button', { name: 'Finish' }).click(),
+    ])
+    expect(submitResponse.status()).toBe(201)
     await expect(resultsHeading(page)).toBeVisible()
+    await expect(page.getByText('Response saved for Care4Mind’s review.')).toBeVisible()
     addresses.push(page.url())
 
     const [download] = await Promise.all([
@@ -910,7 +925,13 @@ test.describe('the KarmaYoga flow', () => {
       'Vidyapeeth',
       SIGNED_IN_EMAIL,
     ]
-    for (const { url, method } of requests) {
+    const postRequests = requests.filter(({ method }) => method !== 'GET')
+    expect(postRequests).toHaveLength(1)
+    expect(postRequests[0]?.method).toBe('POST')
+    expect(new URL(postRequests[0]?.url ?? '').pathname).toBe(
+      '/api/questionnaires/karmayoga-scale/submissions/',
+    )
+    for (const { url, method } of requests.filter((req) => req.method === 'GET')) {
       expect(method, url).toBe('GET')
       expect(new URL(url).origin, url).toBe(origin)
       const address = decodeURIComponent(url)

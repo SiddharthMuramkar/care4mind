@@ -3,8 +3,8 @@ import { emptyBasicDetails, type BasicDetails } from '@/lib/questionnaires/karma
 
 /**
  * Taking a Questionnaire: optional basic details, one part per screen, then a review, then the
- * end screen. The whole state lives here, in memory only: nothing is stored or sent, and
- * the address names only the step.
+ * end screen. The in-progress state lives here in memory only until Finish, and the address names
+ * only the step.
  */
 
 /** A screen of the flow: optional basic details, a part (numbered from 1), review or the end screen. */
@@ -24,6 +24,8 @@ export interface FlowState {
   readonly missing: readonly string[]
   /** How many times Next has been refused, so each refusal can take focus again. */
   readonly refusals: number
+  /** Counts each attempt within this page visit, starting at 1 and incrementing on retake. */
+  readonly attempt: number
 }
 
 export type FlowAction =
@@ -54,6 +56,7 @@ export function startFlow(
     answers: {},
     missing: [],
     refusals: 0,
+    attempt: 1,
   }
 }
 
@@ -125,6 +128,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         answers: {},
         missing: [],
         refusals: 0,
+        attempt: state.attempt + 1,
       }
   }
 }

@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import cta from '@/components/Cta'
 import type { QuestionnaireFormView, QuestionnaireView } from '@/content'
@@ -26,12 +26,29 @@ export interface KarmaYogaResultsProps {
   form: QuestionnaireFormView
   answers: Readonly<Record<string, string>>
   details: BasicDetails
+  attemptId?: string
   limitationsText?: KarmaYogaLimitationsText
   sourceCitation?: string
   limits: ReactNode
   sources: ReactNode
   answersSlot: ReactNode
   onRetake: () => void
+}
+
+const submittedPayloads = new Map<string, string>()
+const inFlightPayloads = new Map<string, string>()
+const latestPayloadByAttempt = new Map<string, string>()
+
+function serializeSubmissionPayload(
+  answers: Readonly<Record<string, string>>,
+  details: BasicDetails,
+): string {
+  const sortedAnswers: Record<string, string> = {}
+  for (const key of Object.keys(answers).sort()) {
+    const value = answers[key]
+    if (value !== undefined) sortedAnswers[key] = value
+  }
+  return JSON.stringify({ answers: sortedAnswers, details })
 }
 
 interface PdfStatus {
@@ -197,6 +214,24 @@ function DimensionCard({ dimension }: { dimension: DimensionResult }) {
   )
 }
 
+async function postKarmaYogaSubmission(
+  attemptId: string,
+  answers: Readonly<Record<string, string>>,
+  details: BasicDetails,
+): Promise<boolean> {
+  try {
+    const response = await fetch('/api/questionnaires/karmayoga-scale/submissions/', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ attemptId, answers, details }),
+    })
+    return response.ok
+  } catch {
+    return false
+  }
+}
+
 /**
  * Scored KarmaYoga Scale end screen: computes the overall, five-dimension, and fourteen-sub-factor
  * results in the browser, presents calm static scale bars and matched interpretations, and loads
@@ -207,6 +242,7 @@ export function KarmaYogaResults({
   form,
   answers,
   details,
+  attemptId,
   limitationsText,
   sourceCitation,
   limits,
@@ -219,8 +255,74 @@ export function KarmaYogaResults({
     () => (hasAnyBasicDetails(details) ? collectDetailEntries(details) : []),
     [details],
   )
+  const payloadKey = useMemo(() => serializeSubmissionPayload(answers, details), [answers, details])
   const [downloading, setDownloading] = useState(false)
   const [pdfStatus, setPdfStatus] = useState<PdfStatus | null>(null)
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>(() =>
+    attemptId && submittedPayloads.get(attemptId) === payloadKey ? 'saved' : 'idle',
+  )
+  const answersRef = useRef(answers)
+  const detailsRef = useRef(details)
+  const mountedRef = useRef(true)
+
+  useEffect(() => {
+    answersRef.current = answers
+    detailsRef.current = details
+  }, [answers, details])
+
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!attemptId) return
+    if (
+      submittedPayloads.get(attemptId) === payloadKey ||
+      inFlightPayloads.get(attemptId) === payloadKey
+    ) {
+      return
+    }
+    latestPayloadByAttempt.set(attemptId, payloadKey)
+    inFlightPayloads.set(attemptId, payloadKey)
+    void postKarmaYogaSubmission(attemptId, answersRef.current, detailsRef.current).then((ok) => {
+      if (inFlightPayloads.get(attemptId) === payloadKey) {
+        inFlightPayloads.delete(attemptId)
+      }
+      if (ok) {
+        submittedPayloads.set(attemptId, payloadKey)
+      }
+      if (mountedRef.current && latestPayloadByAttempt.get(attemptId) === payloadKey) {
+        setSaveState(ok ? 'saved' : 'error')
+      }
+    })
+  }, [attemptId, payloadKey])
+
+  function handleRetrySave() {
+    if (!attemptId) return
+    if (
+      submittedPayloads.get(attemptId) === payloadKey ||
+      inFlightPayloads.get(attemptId) === payloadKey
+    ) {
+      return
+    }
+    latestPayloadByAttempt.set(attemptId, payloadKey)
+    inFlightPayloads.set(attemptId, payloadKey)
+    setSaveState('saving')
+    void postKarmaYogaSubmission(attemptId, answersRef.current, detailsRef.current).then((ok) => {
+      if (inFlightPayloads.get(attemptId) === payloadKey) {
+        inFlightPayloads.delete(attemptId)
+      }
+      if (ok) {
+        submittedPayloads.set(attemptId, payloadKey)
+      }
+      if (mountedRef.current && latestPayloadByAttempt.get(attemptId) === payloadKey) {
+        setSaveState(ok ? 'saved' : 'error')
+      }
+    })
+  }
 
   async function handleDownloadPdf() {
     if (downloading) return
@@ -287,6 +389,16 @@ export function KarmaYogaResults({
             <p className={styles.statusError}>{pdfStatus.message}</p>
           ) : null}
         </div>
+        {saveState === 'saved' ? (
+          <p className={styles.saveNotice}>Response saved for Care4Mind’s review.</p>
+        ) : saveState === 'error' ? (
+          <p className={styles.saveError}>
+            Your results are ready below, but we couldn’t save a copy right now.{' '}
+            <button type="button" className={styles.retryButton} onClick={handleRetrySave}>
+              Retry saving
+            </button>
+          </p>
+        ) : null}
       </div>
 
       {detailEntries.length > 0 ? (

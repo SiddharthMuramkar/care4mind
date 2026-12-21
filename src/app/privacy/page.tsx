@@ -42,11 +42,16 @@ export default function PrivacyPage() {
             Basic sign-in security signals checked by WorkOS Radar (such as connection address and
             browser details) to stop automated sign-ups and account abuse.
           </li>
+          <li>
+            Your completed KarmaYoga Scale responses (scores, answers, any optional basic details
+            you enter, and your signed-in account name and email), stored in Neon PostgreSQL for
+            Care4Mind’s review.
+          </li>
         </ul>
         <p>
-          We ask for no password and no phone number, so we keep neither. We don’t save your answers
-          to a Questionnaire or your result: they stay in your browser and are gone when you leave
-          the page.
+          We ask for no password and no phone number, so we keep neither. In-progress answers stay
+          only in your browser until you finish; once you complete the KarmaYoga Scale, your result
+          and any details you entered are saved for Care4Mind’s review.
         </p>
         <p>
           Once you log in, your browser holds two cookies: an encrypted session cookie that keeps
@@ -68,6 +73,10 @@ export default function PrivacyPage() {
             WorkOS handles sign-up, log-in, one-time sign-in emails, Google sign-in, your account
             record, and built-in bot and fraud protection (WorkOS Radar).
           </li>
+          <li>
+            Neon stores completed KarmaYoga Scale responses in a PostgreSQL database for Care4Mind’s
+            review.
+          </li>
         </ul>
       </section>
 
@@ -78,9 +87,10 @@ export default function PrivacyPage() {
         <p>
           You can delete your account at any time from this page while you are logged in. If you
           logged in more than five minutes ago, WorkOS will ask you to log in again to confirm it is
-          really you. Deleting removes your name, your email address and every user-session from
-          WorkOS immediately, and it can’t be undone. If you aren’t logged in, log in first and come
-          back to this page.
+          really you. Deleting removes your WorkOS account (your name, your email address and every
+          user-session) immediately and also deletes any KarmaYoga Scale responses linked to your
+          account, and it can’t be undone. If you aren’t logged in, log in first and come back to
+          this page.
         </p>
         <DeleteAccount />
       </section>

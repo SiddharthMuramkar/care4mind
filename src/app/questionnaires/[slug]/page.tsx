@@ -10,6 +10,7 @@ import { TitleMorph, turnForward } from '@/components/PageTurn'
 import { ReadingPage } from '@/components/ReadingPage'
 import { Provenance, Text } from '@/components/prose'
 import { Limitations, RelatedConcepts } from '@/components/questionnaire'
+import { KarmaYogaAdminTrigger } from '@/components/questionnaire-admin'
 import { ReadingThread } from '@/components/ReadingThread'
 import { StatusBadge } from '@/components/StatusBadge'
 import { hrefFor, questionnaires, site } from '@/content'
@@ -144,7 +145,7 @@ export default async function QuestionnairePage({ params }: PageProps<'/question
               {scored ? (
                 <>
                   <strong>Your result is calculated immediately on completion</strong>, with a
-                  downloadable PDF report. Nothing you answer is saved or sent anywhere.
+                  downloadable PDF report. Completed responses are saved for Care4Mind’s review.
                 </>
               ) : (
                 <>
@@ -175,6 +176,8 @@ export default async function QuestionnairePage({ params }: PageProps<'/question
       <RelatedConcepts concepts={questionnaire.concepts} />
 
       <Provenance of={questionnaire} />
+
+      {slug === 'karmayoga-scale' ? <KarmaYogaAdminTrigger /> : null}
     </ReadingPage>
   )
 }

@@ -33,8 +33,9 @@ const GENDER_OPTIONS = [
 ] as const
 
 /**
- * Optional respondent details shown before Part 1. Everything entered stays on
- * this page in memory only and is printed onto the downloadable PDF report.
+ * Optional respondent details shown before Part 1. Everything entered stays in memory while you
+ * answer; on Finish it is included on the downloadable PDF report and saved with the completed
+ * result.
  */
 export function BasicDetailsStep({
   titleId,
@@ -75,9 +76,9 @@ export function BasicDetailsStep({
           Basic details (optional)
         </h2>
         <p className={styles.lead}>
-          All fields below are optional. Anything you enter stays only on this page while it is
-          open: it is never saved or sent anywhere, and it appears on your downloadable PDF report
-          if entered.
+          All fields below are optional. What you enter stays in your browser while you answer; once
+          you finish, it is included on your downloadable PDF report and saved with your completed
+          result for Care4Mind’s review.
         </p>
         {prefilledFromAccount ? (
           <p className={styles.prefillNote}>
