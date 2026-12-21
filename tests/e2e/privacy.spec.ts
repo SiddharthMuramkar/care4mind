@@ -35,14 +35,14 @@ test.describe('the Privacy page', { tag: '@one-width' }, () => {
     await expect(page.getByRole('heading', { name: 'Privacy', level: 1 })).toBeVisible()
   })
 
-  test('names Vercel and WorkOS (not removed providers) and marks the placeholder contact', async ({
+  test('names Vercel, WorkOS, and Neon (not removed providers) and marks the placeholder contact', async ({
     page,
   }) => {
     await gotoReady(page, PRIVACY_PATH)
     const body = await page.getByRole('main').innerText()
     expect(body).toContain('Vercel')
     expect(body).toContain('WorkOS')
-    expect(body).not.toContain('Neon')
+    expect(body).toContain('Neon')
     expect(body).not.toContain('Cloudflare')
     expect(body).not.toContain('Brevo')
     await expect(page.getByText('[CONTACT ADDRESS TO BE ADDED]')).toBeVisible()

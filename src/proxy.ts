@@ -8,7 +8,9 @@ const isAuthPath = (pathname: string) =>
   pathname === '/auth' ||
   pathname.startsWith('/auth/') ||
   pathname === '/api/auth' ||
-  pathname.startsWith('/api/auth/')
+  pathname.startsWith('/api/auth/') ||
+  pathname === '/api/questionnaires/karmayoga-scale/submissions' ||
+  pathname === '/api/questionnaires/karmayoga-scale/submissions/'
 
 /**
  * WorkOS AuthKit proxy for Next.js 16.

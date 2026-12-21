@@ -119,6 +119,18 @@ function todayLocalDate(): string {
   return `${year}-${month}-${day}`
 }
 
+function createAttemptId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID()
+  }
+  const bytes = new Uint8Array(16)
+  crypto.getRandomValues(bytes)
+  bytes[6] = ((bytes[6] ?? 0) & 0x0f) | 0x40
+  bytes[8] = ((bytes[8] ?? 0) & 0x3f) | 0x80
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('')
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+}
+
 /** Bring a statement into view and focus its chosen option, or its first. */
 function focusStatement(item: string, behavior?: ScrollBehavior) {
   const statement = document.getElementById(statementId(item))
@@ -144,9 +156,9 @@ const plainPress = (
 
 /**
  * Taking a Questionnaire: optional basic details (when scored), one part per screen, then a review
- * and the end screen. Every answer lives in this component's reducer and nowhere else: not in
- * storage, cookies, the address or any request. The address names only the step, so browser Back
- * and Forward move between screens; a reload starts again at the first step.
+ * and the end screen. Every in-progress answer lives in this component's reducer in memory only
+ * until Finish; the address names only the step, so browser Back and Forward move between screens;
+ * a reload starts again at the first step.
  */
 export function Flow({
   form,
@@ -172,6 +184,8 @@ export function Flow({
   )
   const [retaking, setRetaking] = useState(false)
   const [retakeAsked, setRetakeAsked] = useState(false)
+  const [attemptId, setAttemptId] = useState<string | undefined>(undefined)
+  const attemptIdRef = useRef<string | null>(null)
   const userEditedDetailsRef = useRef(false)
   const prefillDefaultsRef = useRef<BasicDetails>(emptyBasicDetails())
   const focus = useRef<Focus | null>(null)
@@ -335,13 +349,21 @@ export function Flow({
               press({ type: 'go', step: 'details' }, { to: 'step' }, 'turn-back')
             }
             onBack={() => press({ type: 'back' }, { to: 'step' }, 'turn-back')}
-            onFinish={() => press({ type: 'next' }, { to: 'step' })}
+            onFinish={() => {
+              if (!attemptIdRef.current) {
+                const nextId = createAttemptId()
+                attemptIdRef.current = nextId
+                setAttemptId(nextId)
+              }
+              press({ type: 'next' }, { to: 'step' })
+            }}
           />
         ) : (
           <EndStep
             form={form}
             state={state}
             scored={Boolean(scored)}
+            attemptId={scored ? attemptId : undefined}
             limitationsText={limitationsText}
             sourceCitation={sourceCitation}
             limits={limits}
@@ -368,6 +390,8 @@ export function Flow({
             includeDetails={includeDetails}
             // The dialog gives focus to the first step's heading as it closes.
             onConfirm={() => {
+              attemptIdRef.current = null
+              setAttemptId(undefined)
               userEditedDetailsRef.current = false
               press({ type: 'retake', details: prefillDefaultsRef.current }, null)
             }}
@@ -597,6 +621,7 @@ interface EndProps {
   form: Form
   state: FlowState
   scored: boolean
+  attemptId?: string
   limitationsText?: KarmaYogaLimitationsText
   sourceCitation?: string
   limits: ReactNode
@@ -612,6 +637,7 @@ function EndStep({
   form,
   state,
   scored,
+  attemptId,
   limitationsText,
   sourceCitation,
   limits,
@@ -638,6 +664,7 @@ function EndStep({
         form={form}
         answers={state.answers}
         details={state.details}
+        attemptId={attemptId}
         limitationsText={limitationsText}
         sourceCitation={sourceCitation}
         limits={limits}

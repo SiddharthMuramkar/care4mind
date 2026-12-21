@@ -49,7 +49,7 @@ export function RetakeDialog({
           <AlertDialog.Title className={styles.title}>Start again?</AlertDialog.Title>
           <AlertDialog.Description className={styles.description}>
             {includeDetails
-              ? 'This clears any details and every answer you have given and takes you back to the basic details screen. Nothing was saved anywhere, so they can’t be brought back.'
+              ? 'This clears any details and every answer currently on screen and takes you back to the basic details screen to start a fresh attempt.'
               : 'This clears every answer you have given and takes you back to part 1. Nothing was saved anywhere, so they can’t be brought back.'}
           </AlertDialog.Description>
           <div className={styles.actions}>

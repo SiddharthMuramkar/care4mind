@@ -46,7 +46,7 @@ test.describe('Questionnaire page (FR-05)', () => {
     await expect(
       page.getByRole('link', { name: 'Start the Questionnaire' }),
     ).toHaveAccessibleDescription(
-      /^Your result is calculated immediately on completion, with a downloadable PDF report\. Nothing you answer is saved or sent anywhere\.$/,
+      /^Your result is calculated immediately on completion, with a downloadable PDF report\. Completed responses are saved for Care4Mind’s review\.$/,
     )
     await expect(page.getByRole('link', { name: 'Start the Questionnaire' })).toHaveAttribute(
       'href',

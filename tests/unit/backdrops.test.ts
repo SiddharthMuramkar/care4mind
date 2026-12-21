@@ -10,6 +10,7 @@ const BACKDROPS = [
   'src/components/art/Lightbox.module.css',
   'src/components/nav/MenuDrawer.module.css',
   'src/components/questionnaire/RetakeDialog.module.css',
+  'src/components/questionnaire-admin/KarmaYogaAdminDashboard.module.css',
 ] as const
 
 /** The text inside the braces that open at `start`, nested braces and all. */

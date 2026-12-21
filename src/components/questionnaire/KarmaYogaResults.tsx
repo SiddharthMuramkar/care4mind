@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import cta from '@/components/Cta'
 import type { QuestionnaireFormView, QuestionnaireView } from '@/content'
@@ -26,6 +26,7 @@ export interface KarmaYogaResultsProps {
   form: QuestionnaireFormView
   answers: Readonly<Record<string, string>>
   details: BasicDetails
+  attemptId?: string
   limitationsText?: KarmaYogaLimitationsText
   sourceCitation?: string
   limits: ReactNode
@@ -33,6 +34,8 @@ export interface KarmaYogaResultsProps {
   answersSlot: ReactNode
   onRetake: () => void
 }
+
+const submittedAttempts = new Set<string>()
 
 interface PdfStatus {
   kind: 'success' | 'error'
@@ -197,6 +200,24 @@ function DimensionCard({ dimension }: { dimension: DimensionResult }) {
   )
 }
 
+async function postKarmaYogaSubmission(
+  attemptId: string,
+  answers: Readonly<Record<string, string>>,
+  details: BasicDetails,
+): Promise<boolean> {
+  try {
+    const response = await fetch('/api/questionnaires/karmayoga-scale/submissions/', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ attemptId, answers, details }),
+    })
+    return response.ok
+  } catch {
+    return false
+  }
+}
+
 /**
  * Scored KarmaYoga Scale end screen: computes the overall, five-dimension, and fourteen-sub-factor
  * results in the browser, presents calm static scale bars and matched interpretations, and loads
@@ -207,6 +228,7 @@ export function KarmaYogaResults({
   form,
   answers,
   details,
+  attemptId,
   limitationsText,
   sourceCitation,
   limits,
@@ -221,6 +243,49 @@ export function KarmaYogaResults({
   )
   const [downloading, setDownloading] = useState(false)
   const [pdfStatus, setPdfStatus] = useState<PdfStatus | null>(null)
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
+  const answersRef = useRef(answers)
+  const detailsRef = useRef(details)
+  const mountedRef = useRef(true)
+
+  useEffect(() => {
+    answersRef.current = answers
+    detailsRef.current = details
+  }, [answers, details])
+
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!attemptId || submittedAttempts.has(attemptId)) return
+    submittedAttempts.add(attemptId)
+    void postKarmaYogaSubmission(attemptId, answersRef.current, detailsRef.current).then((ok) => {
+      if (ok) {
+        if (mountedRef.current) setSaveState('saved')
+      } else {
+        submittedAttempts.delete(attemptId)
+        if (mountedRef.current) setSaveState('error')
+      }
+    })
+  }, [attemptId])
+
+  function handleRetrySave() {
+    if (!attemptId || submittedAttempts.has(attemptId)) return
+    submittedAttempts.add(attemptId)
+    setSaveState('saving')
+    void postKarmaYogaSubmission(attemptId, answersRef.current, detailsRef.current).then((ok) => {
+      if (ok) {
+        if (mountedRef.current) setSaveState('saved')
+      } else {
+        submittedAttempts.delete(attemptId)
+        if (mountedRef.current) setSaveState('error')
+      }
+    })
+  }
 
   async function handleDownloadPdf() {
     if (downloading) return
@@ -287,6 +352,16 @@ export function KarmaYogaResults({
             <p className={styles.statusError}>{pdfStatus.message}</p>
           ) : null}
         </div>
+        {saveState === 'saved' ? (
+          <p className={styles.saveNotice}>Response saved for Care4Mind’s review.</p>
+        ) : saveState === 'error' ? (
+          <p className={styles.saveError}>
+            Your results are ready below, but we couldn’t save a copy right now.{' '}
+            <button type="button" className={styles.retryButton} onClick={handleRetrySave}>
+              Retry saving
+            </button>
+          </p>
+        ) : null}
       </div>
 
       {detailEntries.length > 0 ? (

@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
 import { request } from '@playwright/test'
@@ -16,6 +16,8 @@ const EMAIL = 'logged-in-user@example.test'
  * stand-in to log in with, so it saves no cookies at all.
  */
 export default async function globalSetup() {
+  const port = process.env.E2E_PORT || 3100
+  rmSync(`.next/e2e-karmayoga-submissions-${port}.json`, { force: true })
   mkdirSync(dirname(LOGGED_IN), { recursive: true })
   if (process.env.PLAYWRIGHT_BASE_URL || !readFeatures(process.env).login) {
     writeFileSync(LOGGED_IN, JSON.stringify({ cookies: [], origins: [] }))

@@ -89,6 +89,54 @@
   background: var(--color-wash-lotus);
 }
 
+.saveNotice,
+.saveError {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-rule-strong);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.saveNotice {
+  border-inline-start: 3px solid var(--color-accent);
+  background: var(--color-wash-paddy);
+}
+
+.saveError {
+  border-inline-start: 3px solid var(--color-highlight);
+  background: var(--color-wash-lotus);
+}
+
+.retryButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-surface-link);
+  font: inherit;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.06em;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .retryButton:hover {
+    color: var(--color-highlight);
+  }
+}
+
+.retryButton:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 /* Optional respondent details strip shown only when at least one field was filled. */
 .detailsStrip {
   display: grid;
@@ -549,7 +597,9 @@
   .interpretationBox,
   .subFactorItem,
   .statusMessage,
-  .statusError {
+  .statusError,
+  .saveNotice,
+  .saveError {
     background: Canvas;
     color: CanvasText;
     border-color: CanvasText;

@@ -11,6 +11,10 @@ import { cookies } from 'next/headers'
 
 import { readFeatures } from '@/config/features'
 import {
+  deleteSubmissionsByAccountUserId,
+  isStorageConfigured,
+} from '@/lib/questionnaires/karmayoga-scale/submissions-store'
+import {
   expiredWorkosCookieOptions,
   originUrlsFromHeaders,
   resolveLogoutReturnTo,
@@ -77,6 +81,14 @@ export async function deleteAccountAction(): Promise<DeleteAccountResult> {
     return {
       status: 'error',
       message: 'We couldn’t delete your account. Please try again in a minute.',
+    }
+  }
+
+  if (isStorageConfigured()) {
+    try {
+      await deleteSubmissionsByAccountUserId(user.id)
+    } catch (error) {
+      console.error('[deleteAccountAction:submissions]', error)
     }
   }
 
