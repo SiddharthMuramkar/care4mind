@@ -17,6 +17,30 @@
   }
 }
 
+/* Breadcrumb trail paired with a page-level action on the same row. */
+.trailBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.trailBar > nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (width < 48rem) {
+  .trailBar {
+    padding-inline: var(--inset-phone);
+  }
+
+  .trailBar > nav {
+    padding-inline: 0;
+  }
+}
+
 /* On a short screen, as a phone held sideways, the trail and the paper start close under the header. */
 @media (height < 30rem) {
   .page {

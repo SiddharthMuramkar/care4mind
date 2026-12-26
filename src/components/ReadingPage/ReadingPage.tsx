@@ -39,6 +39,8 @@ interface ReadingPageProps {
   headerClassName?: string
   /** Set inside the page's main, above the trail. */
   beforeTrail?: ReactNode
+  /** Set opposite the breadcrumb trail on the same row. */
+  trailAction?: ReactNode
   width?: ReadingPageWidth
   /** Set on the page's main, beside the shell's own: a page's print rules key off it. */
   pageClassName?: string
@@ -63,6 +65,7 @@ export function ReadingPage({
   afterTitle,
   headerClassName,
   beforeTrail,
+  trailAction,
   width = 'reading',
   pageClassName,
   articleClassName,
@@ -77,7 +80,14 @@ export function ReadingPage({
     <PageTurn>
       <main id="main" className={cx(styles.page, widthClass[width], pageClassName)}>
         {beforeTrail}
-        <Breadcrumbs path={path} />
+        {trailAction ? (
+          <div className={styles.trailBar}>
+            <Breadcrumbs path={path} />
+            {trailAction}
+          </div>
+        ) : (
+          <Breadcrumbs path={path} />
+        )}
         <Folio
           variant="page"
           {...(titleId ? { as: 'article' as const, 'aria-labelledby': titleId } : {})}

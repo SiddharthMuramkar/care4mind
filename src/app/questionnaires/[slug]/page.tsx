@@ -49,6 +49,7 @@ export default async function QuestionnairePage({ params }: PageProps<'/question
       path={hrefFor({ kind: 'questionnaire', id: slug, status })}
       titleId="questionnaire-title"
       beforeTrail={<ReadingThread />}
+      trailAction={slug === 'karmayoga-scale' ? <KarmaYogaAdminTrigger /> : undefined}
       beforeTitle={
         <HeadPicture
           art={artFor({
@@ -176,8 +177,6 @@ export default async function QuestionnairePage({ params }: PageProps<'/question
       <RelatedConcepts concepts={questionnaire.concepts} />
 
       <Provenance of={questionnaire} />
-
-      {slug === 'karmayoga-scale' ? <KarmaYogaAdminTrigger /> : null}
     </ReadingPage>
   )
 }

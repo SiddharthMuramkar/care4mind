@@ -33,14 +33,15 @@ afterEach(() => {
 })
 
 describe('admin password configuration and verification', () => {
-  it('defaults to care4mind outside production and requires SURVEY_ADMIN_PASSWORD in production', () => {
-    expect(resolveAdminPassword()).toBe('care4mind')
-    expect(verifyAdminPassword('care4mind')).toBe(true)
+  it('defaults to care4mind.xyz outside production and requires SURVEY_ADMIN_PASSWORD in production', () => {
+    expect(resolveAdminPassword()).toBe('care4mind.xyz')
+    expect(verifyAdminPassword('care4mind.xyz')).toBe(true)
+    expect(verifyAdminPassword('care4mind')).toBe(false)
     expect(verifyAdminPassword('wrong')).toBe(false)
 
     vi.stubEnv('VERCEL_ENV', 'production')
     expect(resolveAdminPassword()).toBeNull()
-    expect(() => verifyAdminPassword('care4mind')).toThrow(AdminConfigError)
+    expect(() => verifyAdminPassword('care4mind.xyz')).toThrow(AdminConfigError)
 
     vi.stubEnv('SURVEY_ADMIN_PASSWORD', '  s3cr3t-pass  ')
     expect(resolveAdminPassword()).toBe('s3cr3t-pass')

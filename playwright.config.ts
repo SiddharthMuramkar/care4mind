@@ -241,7 +241,7 @@ export default defineConfig({
           // Isolate local browser tests from any Neon DATABASE_URL configured in the shell or .env.local.
           DATABASE_URL: '',
           SURVEY_STORAGE_FILE: `.next/e2e-karmayoga-submissions-${PORT}.json`,
-          SURVEY_ADMIN_PASSWORD: 'care4mind',
+          SURVEY_ADMIN_PASSWORD: 'care4mind.xyz',
           SURVEY_ADMIN_SESSION_SECRET: 'browser-tests-only-survey-admin-secret-32-chars',
         },
       },

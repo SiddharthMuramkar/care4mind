@@ -27,6 +27,7 @@ const resultsHeading = (page: Page) =>
   page.getByRole('heading', { level: 2, name: 'Your KarmaYoga Scale result' })
 const adminDialog = (page: Page) =>
   page.getByRole('dialog', { name: 'KarmaYoga Scale Submissions' })
+const adminButton = (page: Page) => page.getByRole('button', { name: 'Admin', exact: true })
 
 async function completeSurvey(page: Page, details: { name: string; organization: string }) {
   await gotoReady(page, FLOW)
@@ -59,17 +60,14 @@ async function completeSurvey(page: Page, details: { name: string; organization:
   await expect(page.getByText('Response saved for Care4Mind’s review.')).toBeVisible()
 }
 
-async function openAdminByTitle(page: Page) {
-  const title = page.locator('#questionnaire-title')
-  for (let i = 0; i < 4; i += 1) {
-    await title.click()
-  }
+async function openAdmin(page: Page) {
+  await adminButton(page).click()
   await expect(adminDialog(page)).toBeVisible()
 }
 
-test.describe('KarmaYoga Scale hidden admin dashboard', () => {
+test.describe('KarmaYoga Scale admin dashboard', () => {
   test(
-    'keeps intro statically prerendered with zero admin requests and ignores 1–3 clicks',
+    'keeps intro statically prerendered with zero admin requests and removes the 4-click trigger',
     { tag: '@one-width' },
     async ({ page, request }) => {
       const response = await request.get(INTRO)
@@ -84,39 +82,53 @@ test.describe('KarmaYoga Scale hidden admin dashboard', () => {
       })
 
       await gotoReady(page, INTRO)
+      await expect(adminButton(page)).toBeVisible()
       await expect(adminDialog(page)).toHaveCount(0)
       expect(adminRequests).toEqual([])
 
       const title = page.locator('#questionnaire-title')
-      await title.click()
-      await title.click()
-      await title.click()
+      for (let i = 0; i < 4; i += 1) {
+        await title.click()
+      }
       await expect(adminDialog(page)).toHaveCount(0)
       expect(adminRequests).toEqual([])
+
+      const crumb = page.locator('nav[aria-label="Breadcrumb"] [aria-current="page"]')
+      if (await crumb.isVisible()) {
+        for (let i = 0; i < 4; i += 1) {
+          await crumb.click()
+        }
+        await expect(adminDialog(page)).toHaveCount(0)
+        expect(adminRequests).toEqual([])
+      }
+
+      await gotoReady(page, '/questionnaires/')
+      await expect(adminButton(page)).toHaveCount(0)
     },
   )
 
   test(
-    'opens after 4 clicks on the breadcrumb item on desktop',
+    'opens from the Admin button on desktop and returns focus on close',
     { tag: '@from-768' },
     async ({ page }) => {
       await gotoReady(page, INTRO)
-      const crumb = page.locator('nav[aria-label="Breadcrumb"] [aria-current="page"]')
-      await expect(crumb).toBeVisible()
-      for (let i = 0; i < 4; i += 1) {
-        await crumb.click()
-      }
-      await expect(adminDialog(page)).toBeVisible()
-      await expect(adminDialog(page).getByLabel('Admin password')).toBeVisible()
+      await expect(adminButton(page)).toBeVisible()
+      await openAdmin(page)
+      const dialog = adminDialog(page)
+      await expect(dialog.getByLabel('Admin password')).toBeVisible()
+      await dialog.getByRole('button', { name: 'Close', exact: true }).click()
+      await expect(dialog).toBeHidden()
+      await expect(adminButton(page)).toBeFocused()
     },
   )
 
   test(
-    'opens after 4 clicks on the heading on mobile without overflow',
+    'opens from the Admin button on mobile without overflow',
     { tag: '@only-360' },
     async ({ page }) => {
       await gotoReady(page, INTRO)
-      await openAdminByTitle(page)
+      await expect(adminButton(page)).toBeVisible()
+      await openAdmin(page)
       await expect(adminDialog(page).getByLabel('Admin password')).toBeVisible()
       expect(await scrollsSideways(page)).toEqual([])
     },
@@ -126,7 +138,7 @@ test.describe('KarmaYoga Scale hidden admin dashboard', () => {
     test.use({ storageState: LOGGED_IN })
 
     test(
-      'submits a survey, unlocks with care4mind, inspects, downloads PDF/CSV, deletes, and locks',
+      'submits a survey, unlocks with care4mind.xyz, inspects, downloads PDF/CSV, deletes, and locks',
       { tag: '@one-width' },
       async ({ page }) => {
         const nonce = `${Date.now()}-${Math.floor(Math.random() * 10000)}`
@@ -159,16 +171,20 @@ test.describe('KarmaYoga Scale hidden admin dashboard', () => {
         await expect(page.getByText('Response saved for Care4Mind’s review.')).toBeVisible()
 
         await gotoReady(page, INTRO)
-        await openAdminByTitle(page)
+        await openAdmin(page)
 
         const dialog = adminDialog(page)
-        // Wrong password rejected cleanly
+        // Wrong password and old password rejected cleanly
         await dialog.getByLabel('Admin password').fill('wrong-pass')
         await dialog.getByRole('button', { name: 'Unlock dashboard' }).click()
         await expect(dialog.getByRole('alert')).toContainText(/incorrect password/i)
 
-        // Unlock with care4mind
         await dialog.getByLabel('Admin password').fill('care4mind')
+        await dialog.getByRole('button', { name: 'Unlock dashboard' }).click()
+        await expect(dialog.getByRole('alert')).toContainText(/incorrect password/i)
+
+        // Unlock with care4mind.xyz
+        await dialog.getByLabel('Admin password').fill('care4mind.xyz')
         await dialog.getByRole('button', { name: 'Unlock dashboard' }).click()
         await expect(dialog.getByRole('button', { name: 'Export CSV' })).toBeVisible()
         await expectNoAxeViolations(page, 'admin dashboard unlocked list')
@@ -176,7 +192,7 @@ test.describe('KarmaYoga Scale hidden admin dashboard', () => {
         // Cookie persists across close & reopen
         await dialog.getByRole('button', { name: 'Close', exact: true }).click()
         await expect(dialog).toBeHidden()
-        await openAdminByTitle(page)
+        await openAdmin(page)
         await expect(dialog.getByRole('button', { name: 'Export CSV' })).toBeVisible()
 
         // Search and verify revised metadata is stored as a single row
@@ -269,10 +285,10 @@ test.describe('KarmaYoga Scale hidden admin dashboard', () => {
         await page.setViewportSize({ width: 1440, height: 900 })
         await completeSurvey(page, { name, organization })
         await gotoReady(page, INTRO)
-        await openAdminByTitle(page)
+        await openAdmin(page)
 
         const dialog = adminDialog(page)
-        await dialog.getByLabel('Admin password').fill('care4mind')
+        await dialog.getByLabel('Admin password').fill('care4mind.xyz')
         await dialog.getByRole('button', { name: 'Unlock dashboard' }).click()
         await expect(dialog.getByRole('button', { name: 'Export CSV' })).toBeVisible()
 
