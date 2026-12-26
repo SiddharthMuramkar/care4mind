@@ -8,7 +8,7 @@ export const ADMIN_COOKIE_NAME = 'c4m-ky-admin'
 export const ADMIN_COOKIE_PATH = '/api/admin/karmayoga-scale'
 export const ADMIN_SESSION_TTL_SECONDS = 2 * 60 * 60
 
-const DEV_ADMIN_PASSWORD = 'care4mind'
+const DEV_ADMIN_PASSWORD = 'care4mind.xyz'
 const DEV_SESSION_SECRET = 'dev-only-karmayoga-admin-session-secret'
 const LOGIN_RATE_LIMIT_MAX_FAILURES = 10
 const LOGIN_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000
@@ -21,7 +21,7 @@ export class AdminConfigError extends Error {
   }
 }
 
-/** Return the configured admin password, defaulting to `'care4mind'` outside production. */
+/** Return the configured admin password, defaulting to `'care4mind.xyz'` outside production. */
 export function resolveAdminPassword(): string | null {
   return (
     process.env.SURVEY_ADMIN_PASSWORD?.trim() ||

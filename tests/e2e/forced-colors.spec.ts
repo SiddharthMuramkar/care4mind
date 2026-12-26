@@ -219,6 +219,7 @@ test('the KarmaYoga Scale page keeps its Medallion and its cycle in the theme’
   page,
 }) => {
   await gotoReady(page, '/questionnaires/karmayoga-scale/')
+  await expectVisibleEdge(page.getByRole('button', { name: 'Admin', exact: true }), 'Admin button')
   const picture = page.getByRole('main').locator('header img')
   await expect(picture).toBeVisible()
   await expect(picture).toHaveAttribute('alt', '')

@@ -1,7 +1,15 @@
 'use client'
 
 import { Dialog } from '@base-ui/react/dialog'
-import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type RefObject,
+} from 'react'
 
 import cta from '@/components/Cta'
 import { cx } from '@/lib/cx'
@@ -60,6 +68,7 @@ export interface DashboardStats {
 interface KarmaYogaAdminDashboardProps {
   open: boolean
   onOpenChange: (open: boolean) => void
+  returnFocus?: RefObject<HTMLElement | null>
 }
 
 type AuthState = 'checking' | 'locked' | 'unlocked'
@@ -223,7 +232,11 @@ function triggerBlobDownload(blob: Blob, filename: string): void {
  * Password-gated modal dashboard for reviewing, filtering, exporting, and managing
  * recorded KarmaYoga Scale submissions. Loaded lazily by `KarmaYogaAdminTrigger`.
  */
-export function KarmaYogaAdminDashboard({ open, onOpenChange }: KarmaYogaAdminDashboardProps) {
+export function KarmaYogaAdminDashboard({
+  open,
+  onOpenChange,
+  returnFocus,
+}: KarmaYogaAdminDashboardProps) {
   const [authState, setAuthState] = useState<AuthState>('checking')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -529,7 +542,7 @@ export function KarmaYogaAdminDashboard({ open, onOpenChange }: KarmaYogaAdminDa
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
         <Dialog.Backdrop className={styles.backdrop} />
-        <Dialog.Popup className={styles.popup} data-paper>
+        <Dialog.Popup className={styles.popup} data-paper finalFocus={returnFocus}>
           <div className={styles.dialogHeader}>
             <div className={styles.dialogHeadingGroup}>
               <p className={styles.kicker}>Administration</p>

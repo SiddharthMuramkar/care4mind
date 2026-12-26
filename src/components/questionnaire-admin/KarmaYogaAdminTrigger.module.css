@@ -1,0 +1,76 @@
+/* Explicit Admin button paired with the breadcrumb trail on the KarmaYoga Scale page. */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--color-control-edge);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-raised);
+  color: var(--color-surface-ink);
+  box-shadow: 0 1px 2px var(--color-paper-shadow);
+  font-family: var(--font-ui);
+  --font-iast: var(--font-text);
+  font-size: var(--text-small);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-instant) var(--ease-out),
+    background-color var(--duration-instant) var(--ease-out),
+    transform var(--duration-instant) var(--ease-press),
+    box-shadow var(--duration-instant) var(--ease-press);
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .trigger:hover {
+    border-color: var(--color-accent);
+    background: var(--color-wash-paddy);
+    color: var(--color-surface-ink);
+  }
+}
+
+.trigger:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px var(--color-paper-shadow);
+}
+
+.trigger:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .trigger {
+    border: 1px solid ButtonText;
+    box-shadow: none;
+  }
+
+  .trigger:focus-visible {
+    box-shadow: none;
+  }
+}
+
+@media print {
+  .trigger {
+    display: none;
+  }
+}
